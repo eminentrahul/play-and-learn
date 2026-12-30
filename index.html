@@ -124,6 +124,62 @@
       .font-display{letter-spacing:-.01em}
       main h2{letter-spacing:-.015em}
 
+      /* --- Game cards: descriptions always fully readable ---
+         The per-game pastel gradient is translucent at its far stop, so
+         page decorations showed through behind the small text. An opaque
+         white base under the same gradient stops that, and the description
+         itself is set in ink navy, larger and bolder, in normal flow below
+         the icon row so nothing can clip or cover it. Titles unchanged. */
+      main button.card-lift:has(> span.flex > span.anim-bounce-soft.text-6xl){
+        background-color:#fff!important;
+      }
+      main button.card-lift:has(> span.flex > span.anim-bounce-soft.text-6xl) > span.flex{
+        position:relative;z-index:1;gap:1rem;
+      }
+      main button.card-lift:has(> span.flex > span.anim-bounce-soft.text-6xl) > span.flex > span{
+        flex:none;
+      }
+      main button.card-lift:has(> span.flex > span.anim-bounce-soft.text-6xl) > span.mt-1[class*="text-[#42506e]"]{
+        position:relative;z-index:1;
+        margin-top:.45rem;max-width:100%;
+        color:#23204d!important;
+        font-size:1.0625rem;font-weight:700;line-height:1.45;
+        overflow-wrap:break-word;text-wrap:pretty;
+      }
+      main button.card-lift:has(> span.flex > span.anim-bounce-soft.text-6xl) > span.mt-3[class*="text-[#42506e]"]{
+        position:relative;z-index:1;
+        background:rgba(255,255,255,.94)!important;color:#23204d!important;
+      }
+
+      /* --- Bright gradient cards (Worksheets / Fun Games / Activities and
+         the Drawing Pad / Tap-to-Colour cards): the pale *-100 description
+         text washed out on the light gradient stops and ran under the large
+         corner icon. A soft ink overlay deepens the gradient, the text goes
+         pure white and extrabold, and it keeps clear of the corner icon. --- */
+      main button.dot-pattern[class*="bg-gradient-to-br"]{
+        position:relative;overflow:hidden;isolation:isolate;
+      }
+      main button.dot-pattern[class*="bg-gradient-to-br"]::after{
+        content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+        background:linear-gradient(180deg,rgba(29,26,69,.12),rgba(29,26,69,.38));
+      }
+      main button.dot-pattern[class*="bg-gradient-to-br"] > :not(span.anim-bounce-soft){
+        position:relative;z-index:1;
+      }
+      main button.dot-pattern[class*="bg-gradient-to-br"] > span.anim-bounce-soft{
+        z-index:1;pointer-events:none;font-size:1.9rem;line-height:1;
+      }
+      main button.dot-pattern[class*="bg-gradient-to-br"] > span.font-semibold{
+        display:block;margin-top:.35rem;max-width:100%;
+        color:#fff!important;
+        font-size:1rem;font-weight:800;line-height:1.42;
+        text-shadow:0 1px 10px rgba(29,26,69,.55);
+        overflow-wrap:break-word;text-wrap:pretty;
+      }
+      main section[aria-label="Choose what to do"] > button > span.font-semibold{
+        padding-right:2.7rem;
+      }
+
       /* --- Buttons: chunky, physical press (bencho / 60fps feel) --- */
       button{transition:transform .16s var(--pl-spring),box-shadow .16s var(--pl-ease),filter .16s,background-color .16s}
       .squish{transition:transform .18s var(--pl-spring),box-shadow .18s var(--pl-ease),filter .18s}
