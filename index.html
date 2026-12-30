@@ -534,19 +534,19 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   
     <style>
       /* Sound toggle: state readable at a glance, not icon-only */
-      header button[aria-label*="celebration sounds"]{
+      header button[aria-label*="celebration sounds"],header button[data-pl-sound]{
         width:auto!important;min-width:5.6rem;padding:0 .85rem;gap:.4rem;
         font-family:var(--font-display);font-weight:800;font-size:.95rem;
       }
-      header button[aria-label*="celebration sounds"][aria-pressed="true"]{
+      header button[aria-label*="celebration sounds"],header button[data-pl-sound][aria-pressed="true"]{
         background:#dcfce7!important;color:#166534!important;
         box-shadow:0 4px 14px rgba(22,163,74,.25);--tw-ring-color:#86efac!important;
       }
-      header button[aria-label*="celebration sounds"][aria-pressed="false"]{
+      header button[aria-label*="celebration sounds"],header button[data-pl-sound][aria-pressed="false"]{
         background:#ffe4e6!important;color:#9f1239!important;--tw-ring-color:#fda4af!important;
       }
       @media (max-width:480px){
-        header button[aria-label*="celebration sounds"]{min-width:4.6rem;padding:0 .6rem;font-size:.85rem}
+        header button[aria-label*="celebration sounds"],header button[data-pl-sound]{min-width:4.6rem;padding:0 .6rem;font-size:.85rem}
       }
     </style>
     <script>
@@ -729,9 +729,11 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
           } else lastPairs = null;
           labelToggle();
         }
-        /* Make the header toggle's state obvious with a text label. */
+        /* Make the header toggle's state obvious with a text label,
+           in the chrome language the family picked (pl-lang). */
         function labelToggle() {
-          var btn = document.querySelector('header button[aria-label*="celebration sounds"]');
+          var btn = document.querySelector(
+            'header button[aria-label*="celebration sounds"],header button[data-pl-sound]');
           if (!btn) return;
           var on = btn.getAttribute("aria-pressed") === "true";
           var span = btn.querySelector(".pl-sound-label");
@@ -740,7 +742,12 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
             span.className = "pl-sound-label";
             btn.appendChild(span);
           }
-          var text = on ? "Sound on" : "Sound off";
+          var lang = "en";
+          try { lang = localStorage.getItem("pl-lang") || "en"; } catch (e) {}
+          var labels = { en: ["Sound on", "Sound off"],
+                         hi: ["आवाज़ चालू", "आवाज़ बंद"],
+                         bn: ["শব্দ চালু", "শব্দ বন্ধ"] };
+          var text = (labels[lang] || labels.en)[on ? 0 : 1];
           if (span.textContent !== text) span.textContent = text;
           btn.dataset.soundState = ctx ? ctx.state : "not-created";
           btn.dataset.soundPlays = String(stats.plays);
@@ -1313,6 +1320,36 @@ nav.no-print{background:rgba(255,255,255,.94)!important;box-shadow:0 -4px 24px r
 .p0-list .p0-meta{color:var(--p0-dim);font-size:.9rem;white-space:nowrap}
 .p0-big-num{font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--p0-purple-deep);line-height:1}
 .p0-stars{color:#b97d06;font-weight:900}
+/* Age/class pills: band hues darkened to WCAG AA (>=4.5:1) on their
+   pastel tints — pink/orange/green labels were ~2-3.6:1 before.
+   Order in the picker: Preschool, KG-Class 1, Class 2-3, 4-5, 6+. */
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="false"]>span:nth-of-type(2){color:#45406e!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="false"]:nth-child(1)>span:nth-of-type(2){color:#be123c!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="false"]:nth-child(2)>span:nth-of-type(2){color:#92400e!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="false"]:nth-child(3)>span:nth-of-type(2){color:#1d4ed8!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="false"]:nth-child(4)>span:nth-of-type(2){color:#047857!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="false"]:nth-child(5)>span:nth-of-type(2){color:#6d28d9!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="false"]>span:nth-of-type(3){color:#45406e!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]{color:#fff!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]:nth-child(1){background:linear-gradient(140deg,#be123c,#9f1239 55%,#a03a7a)!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]:nth-child(2){background:linear-gradient(140deg,#b45309,#92400e 55%,#a03a7a)!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]:nth-child(3){background:linear-gradient(140deg,#1d4ed8,#1e40af 55%,#a03a7a)!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]:nth-child(4){background:linear-gradient(140deg,#047857,#065f46 55%,#a03a7a)!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]:nth-child(5){background:linear-gradient(140deg,#6d28d9,#5b21b6 55%,#a03a7a)!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]>span:nth-of-type(3){color:#fff!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]>span:last-of-type{color:#45406e!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]:nth-child(1)>span:last-of-type{color:#be123c!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]:nth-child(2)>span:last-of-type{color:#92400e!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]:nth-child(3)>span:last-of-type{color:#1d4ed8!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]:nth-child(4)>span:last-of-type{color:#047857!important}
+main [role="group"][aria-label="Choose age or class"]>button[aria-pressed="true"]:nth-child(5)>span:last-of-type{color:#6d28d9!important}
+/* Band tagline under the picker: same darkened hues on the page bg */
+main section[aria-label="Choose your age or class"]>p{color:var(--p0-ink)!important}
+main section[aria-label="Choose your age or class"]:has(>div>button[aria-pressed="true"]:nth-child(1))>p{color:#be123c!important}
+main section[aria-label="Choose your age or class"]:has(>div>button[aria-pressed="true"]:nth-child(2))>p{color:#92400e!important}
+main section[aria-label="Choose your age or class"]:has(>div>button[aria-pressed="true"]:nth-child(3))>p{color:#1d4ed8!important}
+main section[aria-label="Choose your age or class"]:has(>div>button[aria-pressed="true"]:nth-child(4))>p{color:#047857!important}
+main section[aria-label="Choose your age or class"]:has(>div>button[aria-pressed="true"]:nth-child(5))>p{color:#6d28d9!important}
 /* ===== Game / activity shell ===== */
 .p0-shell{margin:0 0 1rem;background:var(--p0-surface);border:2px solid var(--p0-line);
   border-radius:var(--p0-radius-l);padding:.85rem 1rem;box-shadow:var(--p0-shadow);color:var(--p0-ink)}
@@ -1365,6 +1402,12 @@ html.pl-calm .p0-world-btn,html.pl-calm .p0-chip,html.pl-calm .p0-action{transit
   .p0-lang button[aria-pressed="true"]{background:var(--p0-purple);color:#fff}
   .p0-list li{background:#241b45}
   .p0-big-num{color:#cdbcf5}
+  main section[aria-label="Choose your age or class"]>p{color:#f6f1ff!important}
+  main section[aria-label="Choose your age or class"]:has(>div>button[aria-pressed="true"]:nth-child(1))>p{color:#fda4af!important}
+  main section[aria-label="Choose your age or class"]:has(>div>button[aria-pressed="true"]:nth-child(2))>p{color:#fcd34d!important}
+  main section[aria-label="Choose your age or class"]:has(>div>button[aria-pressed="true"]:nth-child(3))>p{color:#93c5fd!important}
+  main section[aria-label="Choose your age or class"]:has(>div>button[aria-pressed="true"]:nth-child(4))>p{color:#6ee7b7!important}
+  main section[aria-label="Choose your age or class"]:has(>div>button[aria-pressed="true"]:nth-child(5))>p{color:#c4b5fd!important}
   main button.dot-pattern{background:linear-gradient(140deg,#382a66,#1e3a5c)!important;color:#fff!important}
   main button.dot-pattern *{color:#fff!important}
   .pl-adventure,.pl-trust{background:#2c2350!important}
@@ -1387,6 +1430,14 @@ header nav,nav.no-print{display:none!important}
   .p0-world-btn{min-height:56px;padding:.45rem .25rem;font-size:.84rem}
   .p0-world-ic{width:28px;height:28px;border-radius:10px}
   .p0-world-ic svg{width:18px;height:18px}
+}
+/* Compact phone header: tagline yields, sound label stays on one line
+   (incl. Hindi/Bengali) so Parents/Sound/stars never overlap the logo */
+@media(max-width:560px){
+  header button[aria-label="Go to home"]>span:last-child>span:last-child{display:none}
+  header button[aria-label="Go to home"]{gap:.55rem}
+  header .pl-sound-label{white-space:nowrap}
+  header button[data-pl-sound]{min-width:0!important;padding:0 .55rem;gap:.3rem;font-size:.82rem}
 }
 @media print{.p0-worlds-nav,.p0-home,.p0-shell,.p0-parent-settings{display:none!important}}
 </style>
@@ -1423,7 +1474,10 @@ en:{tagline:"Little Minds. Big Discoveries.",greet:"Hello{name}! I'm Fino.",
   nextBadge:"{n} more stars to “{name}”",allBadges:"Every badge earned — amazing!",
   openProgress:"See My Progress",home:"Home",alphabet:"Alphabet & Reading",numbers:"Numbers & Maths",
   discover:"Discover & Explore",art:"Art & Creativity",brain:"Brain & Logic",stories:"Stories",
-  myProgress:"My Progress",parent:"Parent Corner",
+  myProgress:"My Progress",parent:"Parent Corner",parents:"Parents",
+  parentAria:"Parent Corner — progress reports for grown-ups",
+  soundAriaOff:"Turn celebration sounds off",soundAriaOn:"Turn celebration sounds on",
+  heroHello:"Hello, superstar!",heroHelloName:"Hello, {name}!",heroReady:"Ready to play & learn?",
   alphabetSub:"Letters, sounds, words and Hindi — reading grows here.",
   numbersSub:"Counting, sums, shapes, time and money puzzles.",
   discoverSub:"Animals, plants, Earth, India and how things work.",
@@ -1447,7 +1501,10 @@ hi:{tagline:"छोटे मन, बड़ी खोजें।",greet:"नम
   nextBadge:"“{name}” के लिए {n} सितारे और",allBadges:"सारे बैज मिल गए — शानदार!",
   openProgress:"मेरी प्रगति देखो",home:"होम",alphabet:"वर्णमाला और पढ़ना",numbers:"संख्या और गणित",
   discover:"खोजो और जानो",art:"कला और रचनात्मकता",brain:"दिमाग़ और तर्क",stories:"कहानियाँ",
-  myProgress:"मेरी प्रगति",parent:"माता-पिता कॉर्नर",
+  myProgress:"मेरी प्रगति",parent:"माता-पिता कॉर्नर",parents:"माता-पिता",
+  parentAria:"माता-पिता कॉर्नर — बड़ों के लिए प्रगति रिपोर्ट",
+  soundAriaOff:"जश्न की आवाज़ बंद करें",soundAriaOn:"जश्न की आवाज़ चालू करें",
+  heroHello:"नमस्ते, सुपरस्टार!",heroHelloName:"नमस्ते, {name}!",heroReady:"खेलने और सीखने के लिए तैयार हो?",
   alphabetSub:"अक्षर, आवाज़ें, शब्द और हिंदी — पढ़ना यहाँ बढ़ता है।",
   numbersSub:"गिनती, जोड़-घटाव, आकार, समय और पैसे की पहेलियाँ।",
   discoverSub:"जानवर, पौधे, पृथ्वी, भारत और चीज़ें कैसे काम करती हैं।",
@@ -1471,7 +1528,10 @@ bn:{tagline:"ছোট্ট মন, বড় আবিষ্কার।",gree
   nextBadge:"“{name}”-এর জন্য আরও {n} তারা",allBadges:"সব ব্যাজ পেয়ে গেছ — দারুণ!",
   openProgress:"আমার অগ্রগতি দেখো",home:"হোম",alphabet:"বর্ণমালা ও পড়া",numbers:"সংখ্যা ও গণিত",
   discover:"আবিষ্কার ও অন্বেষণ",art:"শিল্প ও সৃজনশীলতা",brain:"মস্তিষ্ক ও যুক্তি",stories:"গল্প",
-  myProgress:"আমার অগ্রগতি",parent:"অভিভাবক কর্নার",
+  myProgress:"আমার অগ্রগতি",parent:"অভিভাবক কর্নার",parents:"অভিভাবক",
+  parentAria:"অভিভাবক কর্নার — বড়দের জন্য অগ্রগতির রিপোর্ট",
+  soundAriaOff:"উদ্‌যাপনের শব্দ বন্ধ করুন",soundAriaOn:"উদ্‌যাপনের শব্দ চালু করুন",
+  heroHello:"হ্যালো, সুপারস্টার!",heroHelloName:"হ্যালো, {name}!",heroReady:"খেলতে ও শিখতে তৈরি তো?",
   alphabetSub:"অক্ষর, ধ্বনি, শব্দ আর হিন্দি — পড়া এখানে বাড়ে।",
   numbersSub:"গণনা, যোগ-বিয়োগ, আকৃতি, সময় আর টাকার ধাঁধা।",
   discoverSub:"প্রাণী, গাছ, পৃথিবী, ভারত আর জিনিস কীভাবে কাজ করে।",
@@ -1539,8 +1599,8 @@ function speak(text,forceLang){
   }catch(e){}
 }
 function toggleSound(){
-  var btn=$$("header button").filter(function(b){
-    return /celebration sounds|Sound on|Sound off/i.test((b.getAttribute("aria-label")||"")+" "+(b.textContent||""))})[0];
+  var btn=$("header button[data-pl-sound]")||$$("header button").filter(function(b){
+    return /celebration sounds|Sound on|Sound off|आवाज़|শব্দ/i.test((b.getAttribute("aria-label")||"")+" "+(b.textContent||""))})[0];
   if(btn)btn.click();
   setTimeout(refresh,80);
 }
@@ -1632,7 +1692,7 @@ function findNav(label){
   var exact=btns.filter(function(b){return (b.textContent||"").replace(/\s+/g," ").trim()===label})[0];
   if(exact)return exact;
   if(label==="Parent Corner")return btns.filter(function(b){
-    return /Parent/.test((b.getAttribute("aria-label")||"")+" "+(b.textContent||""))})[0]||null;
+    return /Parent|माता-पिता|অভিভাবক/.test((b.getAttribute("aria-label")||"")+" "+(b.textContent||""))})[0]||null;
   return btns.filter(function(b){return (b.textContent||"").indexOf(label)>-1})[0]||null;
 }
 function mainBtns(){return $$("main button").filter(function(b){
@@ -1683,7 +1743,7 @@ function openByTitle(title,kind){
 }
 
 /* ---------- Screen detection ---------- */
-function isHome(){var h=$("main h1");return !!h&&/Hello/.test(h.textContent||"")}
+function isHome(){var h=$("main h1");return !!h&&/Hello|नमस्ते|হ্যালো|Ready to play|खेलने और सीखने|খেলতে ও শিখতে/.test(h.textContent||"")}
 function isPlayer(){
   if(isHome())return false;
   if($('main [role="progressbar"][aria-label="Worksheet progress"]'))return true;
@@ -1717,7 +1777,7 @@ function buildWorldsNav(){
     return '<li><button type="button" class="p0-world-btn" data-world="'+w.id+'"'
       +(currentWorld()===w.id?' aria-current="page"':"")
       +' style="--p0-accent:'+w.accent+';--p0-soft:'+w.soft+'">'
-      +'<span class="p0-world-ic" aria-hidden="true">'+ICONS[w.icon]+"</span>"
+      +'<span class="p0-world-ic" aria-hidden="true">'+ICONS[w.icon]+"</span> "
       +"<span>"+esc(worldLabel(w.id))+"</span></button></li>"}).join("")+"</ul>";
   $$("[data-world]",nav).forEach(function(b){
     b.addEventListener("click",function(){go(worldAction(b.dataset.world))})});
@@ -1775,8 +1835,8 @@ function buildHome(){
   section.className="p0-home";section.setAttribute("aria-label",t("worldsT"));
   var worldsHtml=WORLDS.filter(function(w){return w.sub}).map(function(w){
     return '<article class="p0-world-card" style="--p0-accent:'+w.accent+';--p0-soft:'+w.soft+'">'
-      +'<span class="p0-world-ic" aria-hidden="true">'+ICONS[w.icon]+"</span>"
-      +"<h3>"+esc(worldLabel(w.id))+"</h3><p>"+esc(t(w.sub))+"</p>"
+      +'<span class="p0-world-ic" aria-hidden="true">'+ICONS[w.icon]+"</span> "
+      +"<h3>"+esc(worldLabel(w.id))+"</h3> <p>"+esc(t(w.sub))+"</p>"
       +'<div class="p0-chips"><button type="button" class="p0-chip" data-world-go="'+w.id+'">'
       +esc(worldLabel(w.id))+" →</button>"
       +w.chips.map(function(c,i){
@@ -1784,7 +1844,7 @@ function buildHome(){
       +"</div></article>"}).join("");
   var recentHtml=comps.length
     ? '<ul class="p0-list">'+comps.slice(0,3).map(function(c){
-        return "<li><span>"+esc(c.title)+'</span><span class="p0-meta"><span class="p0-stars">★ '
+        return "<li><span>"+esc(c.title)+'</span> <span class="p0-meta"><span class="p0-stars">★ '
           +(+c.stars||0)+"</span> · "+esc(new Date(c.createdAt||Date.now()).toLocaleDateString())+"</span></li>"}).join("")+"</ul>"
     : "<p>"+esc(t("recentNone"))+"</p>";
   section.innerHTML=
@@ -1858,12 +1918,22 @@ function instructionText(){
   return ((h?h.textContent:"")+" "+(p?p.textContent:"")).replace(/\s+/g," ").trim().slice(0,400);
 }
 function shellStep(){
-  var txt=($("main")||{}).textContent||"";
-  if(/you did it|well done|finished|complete|stars|badge|play again|try again/i.test(txt)
-     &&$$("main button").some(function(b){return /play again|try again|all (games|worksheets|activities)/i.test(b.textContent||"")})
-     &&/score|stars|finished|complete/i.test(txt))return 5;
+  /* Celebrate ONLY on a real completion screen. The old heuristic fired
+     on opening Treasure Maze ("Collect stars" + "All games" back button
+     matched "stars"/"all games"), showing "Yes! You did it!" before a
+     single move. Completion screens are the ones with a Play again
+     button or an explicit finished/score message; the shell's own text
+     (caption + step names) never counts. */
+  var main=$("main");if(!main)return 3;
+  var clone=main.cloneNode(true);
+  $$(".p0-shell",clone).forEach(function(el){el.remove()});
+  var txt=clone.textContent||"";
+  var playAgain=$$("button",clone).some(function(b){
+    return /^\s*(▶\s*)?play again\s*$/i.test((b.textContent||"").replace(/\s+/g," "))});
+  if(playAgain||/you scored|worksheet complete|perfect score|treasure found|activity complete/i.test(txt))return 5;
   if($$('main [role="status"]').some(function(el){
-    return /correct|good try|not quite|almost/i.test(el.textContent||"")}))return 4;
+    return !el.closest(".p0-shell")
+      &&/correct!|good try|not quite|almost there/i.test(el.textContent||"")}))return 4;
   return 3;
 }
 function buildShell(){
@@ -1881,7 +1951,7 @@ function buildShell(){
   shell.className="p0-shell";shell.setAttribute("aria-label","Fino activity guide");
   shell.innerHTML='<div class="p0-shell-top">'+finoEl(state)
     +'<p class="p0-shell-caption" role="status" aria-live="polite">'
-    +esc(step>=5?"Yes! You did it! "+t("finoHint"):instructionText()||t("finoHint"))+"</p></div>"
+    +esc(step>=5?"🎉 Yes! You did it! "+t("finoHint"):instructionText()||t("finoHint"))+"</p></div>"
     +'<ol class="p0-steps">'+t("steps").map(function(s,i){
       return "<li"+(i===step?' aria-current="step"':i<step?' class="done"':"")+">"+esc(s)+"</li>"}).join("")+"</ol>"
     +'<div class="p0-shell-tools">'
@@ -1997,6 +2067,96 @@ function renameFoxy(){
   bad.forEach(function(n){n.nodeValue=n.nodeValue.replace(/\bWrong!/g,"Good try!")
     .replace(/You failed/g,"Good try").replace(/You lose/g,"Good try")});
 }
+/* ---------- Chrome translation: header + hero heading ----------
+   The app underneath renders English chrome; when Hindi/Bengali is
+   picked, translate the header Parents/Sound labels (and their
+   aria-labels), the logo tagline, the hero heading and its primary
+   CTA so switching language feels complete. Body/question content
+   stays as authored. Every write is guarded so the mutation observer
+   settles instead of looping. */
+function translateChrome(){
+  var parentsBtn=$$("header button").filter(function(b){
+    return /Parent Corner|माता-पिता कॉर्नर|অভিভাবক কর্নার/.test(b.getAttribute("aria-label")||"")})[0];
+  if(parentsBtn){
+    if(parentsBtn.getAttribute("aria-label")!==t("parentAria"))
+      parentsBtn.setAttribute("aria-label",t("parentAria"));
+    var pSpan=$$("span",parentsBtn).filter(function(s){return (s.textContent||"").trim()})[0];
+    if(pSpan&&pSpan.textContent!==t("parents"))pSpan.textContent=t("parents");
+  }
+  var soundBtn=$("header button[data-pl-sound]")||$$("header button").filter(function(b){
+    return /celebration sounds|जश्न की आवाज़|উদ্‌যাপনের শব্দ/.test(b.getAttribute("aria-label")||"")})[0];
+  if(soundBtn){
+    if(!soundBtn.hasAttribute("data-pl-sound"))soundBtn.setAttribute("data-pl-sound","");
+    var on=soundBtn.getAttribute("aria-pressed")==="true";
+    var aria=t(on?"soundAriaOff":"soundAriaOn");
+    if(soundBtn.getAttribute("aria-label")!==aria)soundBtn.setAttribute("aria-label",aria);
+    var sSpan=$(".pl-sound-label",soundBtn);
+    var sText=t(on?"soundOn":"soundOff");
+    if(sSpan&&sSpan.textContent!==sText)sSpan.textContent=sText;
+  }
+  var homeBtn=$('header button[aria-label="Go to home"]');
+  if(homeBtn){
+    var sub=$$("span",homeBtn).filter(function(s){
+      return s.children.length===0
+        &&/Little Minds|छोटे मन|ছোট্ট মন|Worksheets · Games/.test(s.textContent||"")})[0];
+    if(sub&&sub.textContent!==t("tagline"))sub.textContent=t("tagline");
+  }
+  if(!isHome())return;
+  var h1=$("main h1");if(!h1)return;
+  var name=(progress().profile||{}).name||"";
+  var hello=name?t("heroHelloName",{name:name}):t("heroHello");
+  var first=$(".anim-word",h1);
+  if(first&&first.textContent!==hello)first.textContent=hello;
+  var block=$$("span",h1).filter(function(s){return s.classList.contains("block")})[0];
+  if(block){
+    var ready=t("heroReady")+" 🎉";
+    if((block.textContent||"").replace(/\s+/g," ").trim()!==ready){
+      if(lang==="en")block.innerHTML='Ready to <span class="anim-word" style="animation-delay:.25s">play</span>'
+        +' &amp; <span class="anim-word" style="animation-delay:.5s">learn?</span> 🎉';
+      else block.textContent=ready;
+    }
+  }
+  var cta=$(".pl-cta");
+  if(cta){
+    var ctaText="▶ "+t("startAdventure");
+    if(cta.textContent!==ctaText)cta.textContent=ctaText;
+    var ctaAria=lang==="en"
+      ?"Start today's adventure — one worksheet, one game, one story":t("startAdventure");
+    if(cta.getAttribute("aria-label")!==ctaAria)cta.setAttribute("aria-label",ctaAria);
+  }
+}
+/* ---------- Label spacing ----------
+   Adjacent label elements (worksheet title + subject, icon + label,
+   count + unit) had no whitespace between them, so extracted and
+   screen-reader text ran together: "Colours & ShapesShapes &
+   Colours worksheet", "0★stars". Insert a real space between
+   neighbouring text-bearing nodes whose boundary has none.
+   Whitespace between flex/grid items is not rendered, so layout is
+   unchanged; single-character neighbours (letter tiles, star
+   repeats) and game boards are left alone. Idempotent. */
+function fixLabelSpacing(){
+  $$("header,main,nav.no-print").forEach(function(root){
+    [root].concat($$("*",root)).forEach(function(el){
+      var tag=(el.tagName||"").toUpperCase();
+      if(/^(SCRIPT|STYLE|SVG|TEXTAREA|INPUT|SELECT)$/.test(tag))return;
+      if(el.closest&&el.closest('[role="grid"],[contenteditable="true"]'))return;
+      var kids=Array.prototype.slice.call(el.childNodes);
+      for(var i=0;i<kids.length-1;i++){
+        var a=kids[i],b=kids[i+1];
+        if((a.nodeType!==1&&a.nodeType!==3)||(b.nodeType!==1&&b.nodeType!==3))continue;
+        if(a.nodeType===1&&/^(SVG|BR|IMG|INPUT)$/.test((a.tagName||"").toUpperCase()))continue;
+        if(b.nodeType===1&&/^(SVG|BR|IMG|INPUT)$/.test((b.tagName||"").toUpperCase()))continue;
+        var ta=a.textContent||"",tb=b.textContent||"";
+        if(!ta.trim()||!tb.trim())continue;
+        if(/\s$/.test(ta)||/^\s/.test(tb))continue;
+        if(ta.trim().length<2&&tb.trim().length<2)continue;
+        if(/[(\[{“‘/\\-]$/.test(ta.trim()))continue;
+        if(/^[)\]}.,!?;:%”’·—–/-]/.test(tb.trim()))continue;
+        el.insertBefore(document.createTextNode(" "),b);
+      }
+    });
+  });
+}
 function tagHero(){
   if(!isHome())return;
   var h1=$("main h1");if(!h1)return;
@@ -2005,9 +2165,11 @@ function tagHero(){
     hero.classList.add("p0-hero");
     var pill=document.createElement("span");
     pill.className="p0-tagline";
-    pill.innerHTML=finoEl("excited")+"<span>"+esc(STR.en.tagline)+"</span>";
+    pill.innerHTML=finoEl("excited")+" <span>"+esc(t("tagline"))+"</span>";
     h1.parentElement.insertBefore(pill,h1);
   }
+  var pillText=hero?$(".p0-tagline span:last-child",hero):null;
+  if(pillText&&pillText.textContent!==t("tagline"))pillText.textContent=t("tagline");
 }
 
 /* ---------- Boot + observe ---------- */
@@ -2025,7 +2187,7 @@ function fixContrast(){
     }});
 }
 function refresh(){
-  try{renameFoxy();tagHero();buildWorldsNav();buildHome();buildShell();buildParentSettings();fixContrast()}
+  try{renameFoxy();translateChrome();tagHero();buildWorldsNav();buildHome();buildShell();buildParentSettings();fixContrast();fixLabelSpacing()}
   catch(e){/* foundation layer must never break the app underneath */}
 }
 var timer=null;
