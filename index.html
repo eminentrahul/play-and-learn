@@ -369,12 +369,42 @@ html.pl-reading p,html.pl-reading li{line-height:1.75!important}
   font-family:var(--font-display);font-size:1.4rem;text-align:center;padding:2rem;transition:opacity .4s}
 #pl-shell.pl-hide{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.pl-node.current .pl-dot{animation:none}.pl-flying-star{transition:none}}
+/* --- Bugfix layer (2026-12-30 visitor check) ---
+   1) The sticky header is two rows tall, so anchored / scrolled-to
+      headings need a full header-height offset or they land underneath it.
+   2) Small muted text on dark surfaces raised to AA (and the journey /
+      footer text darkened/lightened to match its surface in both modes). */
+:root{--dim:#3d3873;--pl-header-offset:11rem}
+@media(max-width:767px){:root{--pl-header-offset:13.75rem}}
+html{scroll-padding-top:calc(var(--pl-header-offset) + env(safe-area-inset-top,0px))}
+main h1,main h2,main h3,main section,.pl-adventure,.pl-safety,.pl-parent-tools{
+  scroll-margin-top:calc(var(--pl-header-offset) + env(safe-area-inset-top,0px) + .75rem)}
+.pl-adventure p{color:#2f2a66}
+.pl-node .pl-node-sub{color:#3d3873}
+.pl-safety{color:#fff}
+.pl-safety p,.pl-safety li{color:#f7f8ff;font-weight:700}
+.pl-safety strong{color:#fff}
+main section:has(> .rainbow-bg.absolute) p{color:#fff}
+main section[class*="from-[#312e81]"] p{color:#fff}
+.ticker-track{color:#fff}
+@media screen and (prefers-color-scheme:dark){
+  :root{--dim:#e2d9ff}
+  .pl-adventure,.pl-trust{background:#241a4d;border-color:#4c3a8f}
+  .pl-adventure h2{color:#fff}
+  .pl-adventure p{color:#ece8ff}
+  .pl-node{color:#fff}
+  .pl-node .pl-node-sub{color:#ddd2ff}
+  .pl-node .pl-dot{background:#332266;border-color:#6d5bd0}
+  .pl-node.current .pl-dot{background:#4a3205;border-color:#f59e0b}
+  .pl-node.done .pl-dot{background:#14532d;border-color:#22c55e}
+  .pl-trust span{color:#fff}
+}
 @media print{
   header,nav,#pl-foxy,#pl-foxy-bubble,.pl-trust-tools,.pl-listen,button{display:none!important}
   body{background:#fff!important;font-size:12pt}
   main *{box-shadow:none!important;text-shadow:none!important}
   .pl-adventure,.pl-trust,.pl-safety{border:1px solid #999;background:#fff!important;color:#111!important}
-  .pl-safety h2{color:#111!important}
+  .pl-safety h2,.pl-safety p,.pl-safety li,.pl-safety strong,.pl-adventure p,.pl-node,.pl-node .pl-node-sub,.pl-trust span{color:#111!important}
   .pl-cert{page-break-before:always;border-color:#333}
   .pl-answer-key{page-break-before:always}
 }
@@ -867,11 +897,45 @@ function hintText(step,q){
   if(step===2)return "Worked hint: "+(hasNum?"try it with smaller numbers first, then use the same steps on these numbers.":isWord?"say each choice out loud — which one sounds right and makes sense?":"cross out one choice you are sure is wrong, then choose between the rest.");
   return "Why it works: good thinkers check, change their mind, and try again — that is exactly what you are doing. You never lose stars for trying. \uD83D\uDCAA";
 }
+/* The hint bar belongs to the worksheet player only. It used to attach to
+   ANY [role="status"] matching "good try" — including Foxy's own speech
+   bubble ("Good try — hints can help!"), whose parent is <body>, so the
+   bar was appended outside the app and persisted at the bottom of every
+   screen, covering the footer. Scope it to the worksheet feedback inside
+   <main>, and prune it the moment the worksheet player is gone. */
+function inWorksheet(){
+  return !!$('main [role="progressbar"][aria-label="Worksheet progress"]');
+}
+var wasInWorksheet=false;
+function pruneHints(){
+  var now=inWorksheet();
+  $$(".pl-hint").forEach(function(box){
+    var host=box.parentElement;
+    var status=host?host.querySelector('[role="status"]'):null;
+    var stillWrong=status&&/good try|not quite|oops|try again/i.test(status.textContent||"");
+    if(!now||!box.closest("main")||!stillWrong)box.remove();
+  });
+  if(wasInWorksheet&&!now&&foxyBubble){foxyBubble.hidden=true;if(foxy)foxy.textContent="\uD83E\uDD8A"}
+  wasInWorksheet=now;
+}
+/* Leaving via the nav removes the bar (and Foxy's hint bubble) at once,
+   rather than waiting for the next mutation refresh. */
+document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("header nav button,nav.no-print button,header button"):null;
+  if(!b)return;
+  var label=(b.getAttribute("aria-label")||"")+" "+(b.textContent||"");
+  var inNav=!!b.closest("nav");
+  if(!inNav&&!/parent corner|parents|go to home/i.test(label))return;
+  $$(".pl-hint").forEach(function(box){box.remove()});
+  if(foxyBubble)foxyBubble.hidden=true;
+},true);
 function attachHints(){
-  $$('[role="status"]').forEach(function(el){
+  if(!inWorksheet())return;
+  $$('main [role="status"]').forEach(function(el){
+    if(el.closest(".pl-safety,.pl-adventure,.pl-hint")||el.classList.contains("rainbow-bg"))return;
     var text=(el.textContent||"").trim();
     if(!/good try|not quite|oops|try again/i.test(text))return;
-    var host=el.parentElement;if(!host||host.querySelector(".pl-hint"))return;
+    var host=el.parentElement;if(!host||!host.closest("main")||host.querySelector(".pl-hint"))return;
     var q=(document.querySelector("main h2,main h3")||{}).textContent||"";
     var key=q.slice(0,80);if(lastWrongText!==key){hintStep[key]=0;lastWrongText=key}
     var box=document.createElement("div");box.className="pl-hint";box.setAttribute("aria-live","polite");
@@ -1104,6 +1168,7 @@ function foxyVisibility(){
 }
 window.addEventListener("scroll",foxyVisibility,{passive:true});
 function cleanup(){
+  pruneHints();
   var onHome=!!($$("main h1").length&&challengeCards().length);
   if(!onHome)$$(".pl-adventure:not(.pl-parent-tools),.pl-trust,.pl-trust-tools,.pl-safety").forEach(function(e){e.remove()});
   var onParent=$$("main h1,main h2").some(function(h){return /Parent Corner|Progress report/i.test(h.textContent||"")})&&!onHome;
