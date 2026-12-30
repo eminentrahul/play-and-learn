@@ -1,5 +1,5 @@
 // Play & Learn service worker — offline after first load, fresh when online.
-const CACHE = "play-and-learn-v1";
+const CACHE = "play-and-learn-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
