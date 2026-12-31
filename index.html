@@ -1597,6 +1597,76 @@ html.pl-calm .p1-letter-btn,html.pl-calm .p1-act-card,html.pl-calm .p1-tile{tran
   .p1-mini-letters span.half{background:#4a3a08;color:#ffd94d}
   .p1-mini-letters span.full{background:#173d27;color:#a8e6bf}
 }
+/* ===== P1 Numbers & Maths world (reuses P1 shell/cards/tiles) ===== */
+.nm-hero{background:linear-gradient(135deg,var(--p0-sky-soft),var(--p0-green-soft))}
+.nm-explorer-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+@media(min-width:640px){.nm-explorer-grid{grid-template-columns:repeat(10,1fr)}}
+.nm-explorer-grid .p1-letter-btn{font-size:1.15rem;min-height:50px}
+.nm-glyph{font-size:1rem!important}
+.nm-detail-objects{display:flex;flex-wrap:wrap;gap:.25rem;font-size:1.7rem;line-height:1.25;max-width:340px}
+.nm-tenframes{display:flex;flex-wrap:wrap;gap:.7rem}
+.nm-tenframe{display:grid;grid-template-columns:repeat(5,34px);grid-template-rows:repeat(2,34px);
+  border:3px solid var(--p0-sky);border-radius:12px;overflow:hidden;background:#fff}
+.nm-tenframe i{display:grid;place-items:center;border:1px solid var(--p0-line);font-style:normal}
+.nm-tenframe i.on::after{content:"";width:20px;height:20px;border-radius:50%;background:var(--p0-sky)}
+.nm-objects{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center}
+.nm-object{position:relative;width:68px;height:68px;border-radius:20px;border:3px solid var(--p0-line);
+  background:#fff;font-size:2.3rem;line-height:1;cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 4px 0 var(--p0-line);transition:transform var(--p0-dur) var(--p0-spring),background var(--p0-dur)}
+.nm-object:hover{transform:translateY(-2px);border-color:var(--p0-sky)}
+.nm-object.counted{background:var(--p0-green-soft);border-color:var(--p0-green)}
+.nm-badge{position:absolute;top:-9px;right:-9px;min-width:27px;height:27px;padding:0 5px;border-radius:999px;
+  background:var(--p0-green);color:#fff;font-family:var(--font-display);font-weight:700;font-size:.95rem;
+  display:grid;place-items:center;border:2px solid #fff}
+.nm-object.gone{opacity:.28;filter:grayscale(.8);transform:translateY(8px) rotate(-8deg);cursor:default}
+.nm-object.gone::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;
+  color:var(--p0-coral);font-size:2rem;font-weight:900}
+.nm-equation{font-family:var(--font-display);font-weight:700;font-size:2.7rem;text-align:center;
+  color:var(--p0-ink);margin:0;line-height:1.15}
+.nm-equation .nm-q{color:var(--p0-sky)}
+.nm-groups{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:stretch}
+.nm-group{min-height:168px;border-radius:var(--p0-radius-l);border:3px solid var(--p0-line);background:#fff;
+  cursor:pointer;padding:.9rem .6rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;
+  font:inherit;color:var(--p0-ink);box-shadow:0 5px 0 var(--p0-line);
+  transition:transform var(--p0-dur) var(--p0-spring),border-color var(--p0-dur)}
+.nm-group:hover{transform:translateY(-2px);border-color:var(--p0-sky)}
+.nm-group.right{border-color:var(--p0-green);background:var(--p0-green-soft)}
+.nm-group.tried{opacity:.45}
+.nm-group:disabled{cursor:default}
+.nm-group-objs{display:flex;flex-wrap:wrap;gap:.2rem;justify-content:center;font-size:1.9rem;line-height:1.3;max-width:230px}
+.nm-group-num{font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:var(--p0-dim)}
+.nm-same-row{display:flex;justify-content:center}
+.nm-seq{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;align-items:center}
+.nm-seq-card{width:64px;height:76px;border-radius:18px;border:3px solid var(--p0-line);background:#fff;
+  display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:2rem;color:var(--p0-ink)}
+.nm-seq-card.missing{border-style:dashed;border-color:var(--p0-sky);background:var(--p0-sky-soft);color:var(--p0-sky)}
+.nm-seq-card.filled{border-color:var(--p0-green);background:var(--p0-green-soft)}
+button.nm-seq-card{cursor:pointer;box-shadow:0 5px 0 var(--p0-line);font-family:var(--font-display)}
+button.nm-seq-card:hover{border-color:var(--p0-sky)}
+button.nm-seq-card:disabled{opacity:.35;cursor:default}
+.nm-pattern{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center}
+.nm-pat-tile{width:62px;height:62px;border-radius:18px;border:3px solid var(--p0-line);background:#fff;
+  display:grid;place-items:center;font-size:2rem;line-height:1}
+.nm-pat-tile.missing{border-style:dashed;border-color:var(--p0-sky);background:var(--p0-sky-soft);
+  font-family:var(--font-display);font-weight:700;color:var(--p0-sky)}
+.nm-shape-svg{width:88px;height:88px}
+.nm-num-tile{font-family:var(--font-display);font-weight:700;font-size:2.6rem;line-height:1;color:var(--p0-ink)}
+.nm-parent{margin-top:1.1rem}
+@media(prefers-reduced-motion:reduce){
+  .nm-object,.nm-group{transition:none}
+  .nm-object:hover,.nm-group:hover{transform:none}
+}
+html.pl-calm .nm-object,html.pl-calm .nm-group{transition:none!important}
+@media screen and (prefers-color-scheme:dark){
+  .nm-hero{background:linear-gradient(135deg,#1e3a5c,#173d27)}
+  .nm-object,.nm-group,.nm-seq-card,.nm-pat-tile{background:#2c2350;color:#fff}
+  .nm-object.counted,.nm-group.right,.nm-seq-card.filled{background:var(--p0-green-soft)}
+  .nm-seq-card.missing,.nm-pat-tile.missing{background:#1e3a5c;color:#a8d4f5}
+  .nm-equation,.nm-num-tile{color:#fff}
+  .nm-group-num{color:#d9d0f7}
+  .nm-tenframe{background:#241b45}
+}
+@media print{.nm-parent{display:none!important}}
 @media print{.p1-screen,.p1-parent{display:none!important}}
 </style>
 <script id="pl-p0-js">
@@ -1646,7 +1716,7 @@ en:{tagline:"Little Minds. Big Discoveries.",greet:"Hello{name}! I'm Fino.",
   replay:"Replay instructions",restart:"Restart",volume:"Volume",soundOn:"Sound on",soundOff:"Sound off",
   finoHint:"Fino says: take your time — thinking is learning.",
   parentSettings:"Settings for grown-ups",parentSettingsSub:"Language, sound and comfort — saved on this device only. No accounts, no ads, nothing uploaded.",
-  worldsMap:"How the worlds map to content: Letter Sounds, tracing, word building and listening activities plus Word Builder and English/Hindi worksheets live in Alphabet & Reading; Balloon Maths, Number Quest and Clock Master in Numbers & Maths; Science and India GK in Discover & Explore; drawing and colouring in Art & Creativity; Memory Match, Odd One Out, Sequence Safari and Treasure Maze in Brain & Logic. Older class bands stay available inside each world."},
+  worldsMap:"How the worlds map to content: Letter Sounds, tracing, word building and listening activities plus Word Builder and English/Hindi worksheets live in Alphabet & Reading; Count With Fino, number tracing, order, compare, shapes, patterns, add & take away plus Balloon Maths, Number Quest and Clock Master in Numbers & Maths; Science and India GK in Discover & Explore; drawing and colouring in Art & Creativity; Memory Match, Odd One Out, Sequence Safari and Treasure Maze in Brain & Logic. Older class bands stay available inside each world."},
 hi:{tagline:"छोटे मन, बड़ी खोजें।",greet:"नमस्ते{name}! मैं फ़िनो हूँ।",
   greetSub:"एक दुनिया चुनो, थोड़ा खेलो और कुछ नया खोजो। कोई टाइमर नहीं, कोई दबाव नहीं — बस जिज्ञासा।",
   language:"भाषा",continueT:"सीखना जारी रखो",continueSub:"{title} में वापस जाओ और अपना रोमांच जारी रखो।",
@@ -1892,6 +1962,163 @@ Object.assign(STR.bn,{
   p1WhyLetters:"{letters} অক্ষরগুলো এখনো নতুন — Letter Sounds-এ শুনুন",
   p1WhyTrace:"ট্রেসিং ধীরে ধীরে অক্ষরের আকার গড়ে",
   p1OpenActivity:"{title} খুলুন"});
+/* ---------- P1 Numbers & Maths: localised chrome ---------- */
+Object.assign(STR.en,{
+  nmWorldSub:"Counting, shapes, patterns and first sums — made for ages 3–8. Older explorers: your Maths worksheets and games are at the bottom of this world.",
+  nmExplorer:"Number Explorer 1–20",nmExplorerSub:"Tap a number to hear its name, see that many objects and build it in a ten-frame. Dots show numbers you have explored in play.",
+  nmExplored:"{n} of 20 numbers explored",nmActivities:"Numbers activities",
+  nmKeepExploring:"Keep exploring",nmKeepSub:"Maths worksheets, Balloon Maths, Number Quest and Clock Master live here too.",
+  nmMathsWs:"Maths worksheets",nmBackWorld:"Numbers & Maths",nmMoreFun:"More Numbers fun",
+  actCount:"Count With Fino",actCountSub:"Tap each object, count out loud together, then choose how many.",
+  actCountGoal:"One-to-one counting to 20 — every object gets exactly one number word.",
+  actCountHow:"Tap each object one by one and listen to the count. When every object is counted, choose how many there are altogether.",
+  actNumTrace:"Number Tracing",actNumTraceSub:"Trace big numbers 0–20 with your finger or mouse.",
+  actNumTraceGoal:"Number shapes and pencil control, at your own pace.",
+  actNumTraceHow:"Follow the dotted number with your finger, mouse or arrow keys. Wobbly lines are welcome — there is no wrong way!",
+  actOrder:"Number Order",actOrderSub:"Find the missing number and line numbers up in order.",
+  actOrderGoal:"Knowing what comes before and after — the number line in your head.",
+  actOrderHow:"Sometimes a number is hiding in the line — choose it. Sometimes tap the cards from smallest to biggest.",
+  actCompare:"More or Less",actCompareSub:"Which group has more? Which has less?",
+  actCompareGoal:"Comparing quantities, then meeting the greater-than and less-than signs.",
+  actCompareHow:"Look at both groups and tap the one Fino asks for. Older explorers also choose the right sign: >, < or =.",
+  actShape:"Shape Hunt",actShapeSub:"Hunt for circles, triangles, stars and more.",
+  actShapeGoal:"Recognising shapes and counting their sides and corners.",
+  actShapeHow:"Fino names a shape — tap it! Older explorers hunt by sides and corners instead.",
+  actPattern:"Pattern Parade",actPatternSub:"What comes next in the parade?",
+  actPatternGoal:"Spotting repeating patterns — early algebra thinking.",
+  actPatternHow:"Look at the parade and work out what repeats. Tap the tile that should come next.",
+  actAdd:"Add & Take Away",actAddSub:"Join groups together and watch some hop away.",
+  actAddGoal:"First addition and subtraction with real objects, then number sentences.",
+  actAddHow:"Count the objects to help you. Tap them to count together, then choose the answer. No timers — take your time.",
+  nmCountPrompt:"Tap each {object} and count with Fino!",
+  nmCounted:"Counted so far: {n}",nmHowMany:"How many {objects} altogether?",
+  nmCountFact:"{n} {objects}!",nmTapAllFirst:"Tap every object first, then choose.",
+  nmTracePrompt:"Trace the number {n}",nmTracedCount:"Numbers traced: {n} of {total}",
+  nmOrderMissing:"Which number is hiding?",nmOrderArrange:"Tap the cards from smallest to biggest.",
+  nmOrderFact:"{seq} — in order!",nmNextCard:"Next card: {n}",
+  nmMorePrompt:"Which group has more?",nmLessPrompt:"Which group has less?",
+  nmSamePrompt:"Which groups are the same?",nmSame:"Same",
+  nmSignPrompt:"Which sign goes in the middle?",nmSignSay:"{a} … {b}. Which sign goes in the middle: greater than, less than, or equal?",
+  nmMoreFact:"{a} is more than {b}.",nmLessFact:"{a} is less than {b}.",nmSameFact:"{a} and {b} are the same!",
+  nmSignFact:"{a} {sign} {b}",
+  nmShapePrompt:"Find the {shape}!",nmSidesPrompt:"Which shape has {n} sides?",
+  nmCornersPrompt:"Which shape has {n} corners?",
+  nmShapeFact:"{shape} — {n} sides and {n} corners!",nmCircleFact:"Circle — round and round, no corners!",
+  nmPatternPrompt:"What comes next in the parade?",nmPatternFact:"The pattern repeats: {unit}!",
+  nmAddPrompt:"{a} + {b} = ?",nmTakePrompt:"{a} − {b} = ?",
+  nmAddSay:"{a} plus {b}. How many altogether?",nmTakeSay:"{a} take away {b}. How many are left?",
+  nmAddFact:"{a} + {b} = {r}!",nmTakeFact:"{a} − {b} = {r}!",
+  nmTapToCount:"Tap the objects to count together.",
+  nmParentTitle:"Numbers & Maths progress",
+  nmParentSub:"Plays, stars and numbers explored in the Numbers world. Stars celebrate participation and first-try success in play — they are not a mastery test.",
+  nmParentNumbers:"Numbers explored: {n} of 20",
+  nmWhyNew:"a new way to play with numbers",nmWhyLeast:"the least practised skill so far",
+  nmWhyNumbers:"numbers {numbers} are still new — meet them in Count With Fino",
+  nmWhyTrace:"tracing builds number shapes gently"});
+Object.assign(STR.hi,{
+  nmWorldSub:"गिनती, आकार, पैटर्न और पहले जोड़-घटाव — 3–8 साल के लिए। बड़े खोजियों के लिए Maths वर्कशीट और खेल इस दुनिया के नीचे हैं।",
+  nmExplorer:"Number Explorer 1–20 · संख्या खोज",nmExplorerSub:"किसी संख्या को छुओ, उसका नाम सुनो, उतनी चीज़ें देखो और ten-frame में बनाओ। बिंदु दिखाते हैं कि तुमने खेल में कौन-सी संख्याएँ खोजी हैं।",
+  nmExplored:"20 में से {n} संख्याएँ खोजीं",nmActivities:"संख्या गतिविधियाँ",
+  nmKeepExploring:"और खोजो",nmKeepSub:"Maths वर्कशीट, Balloon Maths, Number Quest और Clock Master भी यहाँ हैं।",
+  nmMathsWs:"Maths वर्कशीट",nmBackWorld:"संख्या और गणित",nmMoreFun:"और संख्या मज़ा",
+  actCount:"Count With Fino · फ़िनो के साथ गिनो",actCountSub:"हर चीज़ छुओ, साथ में ज़ोर से गिनो, फिर बताओ कितनी हैं।",
+  actCountGoal:"20 तक एक-एक करके गिनना — हर चीज़ को ठीक एक संख्या शब्द।",
+  actCountHow:"हर चीज़ को एक-एक करके छुओ और गिनती सुनो। जब सब गिन लो, तो चुनो कि कुल कितनी हैं।",
+  actNumTrace:"Number Tracing · संख्या ट्रेसिंग",actNumTraceSub:"उंगली या माउस से बड़ी संख्याएँ 0–20 ट्रेस करो।",
+  actNumTraceGoal:"संख्याओं के आकार और पेंसिल नियंत्रण, अपनी गति से।",
+  actNumTraceHow:"बिंदुओं वाली संख्या पर उंगली, माउस या arrow keys से चलो। टेढ़ी-मेढ़ी रेखाएँ भी स्वागत योग्य हैं!",
+  actOrder:"Number Order · संख्या क्रम",actOrderSub:"छिपी संख्या खोजो और संख्याओं को क्रम में लगाओ।",
+  actOrderGoal:"पहले और बाद में क्या आता है — मन में संख्या रेखा।",
+  actOrderHow:"कभी एक संख्या कतार में छिपी होती है — उसे चुनो। कभी कार्ड सबसे छोटी से सबसे बड़ी तक छुओ।",
+  actCompare:"More or Less · ज़्यादा या कम",actCompareSub:"किस समूह में ज़्यादा हैं? किसमें कम?",
+  actCompareGoal:"मात्राओं की तुलना, फिर बड़े और छोटे के चिह्नों से परिचय।",
+  actCompareHow:"दोनों समूह देखो और फ़िनो जो माँगे उसे छुओ। बड़े खोजी सही चिह्न भी चुनते हैं: >, < या =।",
+  actShape:"Shape Hunt · आकार खोज",actShapeSub:"गोले, त्रिभुज, तारे और बहुत कुछ खोजो।",
+  actShapeGoal:"आकार पहचानना और उनकी भुजाएँ व कोने गिनना।",
+  actShapeHow:"फ़िनो एक आकार का नाम कहता है — उसे छुओ! बड़े खोजी भुजाओं और कोनों से खोजते हैं।",
+  actPattern:"Pattern Parade · पैटर्न परेड",actPatternSub:"परेड में आगे क्या आएगा?",
+  actPatternGoal:"दोहराते पैटर्न पहचानना — शुरुआती बीजगणित सोच।",
+  actPatternHow:"परेड देखो और समझो कि क्या दोहरा रहा है। आगे आने वाली टाइल छुओ।",
+  actAdd:"Add & Take Away · जोड़ो और घटाओ",actAddSub:"समूह जोड़ो और कुछ को उछलकर जाते देखो।",
+  actAddGoal:"असली चीज़ों से पहला जोड़-घटाव, फिर संख्या वाक्य।",
+  actAddHow:"चीज़ें गिनकर मदद लो। साथ गिनने के लिए उन्हें छुओ, फिर उत्तर चुनो। कोई टाइमर नहीं — आराम से।",
+  nmCountPrompt:"हर {object} छुओ और फ़िनो के साथ गिनो!",
+  nmCounted:"अब तक गिने: {n}",nmHowMany:"कुल कितने {objects} हैं?",
+  nmCountFact:"{n} {objects}!",nmTapAllFirst:"पहले हर चीज़ छुओ, फिर चुनो।",
+  nmTracePrompt:"संख्या {n} ट्रेस करो",nmTracedCount:"ट्रेस की संख्याएँ: {n} / {total}",
+  nmOrderMissing:"कौन-सी संख्या छिपी है?",nmOrderArrange:"कार्ड सबसे छोटी से सबसे बड़ी तक छुओ।",
+  nmOrderFact:"{seq} — क्रम में!",nmNextCard:"अगला कार्ड: {n}",
+  nmMorePrompt:"किस समूह में ज़्यादा हैं?",nmLessPrompt:"किस समूह में कम हैं?",
+  nmSamePrompt:"कौन-से समूह बराबर हैं?",nmSame:"बराबर",
+  nmSignPrompt:"बीच में कौन-सा चिह्न आएगा?",nmSignSay:"{a} … {b}। बीच में कौन-सा चिह्न आएगा: बड़ा, छोटा या बराबर?",
+  nmMoreFact:"{a}, {b} से ज़्यादा है।",nmLessFact:"{a}, {b} से कम है।",nmSameFact:"{a} और {b} बराबर हैं!",
+  nmSignFact:"{a} {sign} {b}",
+  nmShapePrompt:"{shape} खोजो!",nmSidesPrompt:"किस आकार की {n} भुजाएँ हैं?",
+  nmCornersPrompt:"किस आकार के {n} कोने हैं?",
+  nmShapeFact:"{shape} — {n} भुजाएँ और {n} कोने!",nmCircleFact:"गोला — गोल-गोल, कोई कोना नहीं!",
+  nmPatternPrompt:"परेड में आगे क्या आएगा?",nmPatternFact:"पैटर्न दोहराता है: {unit}!",
+  nmAddPrompt:"{a} + {b} = ?",nmTakePrompt:"{a} − {b} = ?",
+  nmAddSay:"{a} जमा {b}। कुल कितने?",nmTakeSay:"{a} में से {b} घटाओ। कितने बचे?",
+  nmAddFact:"{a} + {b} = {r}!",nmTakeFact:"{a} − {b} = {r}!",
+  nmTapToCount:"साथ गिनने के लिए चीज़ें छुओ।",
+  nmParentTitle:"संख्या और गणित प्रगति",
+  nmParentSub:"संख्या दुनिया में खेल, सितारे और खोजी गई संख्याएँ। सितारे खेल में भागीदारी और पहली कोशिश की सफलता का जश्न हैं — यह महारत की परीक्षा नहीं है।",
+  nmParentNumbers:"खोजी गई संख्याएँ: 20 में से {n}",
+  nmWhyNew:"संख्याओं से खेलने का नया तरीका",nmWhyLeast:"अब तक सबसे कम अभ्यास किया कौशल",
+  nmWhyNumbers:"संख्याएँ {numbers} अभी नई हैं — Count With Fino में मिलें",
+  nmWhyTrace:"ट्रेसिंग से संख्याओं के आकार धीरे-धीरे बनते हैं"});
+Object.assign(STR.bn,{
+  nmWorldSub:"গণনা, আকৃতি, প্যাটার্ন আর প্রথম যোগ-বিয়োগ — ৩–৮ বছরের জন্য। বড় অভিযাত্রীদের জন্য Maths ওয়ার্কশিট আর খেলা এই জগতের নিচে আছে।",
+  nmExplorer:"Number Explorer 1–20 · সংখ্যা অন্বেষণ",nmExplorerSub:"একটি সংখ্যায় ট্যাপ করে তার নাম শোনো, ততগুলো জিনিস দেখো আর ten-frame-এ বানাও। বিন্দুগুলো দেখায় খেলায় কোন সংখ্যাগুলো তুমি ঘুরে দেখেছ।",
+  nmExplored:"২০টির মধ্যে {n}টি সংখ্যা ঘোরা হয়েছে",nmActivities:"সংখ্যার কার্যকলাপ",
+  nmKeepExploring:"আরও ঘুরে দেখো",nmKeepSub:"Maths ওয়ার্কশিট, Balloon Maths, Number Quest আর Clock Master-ও এখানে আছে।",
+  nmMathsWs:"Maths ওয়ার্কশিট",nmBackWorld:"সংখ্যা ও গণিত",nmMoreFun:"আরও সংখ্যার মজা",
+  actCount:"Count With Fino · ফিনোর সঙ্গে গোনো",actCountSub:"প্রতিটি জিনিসে ট্যাপ করো, একসঙ্গে জোরে গোনো, তারপর বলো কতগুলো।",
+  actCountGoal:"২০ পর্যন্ত এক-এক করে গণনা — প্রতিটি জিনিসের জন্য ঠিক একটি সংখ্যা-শব্দ।",
+  actCountHow:"প্রতিটি জিনিসে এক-এক করে ট্যাপ করো আর গণনা শোনো। সব গোনা হলে বেছে নাও মোট কতগুলো।",
+  actNumTrace:"Number Tracing · সংখ্যা ট্রেসিং",actNumTraceSub:"আঙুল বা মাউস দিয়ে বড় সংখ্যা ০–২০ ট্রেস করো।",
+  actNumTraceGoal:"সংখ্যার আকার আর পেনসিল নিয়ন্ত্রণ, নিজের গতিতে।",
+  actNumTraceHow:"বিন্দু দেওয়া সংখ্যার ওপর আঙুল, মাউস বা arrow key দিয়ে চলো। বাঁকা রেখাও স্বাগত!",
+  actOrder:"Number Order · সংখ্যার ক্রম",actOrderSub:"লুকানো সংখ্যা খুঁজো আর সংখ্যাগুলো ক্রমে সাজাও।",
+  actOrderGoal:"আগে ও পরে কী আসে জানা — মনের সংখ্যারেখা।",
+  actOrderHow:"কখনো একটি সংখ্যা সারিতে লুকিয়ে থাকে — সেটি বেছে নাও। কখনো কার্ডগুলো ছোট থেকে বড় ক্রমে ট্যাপ করো।",
+  actCompare:"More or Less · বেশি না কম",actCompareSub:"কোন দলে বেশি? কোন দলে কম?",
+  actCompareGoal:"পরিমাণের তুলনা, তারপর বড় ও ছোট চিহ্নের সঙ্গে পরিচয়।",
+  actCompareHow:"দুটি দল দেখো আর ফিনো যা চায় তাতে ট্যাপ করো। বড় অভিযাত্রীরা ঠিক চিহ্নও বেছে নেয়: >, < বা =।",
+  actShape:"Shape Hunt · আকৃতি খোঁজা",actShapeSub:"বৃত্ত, ত্রিভুজ, তারা আর আরও অনেক কিছু খুঁজো।",
+  actShapeGoal:"আকৃতি চেনা আর তাদের বাহু ও কোণ গোনা।",
+  actShapeHow:"ফিনো একটি আকৃতির নাম বলে — তাতে ট্যাপ করো! বড় অভিযাত্রীরা বাহু ও কোণ দিয়ে খোঁজে।",
+  actPattern:"Pattern Parade · প্যাটার্ন প্যারেড",actPatternSub:"প্যারেডে এরপর কী আসবে?",
+  actPatternGoal:"পুনরাবৃত্ত প্যাটার্ন চেনা — প্রাথমিক বীজগণিতের ভাবনা।",
+  actPatternHow:"প্যারেড দেখো আর বোঝো কী পুনরাবৃত্ত হচ্ছে। এরপর যে টাইলটি আসবে তাতে ট্যাপ করো।",
+  actAdd:"Add & Take Away · যোগ ও বিয়োগ",actAddSub:"দল জুড়ে দাও আর কিছুকে লাফিয়ে যেতে দেখো।",
+  actAddGoal:"আসল জিনিস দিয়ে প্রথম যোগ-বিয়োগ, তারপর সংখ্যাবাক্য।",
+  actAddHow:"জিনিস গুনে সাহায্য নাও। একসঙ্গে গুনতে সেগুলোতে ট্যাপ করো, তারপর উত্তর বেছে নাও। কোনো টাইমার নেই — সময় নাও।",
+  nmCountPrompt:"প্রতিটি {object}-এ ট্যাপ করে ফিনোর সঙ্গে গোনো!",
+  nmCounted:"এখন পর্যন্ত গুনেছ: {n}",nmHowMany:"মোট কতগুলো {objects}?",
+  nmCountFact:"{n}টি {objects}!",nmTapAllFirst:"আগে প্রতিটি জিনিসে ট্যাপ করো, তারপর বেছে নাও।",
+  nmTracePrompt:"{n} সংখ্যাটি ট্রেস করো",nmTracedCount:"ট্রেস করা সংখ্যা: {n} / {total}",
+  nmOrderMissing:"কোন সংখ্যাটি লুকিয়ে আছে?",nmOrderArrange:"কার্ডগুলো ছোট থেকে বড় ক্রমে ট্যাপ করো।",
+  nmOrderFact:"{seq} — ক্রমে!",nmNextCard:"পরের কার্ড: {n}",
+  nmMorePrompt:"কোন দলে বেশি?",nmLessPrompt:"কোন দলে কম?",
+  nmSamePrompt:"কোন দলগুলো সমান?",nmSame:"সমান",
+  nmSignPrompt:"মাঝখানে কোন চিহ্নটি বসবে?",nmSignSay:"{a} … {b}। মাঝখানে কোন চিহ্ন বসবে: বড়, ছোট না সমান?",
+  nmMoreFact:"{a}, {b}-এর চেয়ে বেশি।",nmLessFact:"{a}, {b}-এর চেয়ে কম।",nmSameFact:"{a} আর {b} সমান!",
+  nmSignFact:"{a} {sign} {b}",
+  nmShapePrompt:"{shape} খুঁজো!",nmSidesPrompt:"কোন আকৃতির {n}টি বাহু আছে?",
+  nmCornersPrompt:"কোন আকৃতির {n}টি কোণ আছে?",
+  nmShapeFact:"{shape} — {n}টি বাহু আর {n}টি কোণ!",nmCircleFact:"বৃত্ত — গোল গোল, কোনো কোণ নেই!",
+  nmPatternPrompt:"প্যারেডে এরপর কী আসবে?",nmPatternFact:"প্যাটার্নটি পুনরাবৃত্ত হয়: {unit}!",
+  nmAddPrompt:"{a} + {b} = ?",nmTakePrompt:"{a} − {b} = ?",
+  nmAddSay:"{a} যোগ {b}। মোট কত?",nmTakeSay:"{a} থেকে {b} বিয়োগ। কত বাকি?",
+  nmAddFact:"{a} + {b} = {r}!",nmTakeFact:"{a} − {b} = {r}!",
+  nmTapToCount:"একসঙ্গে গুনতে জিনিসগুলোতে ট্যাপ করো।",
+  nmParentTitle:"সংখ্যা ও গণিতের অগ্রগতি",
+  nmParentSub:"সংখ্যার জগতে খেলা, তারা আর ঘোরা সংখ্যা। তারা খেলায় অংশগ্রহণ আর প্রথম চেষ্টার সাফল্য উদ্‌যাপন করে — এটি দক্ষতার পরীক্ষা নয়।",
+  nmParentNumbers:"ঘোরা সংখ্যা: ২০টির মধ্যে {n}",
+  nmWhyNew:"সংখ্যা নিয়ে খেলার নতুন উপায়",nmWhyLeast:"এখন পর্যন্ত সবচেয়ে কম অনুশীলন করা দক্ষতা",
+  nmWhyNumbers:"{numbers} সংখ্যাগুলো এখনো নতুন — Count With Fino-তে দেখা করুন",
+  nmWhyTrace:"ট্রেসিং ধীরে ধীরে সংখ্যার আকার গড়ে"});
 var lang="en";try{lang=localStorage.getItem("pl-lang")||"en"}catch(e){}
 if(!STR[lang])lang="en";
 function t(k,vars){var s=(STR[lang]&&STR[lang][k])||STR.en[k]||k;
@@ -1899,7 +2126,7 @@ function t(k,vars){var s=(STR[lang]&&STR[lang][k])||STR.en[k]||k;
 function setLang(l){if(!STR[l])return;lang=l;
   try{localStorage.setItem("pl-lang",l)}catch(e){}
   document.documentElement.lang=l==="hi"?"hi":l==="bn"?"bn":"en";
-  homeSig="";navSig="";parentSig="";shellSig="";p1ParentSig="";refresh();if(typeof p1State!=="undefined"&&p1State)renderP1(false)}
+  homeSig="";navSig="";parentSig="";shellSig="";p1ParentSig="";nmParentSig="";refresh();if(typeof p1State!=="undefined"&&p1State)renderP1(false)}
 
 /* ---------- Audio manager: volume + no-overlap speech ----------
    Existing iOS-safe engine stays in charge of unlocking/mute. We add a
@@ -2001,7 +2228,8 @@ var WORLDS=[
          ["Hindi worksheets",{tab:"Worksheets",filter:["Hindi"]}],
          ["Word Builder",{tab:"Games",open:"Word Builder"}]]},
  {id:"numbers",icon:"numbers",accent:"#1d6fb8",soft:"#e1f0fc",sub:"numbersSub",
-  chips:[["Maths worksheets",{tab:"Worksheets",filter:["Maths"]}],
+  chips:[["Count With Fino",{p1:"count-with-fino"}],
+         ["Maths worksheets",{tab:"Worksheets",filter:["Maths"]}],
          ["Balloon Maths",{tab:"Games",open:"Balloon Maths"}],
          ["Number Quest",{tab:"Games",open:"Number Quest"}],
          ["Clock Master",{tab:"Games",open:"Clock Master"}]]},
@@ -2027,7 +2255,7 @@ function worldLabel(id){return t(id==="progress"?"myProgress":id==="parent"?"par
 function worldAction(id){
   return {home:{tab:"Home"},
     alphabet:{p1:"world"},
-    numbers:{tab:"Worksheets",filter:["Maths"]},
+    numbers:{p1:"numbers-world"},
     discover:{tab:"Worksheets",filter:["Science","My World","India GK","World GK"]},
     art:{tab:"Activities",scroll:"Drawing Pad"},
     brain:{tab:"Games",scroll:"Memory Match"},
@@ -2077,7 +2305,9 @@ function tryStep(action){
 function go(action){
   if(!action)return;
   if(action.p1){
-    if(action.p1==="world")openP1World();else openP1Activity(action.p1);
+    if(action.p1==="world")openP1World();
+    else if(action.p1==="numbers-world")openNMWorld();
+    else openP1Activity(action.p1);
     return;
   }
   if(typeof p1State!=="undefined"&&p1State)closeP1();
@@ -2111,7 +2341,7 @@ function isPlayer(){
       .test((b.textContent||"").replace(/\s+/g," ").trim())});
 }
 function currentWorld(){
-  if(typeof p1State!=="undefined"&&p1State)return "alphabet";
+  if(typeof p1State!=="undefined"&&p1State)return p1State.world||"alphabet";
   if(isHome())return "home";
   var h=($("main h1")||{}).textContent||"";
   if(/Fun Games/.test(h))return "brain";
@@ -2154,6 +2384,8 @@ var BADGES=[{stars:3,name:"First Sprout"},{stars:10,name:"Rising Star"},{stars:2
   {stars:50,name:"Champion"},{stars:100,name:"Learning Royalty"}];
 var DISCOVERY=[
  {title:"Letter Sounds",action:{p1:"letter-sounds"}},
+ {title:"Count With Fino",action:{p1:"count-with-fino"}},
+ {title:"Shape Hunt",action:{p1:"shape-hunt"}},
  {title:"Word Builder",action:{tab:"Games",open:"Word Builder"}},
  {title:"Listening Ears",action:{p1:"listening-ears"}},
  {title:"Balloon Maths",action:{tab:"Games",open:"Balloon Maths"}},
@@ -2167,6 +2399,7 @@ var DISCOVERY=[
  {title:"Odd One Out",action:{tab:"Games",open:"Odd One Out"}}];
 function worldOfTitle(title){
   var s=(title||"").toLowerCase();
+  if(/count with fino|number tracing|number order|more or less|shape hunt|pattern parade|add & take away/.test(s))return "numbers";
   if(/balloon|number quest|clock|maths|times|shapes, measure|count/.test(s))return "numbers";
   if(/word builder|grammar|english|hindi|letter|phonics|reading/.test(s))return "alphabet";
   if(/starts with|lowercase|tracing|picture–word|picture-word|build-a-word|listening ears/.test(s))return "alphabet";
@@ -2674,9 +2907,9 @@ var P1_ACTS=[
  {id:"picture-word",title:"Picture–Word Match",tk:"actPicWord",sk:"actPicWordSub",gk:"actPicWordGoal",hk:"actPicWordHow",glyph:"🐱cat",accent:"#1e7a46",soft:"#dff5e6"},
  {id:"build-a-word",title:"Build-a-Word",tk:"actBuild",sk:"actBuildSub",gk:"actBuildGoal",hk:"actBuildHow",glyph:"C-A-T",accent:"#9a6a00",soft:"#fff3c4"},
  {id:"listening-ears",title:"Listening Ears",tk:"actListen",sk:"actListenSub",gk:"actListenGoal",hk:"actListenHow",glyph:"👂",accent:"#1d6fb8",soft:"#e1f0fc"}];
-function p1Act(id){return P1_ACTS.filter(function(a){return a.id===id})[0]}
+function p1Act(id){return P1_ACTS.concat(typeof NM_ACTS!=="undefined"?NM_ACTS:[]).filter(function(a){return a.id===id})[0]}
 function p1IdForTitle(title){
-  var a=P1_ACTS.filter(function(x){return x.title===title})[0];return a?a.id:null}
+  var a=P1_ACTS.concat(typeof NM_ACTS!=="undefined"?NM_ACTS:[]).filter(function(x){return x.title===title})[0];return a?a.id:null}
 function p1Letter(ch){return P1_LETTERS.filter(function(l){return l.letter===ch})[0]}
 function p1Level(){var b=(progress().profile||{}).ageBand;
   return b==="tiny"?0:b==="kg"?1:2} /* 3-4 / 5-6 / 7-8 and older */
@@ -2711,7 +2944,7 @@ function awardP1(id,title,score,total,stars){
   }catch(e){}
   try{if(window.__plQueryClient)
     window.__plQueryClient.invalidateQueries({queryKey:["state"]})}catch(e){}
-  homeSig="";parentSig="";p1ParentSig="";schedule();
+  homeSig="";parentSig="";p1ParentSig="";nmParentSig="";schedule();
 }
 /* Speech queue: instruction in the UI language, phonics in English,
    never overlapping (each part waits for the previous to finish). */
@@ -2737,16 +2970,19 @@ function p1Gentle(){var a=t("p1Gentle");return a[Math.floor(Math.random()*a.leng
 
 var p1State=null,p1ParentSig="";
 function openP1World(){
-  p1State={screen:"world",actId:null,explorer:(p1State&&p1State.explorer)||"A",
+  p1State={screen:"world",world:"alphabet",actId:null,explorer:(p1State&&p1State.explorer)||"A",
     sayParts:null,feedback:null};
   renderP1(true);
 }
 function openP1Activity(id,opts){
   var act=p1Act(id);if(!act)return;
   var stats=p1Stats();
-  p1State={screen:"intro",actId:id,opts:opts||{},group:stats.group||"all",
+  p1State={screen:"intro",world:nmIsAct(id)?"numbers":"alphabet",actId:id,opts:opts||{},group:stats.group||"all",
+    explorerNum:(p1State&&p1State.explorerNum)||5,
     round:0,total:0,score:0,locked:false,feedback:null,sayParts:null,
-    awarded:false,tracedLetters:[],traceLetter:(opts&&opts.letter)||"A",traceLower:false};
+    awarded:false,tracedLetters:[],
+    traceLetter:(opts&&opts.letter)||(opts&&opts.number!=null?String(opts.number):null)
+      ||(id==="number-tracing"?"1":"A"),traceLower:false};
   renderP1(true);
 }
 function closeP1(){
@@ -2781,7 +3017,7 @@ document.addEventListener("click",function(e){
 },true);
 document.addEventListener("keydown",function(e){
   if(!p1State||e.key!=="Escape")return;
-  if(p1State.screen==="world")closeP1();else openP1World();
+  if(p1State.screen==="world")closeP1();else if(p1State.world==="numbers")openNMWorld();else openP1World();
 });
 
 function p1FinoState(){
@@ -2795,8 +3031,8 @@ function renderP1(focusTop){
   var main=$("main");if(!main||!p1State)return;
   var sec=document.createElement("section");
   sec.className="p1-screen";
-  sec.setAttribute("aria-label",t("alphabet"));
-  if(p1State.screen==="world")sec.innerHTML=p1WorldHtml();
+  sec.setAttribute("aria-label",t(p1State.world==="numbers"?"numbers":"alphabet"));
+  if(p1State.screen==="world")sec.innerHTML=p1State.world==="numbers"?nmWorldHtml():p1WorldHtml();
   else if(p1State.screen==="intro")sec.innerHTML=p1IntroHtml();
   else if(p1State.screen==="complete")sec.innerHTML=p1CompleteHtml();
   else sec.innerHTML=p1PlayHtml();
@@ -2805,7 +3041,7 @@ function renderP1(focusTop){
   if(existing)existing.replaceWith(sec);else main.appendChild(sec);
   main.classList.add("p1-open");
   wireP1(sec);
-  if(p1State.screen==="play"&&p1State.actId==="letter-tracing")initTraceCanvas(sec);
+  if(p1State.screen==="play"&&(p1State.actId==="letter-tracing"||p1State.actId==="number-tracing"))initTraceCanvas(sec);
   if(focusTop){
     window.scrollTo({top:0,behavior:reduced()||calm()?"auto":"smooth"});
     var h=$("h2",sec);if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}
@@ -2857,6 +3093,7 @@ function p1WorldHtml(){
     +esc(t("p1WordBuilder"))+"</button></div></div>";
 }
 function p1DemoHtml(id){
+  if(nmIsAct(id))return nmDemoHtml(id);
   if(id==="letter-sounds")return '<div class="p1-letter-detail"><span class="p1-big-letter">Aa</span> '
     +'<span class="p1-big-pic">🍎</span> <p class="p1-say">A says “ah” — Apple</p></div>';
   if(id==="starts-with")return '<div class="p1-letter-detail"><span class="p1-big-letter">A?</span> '
@@ -2884,7 +3121,7 @@ function p1IntroHtml(){
         return '<button type="button" class="p0-chip" data-p1-group="'+o[0]+'" aria-pressed="'
           +(p1State.group===o[0])+'">'+esc(o[1])+"</button>"}).join(" ")+"</div>";
   }
-  return '<button type="button" class="p0-tool p1-back" data-p1-world>← '+esc(t("p1BackWorld"))+"</button>"
+  return '<button type="button" class="p0-tool p1-back" data-p1-world>← '+esc(t(p1State.world==="numbers"?"nmBackWorld":"p1BackWorld"))+"</button>"
     +'<div class="p1-card p1-stage"><div class="p1-prompt">'+finoEl("happy")
     +"<div><h2>"+esc(t(act.tk))+"</h2>"
     +'<p class="p1-prompt-sub"><strong>'+esc(t("p1Goal"))+":</strong> "+esc(t(act.gk))+"</p></div></div>"
@@ -2907,7 +3144,7 @@ function p1CompleteHtml(){
     +"<p>"+esc(t("p1ScoreLine",{score:p1State.score,total:p1State.total}))+"</p>"
     +'<div class="p1-row"><button type="button" class="p0-action sunny" data-p1-again>▶ '
     +esc(t("p1PlayAgain"))+'</button> <button type="button" class="p0-action" data-p1-world>'
-    +esc(t("p1MoreFun"))+"</button></div></div>";
+    +esc(t(p1State.world==="numbers"?"nmMoreFun":"p1MoreFun"))+"</button></div></div>";
 }
 function p1StarsText(n){
   return n===1&&STR[lang].p1StarEarned1?t("p1StarEarned1"):t("p1StarsEarned",{n:n});
@@ -2945,6 +3182,7 @@ function p1DistractorLetters(target,n){
   return picked;
 }
 function beginP1Play(){
+  if(nmIsAct(p1State.actId)){beginNMPlay();return}
   var id=p1State.actId,level=p1Level();
   p1State.screen="play";p1State.round=0;p1State.score=0;
   p1State.feedback=null;p1State.locked=false;p1State.awarded=false;
@@ -2986,6 +3224,7 @@ function beginP1Play(){
   sayP1Prompt();
 }
 function setupP1Round(){
+  if(nmIsAct(p1State.actId)){setupNMRound();return}
   var id=p1State.actId;
   p1State.feedback=null;p1State.locked=false;p1State.roundTries=0;
   if(id==="letter-sounds"||id==="starts-with"){
@@ -3033,6 +3272,7 @@ function setupP1Round(){
   }
 }
 function p1Prompt(){
+  if(nmIsAct(p1State.actId))return nmPrompt();
   var id=p1State.actId,c=p1State.current||{};
   if(id==="letter-sounds"){
     return c.letterRound?t("p1WhichLetter",{sound:c.letter.sound})
@@ -3047,6 +3287,7 @@ function p1Prompt(){
   return "";
 }
 function p1PromptSub(){
+  if(nmIsAct(p1State.actId))return nmPromptSub();
   var id=p1State.actId,c=p1State.current||{};
   if(id==="letter-sounds"&&!soundOn())
     return c.letter.letter+" says “"+c.letter.sound+"”";
@@ -3061,6 +3302,7 @@ function p1PromptSub(){
   return "";
 }
 function sayP1Prompt(){
+  if(nmIsAct(p1State.actId)){sayNMPrompt();return}
   var id=p1State.actId,c=p1State.current||{},parts=[];
   if(id==="letter-sounds"){
     parts=[{text:p1Prompt()},{text:c.letter.letter+" says "+c.letter.sound+".",lang:"en-IN"}];
@@ -3085,20 +3327,21 @@ function sayP1Prompt(){
 }
 function p1PlayHtml(){
   var act=p1Act(p1State.actId),id=act.id;
-  var roundLabel=(id==="case-match"||id==="letter-tracing")
+  var roundLabel=(id==="case-match"||id==="letter-tracing"||id==="number-tracing")
     ?t("p1Round",{n:Math.min(p1State.round+1,p1State.total),total:p1State.total})
     :t("p1Round",{n:p1State.round+1,total:p1State.total});
   var pct=p1State.total?Math.round(100*(p1State.round)/p1State.total):0;
   if(id==="case-match")pct=Math.round(100*Object.keys(p1State.matched).length/p1State.total);
-  if(id==="letter-tracing")pct=Math.round(100*p1State.tracedLetters.length/p1State.total);
+  if(id==="letter-tracing"||id==="number-tracing")pct=Math.round(100*p1State.tracedLetters.length/p1State.total);
   var body="";
   if(id==="letter-sounds"||id==="starts-with")body=p1ChoiceHtml(true);
   else if(id==="picture-word"||id==="listening-ears")body=p1ChoiceHtml(false);
   else if(id==="case-match")body=p1MatchHtml();
   else if(id==="build-a-word")body=p1BuildHtml();
   else if(id==="letter-tracing")body=p1TraceHtml();
+  else if(nmIsAct(id))body=nmPlayBodyHtml();
   var fb=p1State.feedback;
-  return '<button type="button" class="p0-tool p1-back" data-p1-world>← '+esc(t("p1BackWorld"))+"</button>"
+  return '<button type="button" class="p0-tool p1-back" data-p1-world>← '+esc(t(p1State.world==="numbers"?"nmBackWorld":"p1BackWorld"))+"</button>"
     +'<div class="p1-card p1-stage"><h2>'+esc(t(act.tk))+"</h2>"
     +"<p>"+esc(t(act.gk))+"</p>"
     +'<div class="p1-roundbar"><span class="p1-round-label">'+esc(roundLabel)+"</span> "
@@ -3113,7 +3356,7 @@ function p1PlayHtml(){
     +'<div class="p1-feedback">'
     +(fb?'<p class="p1-feedback-text '+(fb.kind==="good"?"good":"")
       +'" role="status" aria-live="polite">'+esc(fb.text)+"</p> ":"")
-    +(p1State.locked&&id!=="case-match"&&id!=="letter-tracing"
+    +(p1State.locked&&id!=="case-match"&&id!=="letter-tracing"&&id!=="number-tracing"
       ?'<button type="button" class="p0-action sunny" data-p1-next>'+esc(t("p1Next"))+" →</button>":"")
     +"</div></div>";
 }
@@ -3190,6 +3433,7 @@ function p1BuildHtml(){
     +(c.placedTiles.length?"":" disabled")+'>⌫ '+esc(t("p1Undo"))+"</button></div>";
 }
 function p1TraceDisplay(){
+  if(p1State.actId==="number-tracing")return String(p1State.traceLetter);
   return p1State.traceLower?p1State.traceLetter.toLowerCase():p1State.traceLetter;
 }
 function p1TraceHtml(){
@@ -3349,7 +3593,7 @@ function traceGuideSamples(){
   var ch=p1TraceDisplay();
   var cv=document.createElement("canvas");cv.width=380;cv.height=380;
   var ctx=cv.getContext("2d");
-  ctx.font="700 300px Fredoka, ui-rounded, sans-serif";
+  ctx.font="700 "+(ch.length>1?210:300)+"px Fredoka, ui-rounded, sans-serif";
   ctx.textAlign="center";ctx.textBaseline="middle";
   ctx.fillStyle="#000";ctx.fillText(ch,190,200);
   var data=ctx.getImageData(0,0,380,380).data,samples=[];
@@ -3382,7 +3626,7 @@ function drawTrace(canvas){
     ctx.beginPath();ctx.moveTo(0,W*g/4);ctx.lineTo(W,W*g/4);ctx.stroke();
   }
   var ch=p1TraceDisplay();
-  ctx.font="700 600px Fredoka, ui-rounded, sans-serif";
+  ctx.font="700 "+(ch.length>1?420:600)+"px Fredoka, ui-rounded, sans-serif";
   ctx.textAlign="center";ctx.textBaseline="middle";
   ctx.fillStyle="rgba(106,75,196,0.08)";ctx.fillText(ch,W/2,W/2+20);
   ctx.setLineDash([4,26]);ctx.lineWidth=9;ctx.strokeStyle="#b9a5ec";
@@ -3479,6 +3723,7 @@ function traceReset(letter,lower){
   renderP1(false);sayP1Prompt();
 }
 function traceDone(){
+  if(p1State.actId==="number-tracing"){nmTraceDone();return}
   if(!p1State.trace.strokes.length){
     p1State.feedback={kind:"gentle",text:p1Gentle()+" "+t("p1TraceKeep")};
     renderP1(false);p1Say([{text:p1State.feedback.text}]);return;
@@ -3503,7 +3748,8 @@ function traceDone(){
 /* ---------- Wiring ---------- */
 function wireP1(sec){
   $$("[data-p1-world]",sec).forEach(function(b){
-    b.addEventListener("click",openP1World)});
+    b.addEventListener("click",function(){
+      if(p1State&&p1State.world==="numbers")openNMWorld();else openP1World()})});
   $$("[data-p1-letter]",sec).forEach(function(b){
     b.addEventListener("click",function(){
       p1State.explorer=b.dataset.p1Letter;
@@ -3592,6 +3838,739 @@ function wireP1(sec){
   var finish=$("[data-p1-trace-finish]",sec);
   if(finish)finish.addEventListener("click",function(){
     finishP1(Math.min(p1State.tracedLetters.length,p1State.total),p1State.total)});
+  wireNM(sec);
+}
+
+/* ===== P1 Numbers & Maths world =====
+   Seven playable activities + 1-20 explorer, inside the same P0/P1
+   shell, audio and language system as Alphabet & Reading. Completions
+   record into the existing progress store (kind "game", refId "p1-*")
+   so Continue/Recent/Recommended/Today's Discovery/My Progress/Parent
+   Corner all pick them up; number-level exploration dots live in their
+   own key and never touch the profile. */
+var NM_NUM_WORDS={
+ en:["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"],
+ hi:["शून्य","एक","दो","तीन","चार","पाँच","छह","सात","आठ","नौ","दस","ग्यारह","बारह","तेरह","चौदह","पंद्रह","सोलह","सत्रह","अठारह","उन्नीस","बीस"],
+ bn:["শূন্য","এক","দুই","তিন","চার","পাঁচ","ছয়","সাত","আট","নয়","দশ","এগারো","বারো","তেরো","চৌদ্দ","পনেরো","ষোলো","সতেরো","আঠারো","উনিশ","বিশ"]};
+function nmNumWord(n){var a=NM_NUM_WORDS[lang]||NM_NUM_WORDS.en;
+  return a[n]!=null?a[n]:String(n)}
+var NM_OBJECTS=[
+ {pic:"🍎",en:["apple","apples"],hi:"सेब",bn:"আপেল"},
+ {pic:"⭐",en:["star","stars"],hi:"तारे",bn:"তারা"},
+ {pic:"⚽",en:["ball","balls"],hi:"गेंदें",bn:"বল"},
+ {pic:"🐟",en:["fish","fish"],hi:"मछलियाँ",bn:"মাছ"},
+ {pic:"🌸",en:["flower","flowers"],hi:"फूल",bn:"ফুল"},
+ {pic:"🎈",en:["balloon","balloons"],hi:"गुब्बारे",bn:"বেলুন"},
+ {pic:"🍊",en:["orange","oranges"],hi:"संतरे",bn:"কমলা"},
+ {pic:"🦋",en:["butterfly","butterflies"],hi:"तितलियाँ",bn:"প্রজাপতি"}];
+function nmObjName(o,plural){
+  if(lang==="hi")return o.hi;if(lang==="bn")return o.bn;
+  return plural?o.en[1]:o.en[0]}
+var NM_SHAPES=[
+ {id:"circle",sides:0,color:"#1d6fb8",name:{en:"circle",hi:"गोला",bn:"বৃত্ত"}},
+ {id:"square",sides:4,color:"#c2432e",name:{en:"square",hi:"वर्ग",bn:"বর্গ"}},
+ {id:"triangle",sides:3,color:"#1e7a46",name:{en:"triangle",hi:"त्रिभुज",bn:"ত্রিভুজ"}},
+ {id:"star",sides:0,color:"#e8a90c",name:{en:"star",hi:"तारा",bn:"তারা"}},
+ {id:"rectangle",sides:4,color:"#6a4bc4",name:{en:"rectangle",hi:"आयत",bn:"আয়তক্ষেত্র"}},
+ {id:"diamond",sides:4,color:"#a03a7a",name:{en:"diamond",hi:"हीरा आकार",bn:"হীরার আকৃতি"}},
+ {id:"heart",sides:0,color:"#e0527a",name:{en:"heart",hi:"दिल",bn:"হৃদয়"}},
+ {id:"oval",sides:0,color:"#0e7c86",name:{en:"oval",hi:"अंडाकार",bn:"ডিম্বাকৃতি"}},
+ {id:"pentagon",sides:5,color:"#b45309",name:{en:"pentagon",hi:"पंचभुज",bn:"পঞ্চভুজ"}},
+ {id:"hexagon",sides:6,color:"#5438a6",name:{en:"hexagon",hi:"षट्भुज",bn:"ষড়ভুজ"}}];
+function nmShapeName(s){return s.name[lang]||s.name.en}
+function nmShapeSVG(s){
+  var f='fill="'+s.color+'" stroke="rgba(51,38,94,.25)" stroke-width="3" stroke-linejoin="round"';
+  var inner="";
+  if(s.id==="circle")inner='<circle cx="50" cy="50" r="38" '+f+'/>';
+  else if(s.id==="oval")inner='<ellipse cx="50" cy="50" rx="43" ry="29" '+f+'/>';
+  else if(s.id==="square")inner='<rect x="17" y="17" width="66" height="66" rx="8" '+f+'/>';
+  else if(s.id==="rectangle")inner='<rect x="8" y="27" width="84" height="46" rx="8" '+f+'/>';
+  else if(s.id==="triangle")inner='<polygon points="50,13 89,85 11,85" '+f+'/>';
+  else if(s.id==="diamond")inner='<polygon points="50,7 87,50 50,93 13,50" '+f+'/>';
+  else if(s.id==="star")inner='<polygon points="50,7 61,38 94,38 67,58 78,91 50,71 22,91 33,58 6,38 39,38" '+f+'/>';
+  else if(s.id==="heart")inner='<path d="M50 88C19 63 11 45 11 30 11 15 24 9 34 13c8 3 14 10 16 17 2-7 8-14 16-17 10-4 23 2 23 17 0 15-8 33-39 58z" '+f+'/>';
+  else if(s.id==="pentagon")inner='<polygon points="50,9 91,40 76,89 24,89 9,40" '+f+'/>';
+  else inner='<polygon points="28,13 72,13 93,50 72,87 28,87 7,50" '+f+'/>';
+  return '<svg class="nm-shape-svg" viewBox="0 0 100 100" aria-hidden="true">'+inner+"</svg>";
+}
+var NM_PAT_THEMES=[
+ [{g:"🔴",en:"red circle",hi:"लाल गोला",bn:"লাল বৃত্ত"},
+  {g:"🟦",en:"blue square",hi:"नीला वर्ग",bn:"নীল বর্গ"},
+  {g:"🔺",en:"red triangle",hi:"लाल त्रिभुज",bn:"লাল ত্রিভুজ"},
+  {g:"⭐",en:"star",hi:"तारा",bn:"তারা"}],
+ [{g:"🍎",en:"apple",hi:"सेब",bn:"আপেল"},
+  {g:"🍌",en:"banana",hi:"केला",bn:"কলা"},
+  {g:"🍇",en:"grapes",hi:"अंगूर",bn:"আঙুর"},
+  {g:"🍊",en:"orange",hi:"संतरा",bn:"কমলা"}],
+ [{g:"🐶",en:"dog",hi:"कुत्ता",bn:"কুকুর"},
+  {g:"🐱",en:"cat",hi:"बिल्ली",bn:"বিড়াল"},
+  {g:"🐰",en:"rabbit",hi:"खरगोश",bn:"খরগোশ"},
+  {g:"🦊",en:"fox",hi:"लोमड़ी",bn:"শিয়াল"}]];
+function nmPatName(it){return it[lang]||it.en}
+var NM_ACTS=[
+ {id:"count-with-fino",title:"Count With Fino",tk:"actCount",sk:"actCountSub",gk:"actCountGoal",hk:"actCountHow",glyph:"1·2·3",accent:"#1d6fb8",soft:"#e1f0fc"},
+ {id:"number-tracing",title:"Number Tracing",tk:"actNumTrace",sk:"actNumTraceSub",gk:"actNumTraceGoal",hk:"actNumTraceHow",glyph:"✏️",accent:"#c2432e",soft:"#ffe6df"},
+ {id:"number-order",title:"Number Order",tk:"actOrder",sk:"actOrderSub",gk:"actOrderGoal",hk:"actOrderHow",glyph:"3·4·5",accent:"#5438a6",soft:"#efe9ff"},
+ {id:"more-or-less",title:"More or Less",tk:"actCompare",sk:"actCompareSub",gk:"actCompareGoal",hk:"actCompareHow",glyph:"5 > 3",accent:"#a03a7a",soft:"#fbe4f1"},
+ {id:"shape-hunt",title:"Shape Hunt",tk:"actShape",sk:"actShapeSub",gk:"actShapeGoal",hk:"actShapeHow",glyph:"△○□",accent:"#1e7a46",soft:"#dff5e6"},
+ {id:"pattern-parade",title:"Pattern Parade",tk:"actPattern",sk:"actPatternSub",gk:"actPatternGoal",hk:"actPatternHow",glyph:"●■●■",accent:"#9a6a00",soft:"#fff3c4"},
+ {id:"add-take-away",title:"Add & Take Away",tk:"actAdd",sk:"actAddSub",gk:"actAddGoal",hk:"actAddHow",glyph:"3 + 2",accent:"#0e7c86",soft:"#dff5e6"}];
+function nmIsAct(id){return NM_ACTS.some(function(a){return a.id===id})}
+function nmStats(){try{return JSON.parse(localStorage.getItem("pl-p1-numbers-v1")||"{}")}catch(e){return{}}}
+function nmSaveStats(s){try{localStorage.setItem("pl-p1-numbers-v1",JSON.stringify(s))}catch(e){}}
+function nmMarkNumber(n,field){if(n<1||n>20)return;var s=nmStats();s.numbers=s.numbers||{};
+  var L=s.numbers[n]=s.numbers[n]||{};L[field]=(L[field]||0)+1;nmSaveStats(s)}
+function nmNumberState(n){var L=(nmStats().numbers||{})[n]||{};
+  if((L.correct||0)>=2||((L.traced||0)>=1&&(L.correct||0)>=1))return "full";
+  if(L.seen||L.tries||L.traced||L.correct)return "half";return ""}
+function nmExploredCount(){var c=0;for(var n=1;n<=20;n++)if(nmNumberState(n)!=="")c++;return c}
+function nmRand(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function nmNumOptions(answer,min,max){
+  var cand=[answer-2,answer-1,answer+1,answer+2,answer-3,answer+3,answer+10,answer-10]
+    .filter(function(v){return v>=min&&v<=max&&v!==answer});
+  cand=p1Shuffle(cand).slice(0,p1OptCount()-1);
+  var guard=0;
+  while(cand.length<p1OptCount()-1&&guard++<60){
+    var v=nmRand(min,max);
+    if(v!==answer&&cand.indexOf(v)<0)cand.push(v);
+  }
+  return p1Shuffle([answer].concat(cand)).map(function(v){
+    return {value:v,correct:v===answer}});
+}
+function openNMWorld(){
+  p1State={screen:"world",world:"numbers",actId:null,
+    explorerNum:(p1State&&p1State.explorerNum)||5,sayParts:null,feedback:null};
+  renderP1(true);
+}
+function nmWorldHtml(){
+  var sel=p1State.explorerNum||5;
+  var obj=NM_OBJECTS[(sel-1)%NM_OBJECTS.length];
+  var numsHtml="";
+  for(var n=1;n<=20;n++){
+    numsHtml+='<button type="button" class="p1-letter-btn" data-nm-number="'+n+'"'
+      +' aria-pressed="'+(sel===n)+'" aria-label="'+esc(n+" — "+nmNumWord(n))+'">'
+      +n+' <span class="p1-dot '+nmNumberState(n)+'" aria-hidden="true"></span></button> ';
+  }
+  var objsHtml="";
+  for(var i=0;i<sel;i++)objsHtml+='<span aria-hidden="true">'+obj.pic+"</span> ";
+  var frames="",remaining=sel;
+  while(remaining>0||frames===""){
+    var inFrame=Math.min(10,remaining);frames+='<span class="nm-tenframe" aria-hidden="true">';
+    for(var c=0;c<10;c++)frames+='<i class="'+(c<inFrame?"on":"")+'"></i>';
+    frames+="</span> ";remaining-=inFrame;
+    if(remaining<=0)break;
+  }
+  var actsHtml=NM_ACTS.map(function(a){
+    var best=p1BestStars(a.id);
+    var stars=[1,2,3].map(function(k){return k<=best?"★":"☆"}).join("");
+    return '<button type="button" class="p1-act-card" data-nm-act="'+a.id+'"'
+      +' style="--p1-soft:'+a.soft+';--p1-accent:'+a.accent+'"'
+      +' aria-label="'+esc(t("p1OpenActivity",{title:t(a.tk)}))+'">'
+      +'<span class="p1-act-glyph nm-glyph" aria-hidden="true">'+esc(a.glyph)+"</span> "
+      +"<h3>"+esc(t(a.tk))+"</h3> <p>"+esc(t(a.sk))+"</p>"
+      +'<span class="p1-act-meta"><span class="p1-tag">'+esc(t("p1AgeTag"))+"</span> "
+      +(best?'<span class="p1-best" aria-label="'+esc(t("p1Best")+" "+best+" / 3")+'">'+stars+"</span> ":"")
+      +'<span class="p1-play">'+esc(t("p1Play"))+" ▶</span></span></button>"}).join(" ");
+  return '<div class="p1-card p1-hero nm-hero">'+finoEl("happy")
+    +"<div><h2>"+esc(t("numbers"))+"</h2><p>"+esc(t("nmWorldSub"))+"</p>"
+    +'<p class="p1-say">'+esc(t("nmExplored",{n:nmExploredCount()}))+"</p></div></div>"
+    +'<div class="p1-card"><h3>'+esc(t("nmExplorer"))+"</h3><p>"+esc(t("nmExplorerSub"))+"</p>"
+    +'<div class="nm-explorer-grid" role="group" aria-label="'+esc(t("nmExplorer"))+'">'+numsHtml+"</div>"
+    +'<div class="p1-letter-detail"><span class="p1-big-letter" aria-hidden="true">'+sel+"</span> "
+    +"<div><p class=\"p1-say\">"+esc(sel+" — "+nmNumWord(sel)
+      +(lang!=="en"?" · "+NM_NUM_WORDS.en[sel]:""))+"</p>"
+    +'<p class="nm-detail-objects" role="img" aria-label="'
+    +esc(t("nmCountFact",{n:sel,objects:nmObjName(obj,true)}))+'">'+objsHtml+"</p>"
+    +'<p class="nm-tenframes">'+frames+"</p>"
+    +'<div class="p1-row"><button type="button" class="p0-action" data-nm-hear-number>🔊 '
+    +esc(t("p1HearIt"))+'</button> <button type="button" class="p0-tool" data-nm-trace-number>✏️ '
+    +esc(t("p1TraceIt"))+" "+sel+"</button></div></div></div></div>"
+    +'<div class="p1-card"><h3>'+esc(t("nmActivities"))+'</h3>'
+    +'<div class="p1-act-grid">'+actsHtml+"</div></div>"
+    +'<div class="p1-card"><h3>'+esc(t("nmKeepExploring"))+"</h3><p>"+esc(t("nmKeepSub"))+"</p>"
+    +'<div class="p1-row"><button type="button" class="p0-chip" data-nm-keep="ws">'
+    +esc(t("nmMathsWs"))+'</button> <button type="button" class="p0-chip" data-nm-keep="Balloon Maths">'
+    +"Balloon Maths</button> "
+    +'<button type="button" class="p0-chip" data-nm-keep="Number Quest">Number Quest</button> '
+    +'<button type="button" class="p0-chip" data-nm-keep="Clock Master">Clock Master</button>'
+    +"</div></div>";
+}
+function nmDemoHtml(id){
+  if(id==="count-with-fino")return '<div class="p1-letter-detail"><span class="p1-big-pic">🍎 🍎 🍎</span> '
+    +'<p class="p1-say">1 … 2 … 3 — '+esc(t("nmCountFact",{n:3,objects:nmObjName(NM_OBJECTS[0],true)}))+"</p></div>";
+  if(id==="number-tracing")return '<div class="p1-letter-detail"><span class="p1-big-letter">5</span> '
+    +'<p class="p1-say">· · · follow the dots · · ·</p></div>';
+  if(id==="number-order")return '<div class="p1-letter-detail"><span class="nm-seq">'
+    +'<span class="nm-seq-card">3</span> <span class="nm-seq-card">4</span> '
+    +'<span class="nm-seq-card missing">?</span> <span class="nm-seq-card">6</span></span></div>';
+  if(id==="more-or-less")return '<div class="p1-letter-detail"><span class="p1-big-pic">🍎🍎🍎🍎🍎</span> '
+    +'<p class="p1-say">5 &gt; 3</p> <span class="p1-big-pic">🍎🍎🍎</span></div>';
+  if(id==="shape-hunt")return '<div class="p1-letter-detail">'
+    +nmShapeSVG(NM_SHAPES[2])+" "+nmShapeSVG(NM_SHAPES[0])+" "+nmShapeSVG(NM_SHAPES[3])+"</div>";
+  if(id==="pattern-parade")return '<div class="p1-letter-detail"><span class="nm-pattern">'
+    +'<span class="nm-pat-tile">🔴</span> <span class="nm-pat-tile">🟦</span> '
+    +'<span class="nm-pat-tile">🔴</span> <span class="nm-pat-tile">🟦</span> '
+    +'<span class="nm-pat-tile missing">?</span></span></div>';
+  return '<div class="p1-letter-detail"><span class="p1-big-pic">🍎🍎🍎</span> '
+    +'<p class="p1-say">3 + 2 = 5</p> <span class="p1-big-pic">🍎🍎</span></div>';
+}
+/* ---------- Round generation ---------- */
+function beginNMPlay(){
+  var id=p1State.actId,level=p1Level();
+  p1State.screen="play";p1State.round=0;p1State.score=0;
+  p1State.feedback=null;p1State.locked=false;p1State.awarded=false;
+  p1State.tracedLetters=[];
+  if(id==="number-tracing"){
+    p1State.total=3;
+    p1State.trace={strokes:[],covered:{},samples:null,brush:{x:0.5,y:0.5,down:false}};
+    if(p1State.opts&&p1State.opts.number!=null)
+      p1State.traceLetter=String(p1State.opts.number);
+  }else if(id==="count-with-fino"){
+    var range=[[2,6],[4,12],[7,20]][level],pool=[];
+    for(var n=range[0];n<=range[1];n++)pool.push(n);
+    p1State.total=p1RoundCount();
+    p1State.targets=p1Shuffle(pool).slice(0,p1State.total);
+  }else if(id==="shape-hunt"){
+    p1State.total=p1RoundCount();
+    var shapes=level===0?NM_SHAPES.slice(0,4)
+      :level===1?NM_SHAPES.slice(0,8):NM_SHAPES;
+    p1State.targets=p1Sample(shapes,p1State.total);
+  }else{
+    p1State.total=p1RoundCount();
+  }
+  setupNMRound();
+  renderP1(true);
+  sayNMPrompt();
+}
+function setupNMRound(){
+  var id=p1State.actId,level=p1Level(),r=p1State.round;
+  p1State.feedback=null;p1State.locked=false;p1State.roundTries=0;
+  if(id==="count-with-fino"){
+    var n=p1State.targets[r];
+    p1State.current={n:n,obj:NM_OBJECTS[(r*2+level)%NM_OBJECTS.length],
+      counted:[],options:nmNumOptions(n,1,20)};
+  }else if(id==="number-order"){
+    if(r%2===0){ /* missing number */
+      var step=level===2?[1,2,5][nmRand(0,2)]:1;
+      var len=[4,5,5][level],maxStart=[10,20,50][level]-(len-1)*step;
+      var start=nmRand(1,Math.max(1,maxStart));
+      var seq=[];for(var i=0;i<len;i++)seq.push(start+i*step);
+      var miss=nmRand(1,len-2);
+      p1State.current={mode:"missing",seq:seq,miss:miss,answer:seq[miss],
+        options:nmNumOptions(seq[miss],1,60)};
+    }else{ /* arrange smallest to biggest */
+      var count=[3,4,5][level],hi=[10,20,50][level],vals=[];
+      while(vals.length<count){var v=nmRand(1,hi);if(vals.indexOf(v)<0)vals.push(v)}
+      var sorted=vals.slice().sort(function(a,b){return a-b});
+      var cards=p1Shuffle(vals);
+      if(cards.join()===sorted.join())cards=p1Shuffle(vals);
+      p1State.current={mode:"arrange",sorted:sorted,cards:cards,placed:[],mistakes:0};
+    }
+  }else if(id==="more-or-less"){
+    var obj=NM_OBJECTS[nmRand(0,NM_OBJECTS.length-1)];
+    if(level===2&&r%2===1){ /* sign round */
+      var a=nmRand(2,50),b=Math.random()<0.25?a:nmRand(2,50);
+      var sign=a>b?">":a<b?"<":"=";
+      p1State.current={mode:"sign",a:a,b:b,obj:obj,answer:sign,
+        options:[">","<","="].map(function(s){return{value:s,correct:s===sign}})};
+    }else{
+      var kind=(level>=1&&r%3===2)?"same":(r%2===0?"more":"less");
+      var lo=[1,2,5][level],hi2=[6,12,20][level],x,y;
+      if(kind==="same"){x=y=nmRand(lo,hi2)}
+      else{
+        x=nmRand(lo,hi2);y=nmRand(lo,hi2);
+        var guard=0;
+        while(Math.abs(x-y)<(level===0?2:1)&&guard++<40)y=nmRand(lo,hi2);
+        if(x===y)y=x<hi2?x+1:x-1;
+      }
+      var correctKind=kind==="same"?"same"
+        :kind==="more"?(x>y?"left":"right"):(x<y?"left":"right");
+      p1State.current={mode:"groups",kind:kind,a:x,b:y,obj:obj,
+        options:["left","right","same"].map(function(k){
+          return{value:k,correct:k===correctKind}})};
+    }
+  }else if(id==="shape-hunt"){
+    var target=p1State.targets[r];
+    var sidesMode=level===2&&r%2===1;
+    if(sidesMode&&target.sides===0)
+      target=p1Sample(NM_SHAPES.filter(function(s){return s.sides>0}),1)[0];
+    var opts;
+    if(sidesMode){
+      var others=p1Sample(NM_SHAPES.filter(function(s){
+        return s.sides>0&&s.sides!==target.sides}),p1OptCount()-1);
+      /* one option per side-count so the answer is never ambiguous */
+      var seen={},uniq=[];
+      others.forEach(function(s){if(!seen[s.sides]){seen[s.sides]=1;uniq.push(s)}});
+      if(target.sides!==0&&uniq.length<p1OptCount()-1){
+        var round=p1Sample(NM_SHAPES.filter(function(s){return s.sides===0}),1)[0];
+        if(round)uniq.push(round);
+      }
+      opts=p1Shuffle([target].concat(uniq.slice(0,p1OptCount()-1)));
+    }else{
+      var pool=level===0?NM_SHAPES.slice(0,4)
+        :level===1?NM_SHAPES.slice(0,8):NM_SHAPES;
+      opts=p1Shuffle([target].concat(p1Sample(pool,p1OptCount()-1,[target])));
+    }
+    p1State.current={target:target,sidesMode:sidesMode,
+      corners:sidesMode&&r%4===3,
+      options:opts.map(function(s){return{value:s.id,shape:s,correct:s.id===target.id}})};
+  }else if(id==="pattern-parade"){
+    var theme=NM_PAT_THEMES[r%NM_PAT_THEMES.length];
+    var types=level===0?[[0,1]]
+      :level===1?[[0,1],[0,0,1],[0,1,1],[0,1,2]]
+      :[[0,1,2],[0,1,1],[0,1,1,2],[0,0,1,2]];
+    var pat=types[nmRand(0,types.length-1)];
+    var items=p1Shuffle(theme).slice(0,3);
+    var unit=pat.map(function(k){return items[k]});
+    var shown=[];for(var i2=0;i2<6;i2++)shown.push(unit[i2%unit.length]);
+    var answer=unit[6%unit.length];
+    var optItems=p1Shuffle([answer].concat(
+      p1Sample(theme,p1OptCount()-1,[answer])));
+    p1State.current={theme:theme,unit:unit,shown:shown,answer:answer,
+      options:optItems.map(function(it){
+        return{value:it.g,item:it,correct:it===answer}})};
+  }else if(id==="add-take-away"){
+    var o=NM_OBJECTS[nmRand(0,NM_OBJECTS.length-1)],a2,b2;
+    if(r%2===0){ /* addition */
+      var cap=[5,10,20][level];
+      a2=nmRand(1,cap-1);b2=nmRand(1,cap-a2);
+      p1State.current={mode:"add",a:a2,b:b2,obj:o,counted:[],
+        options:nmNumOptions(a2+b2,0,20)};
+    }else{ /* take away */
+      var total=[5,10,20][level];
+      a2=nmRand(2,total);b2=nmRand(1,a2-1);
+      p1State.current={mode:"take",a:a2,b:b2,obj:o,counted:[],
+        options:nmNumOptions(a2-b2,0,20)};
+    }
+  }
+}
+function nmPrompt(){
+  var id=p1State.actId,c=p1State.current||{};
+  if(id==="count-with-fino")
+    return c.counted&&c.counted.length>=c.n
+      ?t("nmHowMany",{objects:nmObjName(c.obj,true)})
+      :t("nmCountPrompt",{object:nmObjName(c.obj,false)});
+  if(id==="number-tracing")return t("nmTracePrompt",{n:p1State.traceLetter});
+  if(id==="number-order")
+    return c.mode==="missing"?t("nmOrderMissing"):t("nmOrderArrange");
+  if(id==="more-or-less"){
+    if(c.mode==="sign")return t("nmSignPrompt");
+    return c.kind==="more"?t("nmMorePrompt")
+      :c.kind==="less"?t("nmLessPrompt"):t("nmSamePrompt");
+  }
+  if(id==="shape-hunt"){
+    if(c.sidesMode)return t(c.corners?"nmCornersPrompt":"nmSidesPrompt",
+      {n:c.target.sides});
+    return t("nmShapePrompt",{shape:nmShapeName(c.target)});
+  }
+  if(id==="pattern-parade")return t("nmPatternPrompt");
+  if(id==="add-take-away")
+    return c.mode==="add"?t("nmAddPrompt",{a:c.a,b:c.b})
+      :t("nmTakePrompt",{a:c.a,b:c.b});
+  return "";
+}
+function nmPromptSub(){
+  var id=p1State.actId,c=p1State.current||{};
+  if(id==="count-with-fino")
+    return c.counted.length>=c.n?t("nmHowMany",{objects:nmObjName(c.obj,true)})
+      :t("nmCounted",{n:c.counted.length});
+  if(id==="number-tracing")return t("nmTracedCount",
+    {n:p1State.tracedLetters.length,total:p1State.total});
+  if(id==="add-take-away")return t("nmTapToCount");
+  return "";
+}
+function sayNMPrompt(){
+  var id=p1State.actId,c=p1State.current||{},parts;
+  if(id==="more-or-less"&&c.mode==="sign")
+    parts=[{text:t("nmSignSay",{a:c.a,b:c.b})}];
+  else if(id==="add-take-away")
+    parts=[{text:c.mode==="add"?t("nmAddSay",{a:c.a,b:c.b})
+      :t("nmTakeSay",{a:c.a,b:c.b})}];
+  else if(id==="number-tracing")
+    parts=[{text:nmPrompt()},{text:nmNumWord(+p1State.traceLetter)}];
+  else parts=[{text:nmPrompt()}];
+  p1Say(parts);
+}
+function nmFact(){
+  var id=p1State.actId,c=p1State.current||{};
+  if(id==="count-with-fino")
+    return t("nmCountFact",{n:c.n,objects:nmObjName(c.obj,true)});
+  if(id==="number-order")
+    return t("nmOrderFact",{seq:(c.mode==="missing"?c.seq:c.sorted).join(", ")});
+  if(id==="more-or-less"){
+    if(c.mode==="sign")return t("nmSignFact",{a:c.a,sign:c.answer,b:c.b});
+    if(c.a===c.b)return t("nmSameFact",{a:c.a,b:c.b});
+    return c.kind==="less"
+      ?t("nmLessFact",{a:Math.min(c.a,c.b),b:Math.max(c.a,c.b)})
+      :t("nmMoreFact",{a:Math.max(c.a,c.b),b:Math.min(c.a,c.b)});
+  }
+  if(id==="shape-hunt")
+    return c.target.sides===0?t("nmCircleFact")
+      :t("nmShapeFact",{shape:nmShapeName(c.target),n:c.target.sides});
+  if(id==="pattern-parade")
+    return t("nmPatternFact",{unit:c.unit.map(function(it){return it.g}).join(" ")});
+  if(id==="add-take-away")
+    return c.mode==="add"?t("nmAddFact",{a:c.a,b:c.b,r:c.a+c.b})
+      :t("nmTakeFact",{a:c.a,b:c.b,r:c.a-c.b});
+  return "";
+}
+/* ---------- Play rendering ---------- */
+function nmNumOptionsHtml(disabledAll){
+  var c=p1State.current;
+  var tiles=c.options.map(function(o,i){
+    var cls="p1-tile"+(o.state==="right"?" right p1-pop":o.state==="tried"?" tried":"");
+    return '<button type="button" class="'+cls+'" data-nm-option="'+i+'"'
+      +(o.state==="tried"||p1State.locked||disabledAll?" disabled":"")
+      +' aria-label="'+esc(String(o.value))+'">'
+      +'<span class="nm-num-tile">'+esc(String(o.value))+"</span></button>"}).join(" ");
+  return '<div class="p1-options'+(c.options.length===3?" n3":"")+'">'+tiles+"</div>";
+}
+function nmObjectsHtml(count,offset,goneFrom){
+  var c=p1State.current,html="";
+  for(var i=0;i<count;i++){
+    var idx=offset+i,gone=goneFrom!=null&&idx>=goneFrom;
+    var pos=c.counted.indexOf(idx);
+    html+='<button type="button" class="nm-object'+(pos>-1?" counted":"")
+      +(gone?" gone":"")+'" data-nm-object="'+idx+'"'
+      +(gone?" disabled":"")+' aria-pressed="'+(pos>-1)+'"'
+      +' aria-label="'+esc(nmObjName(c.obj,false)+" "+(idx+1))+'">'
+      +'<span aria-hidden="true">'+c.obj.pic+"</span>"
+      +(pos>-1?' <span class="nm-badge" aria-hidden="true">'+(pos+1)+"</span>":"")
+      +"</button> ";
+  }
+  return '<div class="nm-objects">'+html+"</div>";
+}
+function nmPlayBodyHtml(){
+  var id=p1State.actId,c=p1State.current;
+  if(id==="count-with-fino"){
+    var allCounted=c.counted.length>=c.n;
+    return nmObjectsHtml(c.n,0,null)
+      +(allCounted||p1State.locked?nmNumOptionsHtml(false)
+        :'<p class="p1-say" style="text-align:center">'+esc(t("nmTapAllFirst"))+"</p>");
+  }
+  if(id==="number-tracing")return nmTraceHtml();
+  if(id==="number-order"){
+    if(c.mode==="missing"){
+      var seq=c.seq.map(function(v,i){
+        return i===c.miss
+          ?'<span class="nm-seq-card missing" aria-label="?">?</span>'
+          :'<span class="nm-seq-card">'+v+"</span>"}).join(" ");
+      return '<div class="nm-seq" aria-label="'+esc(c.seq.map(function(v,i){
+          return i===c.miss?"?":v}).join(", "))+'">'+seq+"</div>"
+        +nmNumOptionsHtml(false);
+    }
+    var slots=c.sorted.map(function(v,i){
+      return i<c.placed.length
+        ?'<span class="nm-seq-card filled">'+v+"</span>"
+        :'<span class="nm-seq-card missing">?</span>'}).join(" ");
+    var cards=c.cards.map(function(v){
+      var used=c.placed.indexOf(v)>-1;
+      return '<button type="button" class="nm-seq-card" data-nm-card="'+v+'"'
+        +(used||p1State.locked?" disabled":"")
+        +' aria-label="'+esc(String(v))+'">'+v+"</button>"}).join(" ");
+    return '<div class="nm-seq">'+slots+'</div><div class="nm-seq">'+cards+"</div>";
+  }
+  if(id==="more-or-less"){
+    if(c.mode==="sign"){
+      return '<p class="nm-equation">'+c.a+' <span class="nm-q">?</span> '+c.b+"</p>"
+        +nmNumOptionsHtml(false);
+    }
+    function groupHtml(optIdx,count,side){
+      var o=c.options[optIdx];
+      var objs="";for(var i=0;i<count;i++)objs+='<span aria-hidden="true">'+c.obj.pic+"</span> ";
+      return '<button type="button" class="nm-group'
+        +(o.state==="right"?" right p1-pop":o.state==="tried"?" tried":"")
+        +'" data-nm-option="'+optIdx+'"'
+        +(o.state==="tried"||p1State.locked?" disabled":"")
+        +' aria-label="'+esc(side+": "+count+" "+nmObjName(c.obj,true))+'">'
+        +'<span class="nm-group-objs">'+objs+"</span>"
+        +(p1State.locked?'<span class="nm-group-num">'+count+"</span>":"")
+        +"</button>";
+    }
+    var sameBtn="";
+    if(p1Level()>=1){
+      var so=c.options[2];
+      sameBtn='<div class="nm-same-row"><button type="button" class="p0-tool'
+        +(so.state==="right"?" p1-pop":"")+'" data-nm-option="2"'
+        +(so.state==="tried"||p1State.locked?" disabled":"")
+        +(so.state==="tried"?' style="opacity:.45"':"")
+        +(so.state==="right"?' style="background:var(--p0-green-soft);border-color:var(--p0-green)"':"")
+        +">"+esc(t("nmSame"))+" =</button></div>";
+    }
+    return '<div class="nm-groups">'+groupHtml(0,c.a,"Left")+" "+groupHtml(1,c.b,"Right")+"</div>"+sameBtn;
+  }
+  if(id==="shape-hunt"){
+    var tiles=c.options.map(function(o,i){
+      var cls="p1-tile"+(o.state==="right"?" right p1-pop":o.state==="tried"?" tried":"");
+      return '<button type="button" class="'+cls+'" data-nm-option="'+i+'"'
+        +(o.state==="tried"||p1State.locked?" disabled":"")
+        +' aria-label="'+esc(nmShapeName(o.shape))+'">'
+        +nmShapeSVG(o.shape)
+        +(c.sidesMode?'<span class="p1-word">'+esc(nmShapeName(o.shape))+"</span>":"")
+        +"</button>"}).join(" ");
+    return '<div class="p1-options'+(c.options.length===3?" n3":"")+'">'+tiles+"</div>";
+  }
+  if(id==="pattern-parade"){
+    var seqHtml=c.shown.map(function(it){
+      return '<span class="nm-pat-tile" role="img" aria-label="'
+        +esc(nmPatName(it))+'">'+it.g+"</span>"}).join(" ")
+      +' <span class="nm-pat-tile missing" aria-label="?">?</span>';
+    var tiles2=c.options.map(function(o,i){
+      var cls="p1-tile"+(o.state==="right"?" right p1-pop":o.state==="tried"?" tried":"");
+      return '<button type="button" class="'+cls+'" data-nm-option="'+i+'"'
+        +(o.state==="tried"||p1State.locked?" disabled":"")
+        +' aria-label="'+esc(nmPatName(o.item))+'">'
+        +'<span class="p1-pic" aria-hidden="true">'+o.item.g+"</span></button>"}).join(" ");
+    return '<div class="nm-pattern">'+seqHtml+"</div>"
+      +'<div class="p1-options'+(c.options.length===3?" n3":"")+'">'+tiles2+"</div>";
+  }
+  if(id==="add-take-away"){
+    var eq=c.mode==="add"
+      ?c.a+" + "+c.b+' = <span class="nm-q">?</span>'
+      :c.a+" − "+c.b+' = <span class="nm-q">?</span>';
+    var objs=c.mode==="add"
+      ?nmObjectsHtml(c.a,0,null)
+        +'<p class="nm-equation" aria-hidden="true">+</p>'
+        +nmObjectsHtml(c.b,c.a,null)
+      :nmObjectsHtml(c.a,0,c.a-c.b);
+    return '<p class="nm-equation">'+eq+"</p>"+objs+nmNumOptionsHtml(false);
+  }
+  return "";
+}
+function nmTraceHtml(){
+  var picks="";
+  for(var n=0;n<=20;n++){
+    picks+='<button type="button" data-nm-trace-pick="'+n+'" aria-pressed="'
+      +(String(n)===String(p1State.traceLetter))+'" aria-label="'
+      +esc(t("nmTracePrompt",{n:n}))+'">'+n+"</button> ";
+  }
+  return '<div class="p1-trace-wrap">'
+    +'<div class="p1-trace-letters" role="group" aria-label="'+esc(t("nmExplorer"))+'">'
+    +picks+"</div>"
+    +'<div class="p1-canvas-box"><canvas data-p1-canvas width="760" height="760" tabindex="0" '
+    +'role="img" aria-label="'+esc(t("nmTracePrompt",{n:p1State.traceLetter})
+      +". "+t("actNumTraceHow"))+'"></canvas></div>'
+    +'<p class="p1-say" data-p1-trace-msg role="status" aria-live="polite">'
+    +esc(t("p1TraceKeep"))+"</p>"
+    +'<div class="p1-row"><button type="button" class="p0-tool" data-p1-trace-clear>'
+    +esc(t("p1Clear"))+'</button> <button type="button" class="p0-tool" data-p1-trace-undo>'
+    +esc(t("p1Undo"))+'</button> <button type="button" class="p0-action" data-p1-trace-done>✓ '
+    +esc(t("p1TraceDone"))+"</button>"
+    +(p1State.tracedLetters.length
+      ?' <button type="button" class="p0-action sunny" data-p1-trace-finish>'
+        +esc(t("p1FinishStars"))+"</button>":"")
+    +"</div></div>";
+}
+/* ---------- Play interactions ---------- */
+function nmOptionTap(i){
+  if(p1State.locked)return;
+  var c=p1State.current,o=c.options[i],id=p1State.actId;
+  if(!o||o.state==="tried")return;
+  if(o.correct){
+    o.state="right";p1State.locked=true;
+    if(p1State.roundTries===0)p1State.score++;
+    if(id==="count-with-fino")nmMarkNumber(c.n,"correct");
+    else if(id==="number-order")nmMarkNumber(c.answer,"correct");
+    else if(id==="more-or-less")nmMarkNumber(Math.max(c.a,c.b),"correct");
+    else if(id==="add-take-away")
+      nmMarkNumber(c.mode==="add"?c.a+c.b:c.a-c.b,"correct");
+    p1State.feedback={kind:"good",text:p1Praise()+" "+nmFact()};
+    renderP1(false);
+    var next=$("[data-p1-next]");if(next)next.focus({preventScroll:true});
+    p1Say([{text:p1Praise()},{text:nmFact()}]);
+  }else{
+    o.state="tried";p1State.roundTries++;
+    if(id==="count-with-fino")nmMarkNumber(c.n,"tries");
+    p1State.feedback={kind:"gentle",text:p1Gentle()};
+    renderP1(false);
+    var tile=$('[data-nm-option="'+i+'"]');
+    if(tile&&!calm()&&!reduced())tile.classList.add("p1-shake");
+    p1Say([{text:p1Gentle()}]);
+    sayNMPromptKeep();
+  }
+}
+function sayNMPromptKeep(){
+  /* restore replay target without speaking over the gentle feedback */
+  var id=p1State.actId,c=p1State.current||{};
+  if(id==="more-or-less"&&c.mode==="sign")
+    p1State.sayParts=[{text:t("nmSignSay",{a:c.a,b:c.b})}];
+  else if(id==="add-take-away")
+    p1State.sayParts=[{text:c.mode==="add"?t("nmAddSay",{a:c.a,b:c.b})
+      :t("nmTakeSay",{a:c.a,b:c.b})}];
+  else p1State.sayParts=[{text:nmPrompt()}];
+}
+function nmObjectTap(idx){
+  if(p1State.locked)return;
+  var c=p1State.current,id=p1State.actId;
+  var pos=c.counted.indexOf(idx);
+  if(pos>-1)c.counted.splice(pos,1);else c.counted.push(idx);
+  var count=c.counted.length;
+  renderP1(false);
+  var btn=$('[data-nm-object="'+idx+'"]');
+  if(btn)btn.focus({preventScroll:true});
+  if(id==="count-with-fino"&&count>=c.n){
+    p1Say([{text:nmNumWord(count)},
+      {text:t("nmHowMany",{objects:nmObjName(c.obj,true)})}]);
+  }else if(count>0){
+    p1Say([{text:nmNumWord(count)}]);
+  }
+  sayNMPromptKeep();
+}
+function nmCardTap(v){
+  if(p1State.locked)return;
+  var c=p1State.current;
+  if(c.placed.indexOf(v)>-1)return;
+  var expected=c.sorted[c.placed.length];
+  if(v===expected){
+    c.placed.push(v);
+    if(c.placed.length>=c.sorted.length){
+      p1State.locked=true;
+      if(c.mistakes===0)p1State.score++;
+      nmMarkNumber(c.sorted[c.sorted.length-1],"correct");
+      p1State.feedback={kind:"good",text:p1Praise()+" "+nmFact()};
+      renderP1(false);
+      var next=$("[data-p1-next]");if(next)next.focus({preventScroll:true});
+      p1Say([{text:p1Praise()},{text:nmFact()}]);
+    }else{
+      p1State.feedback=null;renderP1(false);
+      p1Say([{text:nmNumWord(v)}]);
+      sayNMPromptKeep();
+    }
+  }else{
+    c.mistakes++;p1State.roundTries++;
+    p1State.feedback={kind:"gentle",text:p1Gentle()+" "+t("nmOrderArrange")};
+    renderP1(false);
+    var card=$('[data-nm-card="'+v+'"]');
+    if(card&&!calm()&&!reduced())card.classList.add("p1-shake");
+    if(card)card.focus({preventScroll:true});
+    p1Say([{text:p1Gentle()}]);
+    sayNMPromptKeep();
+  }
+}
+function nmTraceDone(){
+  if(!p1State.trace.strokes.length){
+    p1State.feedback={kind:"gentle",text:p1Gentle()+" "+t("p1TraceKeep")};
+    renderP1(false);p1Say([{text:p1State.feedback.text}]);return;
+  }
+  var n=parseInt(p1State.traceLetter,10);
+  nmMarkNumber(n,"traced");
+  if(p1State.tracedLetters.indexOf(String(n))<0)
+    p1State.tracedLetters.push(String(n));
+  if(p1State.tracedLetters.length>=p1State.total){
+    finishP1(p1State.total,p1State.total);return;
+  }
+  var next=(n+1)%21;
+  traceReset(String(next));
+  p1State.feedback={kind:"good",text:p1Praise()+" "+t("p1TraceLovely")+" "
+    +t("nmTracedCount",{n:p1State.tracedLetters.length,total:p1State.total})};
+  renderP1(false);
+  p1Say([{text:p1State.feedback.text},{text:nmNumWord(next)}]);
+  sayNMPromptKeep();
+}
+function wireNM(sec){
+  $$("[data-nm-number]",sec).forEach(function(b){
+    b.addEventListener("click",function(){
+      p1State.explorerNum=+b.dataset.nmNumber;
+      nmMarkNumber(p1State.explorerNum,"seen");
+      renderP1(false);
+      var btn=$('[data-nm-number="'+p1State.explorerNum+'"]');
+      if(btn)btn.focus({preventScroll:true});
+      p1Say([{text:p1State.explorerNum+". "+nmNumWord(p1State.explorerNum)+"."}]);
+    })});
+  var hear=$("[data-nm-hear-number]",sec);
+  if(hear)hear.addEventListener("click",function(){
+    nmMarkNumber(p1State.explorerNum,"seen");
+    var obj=NM_OBJECTS[(p1State.explorerNum-1)%NM_OBJECTS.length];
+    p1Say([{text:p1State.explorerNum+". "+nmNumWord(p1State.explorerNum)+". "
+      +t("nmCountFact",{n:p1State.explorerNum,objects:nmObjName(obj,true)})}]);
+  });
+  var traceBtn=$("[data-nm-trace-number]",sec);
+  if(traceBtn)traceBtn.addEventListener("click",function(){
+    openP1Activity("number-tracing",{number:String(p1State.explorerNum)})});
+  $$("[data-nm-act]",sec).forEach(function(b){
+    b.addEventListener("click",function(){openP1Activity(b.dataset.nmAct)})});
+  $$("[data-nm-keep]",sec).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(b.dataset.nmKeep==="ws")go({tab:"Worksheets",filter:["Maths"]});
+      else go({tab:"Games",open:b.dataset.nmKeep});
+    })});
+  $$("[data-nm-option]",sec).forEach(function(b){
+    b.addEventListener("click",function(){nmOptionTap(+b.dataset.nmOption)})});
+  $$("[data-nm-object]",sec).forEach(function(b){
+    b.addEventListener("click",function(){nmObjectTap(+b.dataset.nmObject)})});
+  $$("[data-nm-card]",sec).forEach(function(b){
+    b.addEventListener("click",function(){nmCardTap(+b.dataset.nmCard)})});
+  $$("[data-nm-trace-pick]",sec).forEach(function(b){
+    b.addEventListener("click",function(){traceReset(b.dataset.nmTracePick)})});
+}
+/* ---------- Parent Corner: Numbers breakdown ---------- */
+var nmParentSig="";
+function buildParentNumbers(){
+  var main=$("main");if(!main)return;
+  var existing=$(".nm-parent");
+  var unlocked=$$("main h1,main h2").some(function(h){
+    return /Progress report|Subject mastery/i.test(h.textContent||"")})
+    &&!$('[aria-label="Answer the grown-ups check"]')&&!isHome()&&!p1State;
+  if(!unlocked){if(existing)existing.remove();nmParentSig="";return}
+  var comps=completions();
+  var sig=lang+"|"+comps.length+"|"+nmExploredCount();
+  if(existing&&nmParentSig===sig)return;
+  nmParentSig=sig;
+  var rows=NM_ACTS.map(function(a){
+    var mine=comps.filter(function(c){return c.refId==="p1-"+a.id});
+    var stars=mine.reduce(function(n,c){return n+(+c.stars||0)},0);
+    var last=mine[0]?new Date(mine[0].createdAt).toLocaleDateString():"";
+    return {act:a,plays:mine.length,stars:stars,last:last};
+  });
+  var rowsHtml=rows.map(function(r){
+    return "<li><span>"+esc(t(r.act.tk))+"</span> "
+      +'<span class="p1-meta">'+esc(r.plays
+        ?(r.plays===1&&STR[lang].p1ParentPlay1?t("p1ParentPlay1"):t("p1ParentPlays",{n:r.plays}))+" · "+(r.stars===1&&STR[lang].p1ParentStar1?t("p1ParentStar1"):t("p1ParentStars",{n:r.stars}))
+          +" · "+t("p1ParentLast",{date:r.last})
+        :t("p1ParentNotYet"))+"</span> "
+      +'<button type="button" class="p0-chip" data-nm-parent-open="'+r.act.id+'">'
+      +esc(t("p1Play"))+"</button></li>"}).join(" ");
+  var mini="";
+  for(var n=1;n<=20;n++)
+    mini+='<span class="'+nmNumberState(n)+'" title="'
+      +esc(n+" — "+nmNumWord(n))+'">'+n+"</span> ";
+  var suggestions=[],used={};
+  function suggest(id,why){
+    if(used[id]||suggestions.length>=3)return;used[id]=1;
+    suggestions.push({id:id,why:why});
+  }
+  rows.filter(function(r){return r.plays===0})
+    .forEach(function(r){suggest(r.act.id,t("nmWhyNew"))});
+  var unexplored=[];
+  for(var k=1;k<=20&&unexplored.length<5;k++)
+    if(nmNumberState(k)==="")unexplored.push(k);
+  if(unexplored.length)suggest("count-with-fino",
+    t("nmWhyNumbers",{numbers:unexplored.join(", ")}));
+  var least=rows.slice().sort(function(a,b){return a.plays-b.plays})[0];
+  if(least)suggest(least.act.id,t("nmWhyLeast"));
+  suggest("number-tracing",t("nmWhyTrace"));
+  var box=document.createElement("section");
+  box.className="p0-card nm-parent";
+  box.setAttribute("aria-label",t("nmParentTitle"));
+  box.innerHTML="<h2>"+esc(t("nmParentTitle"))+"</h2><p>"+esc(t("nmParentSub"))+"</p>"
+    +'<ul class="p1-skill-list">'+rowsHtml+"</ul>"
+    +"<p><strong>"+esc(t("nmParentNumbers",{n:nmExploredCount()}))+"</strong></p>"
+    +'<div class="p1-mini-letters" aria-hidden="true">'+mini+"</div>"
+    +"<h3>"+esc(t("p1ParentNext"))+"</h3>"
+    +'<ul class="p1-skill-list">'+suggestions.map(function(s){
+      return "<li><span>"+esc(t("p1ParentTry",
+        {title:t(p1Act(s.id).tk),why:s.why}))+"</span> "
+        +'<button type="button" class="p0-chip" data-nm-parent-open="'+s.id+'">'
+        +esc(t("p1Play"))+"</button></li>"}).join(" ")+"</ul>";
+  $$("[data-nm-parent-open]",box).forEach(function(b){
+    b.addEventListener("click",function(){openP1Activity(b.dataset.nmParentOpen)})});
+  if(existing)existing.replaceWith(box);
+  else{
+    var alpha=$(".p1-parent"),settings=$(".p0-parent-settings");
+    if(alpha)alpha.insertAdjacentElement("afterend",box);
+    else if(settings)settings.insertAdjacentElement("beforebegin",box);
+    else main.appendChild(box);
+  }
 }
 
 /* ---------- Parent Corner: Alphabet breakdown ---------- */
@@ -3675,7 +4654,7 @@ function fixContrast(){
     }});
 }
 function refresh(){
-  try{renameFoxy();translateChrome();tagHero();buildWorldsNav();buildHome();buildShell();buildParentSettings();buildP1();buildParentAlphabet();fixContrast();mergeTextRuns();fixLabelSpacing()}
+  try{renameFoxy();translateChrome();tagHero();buildWorldsNav();buildHome();buildShell();buildParentSettings();buildP1();buildParentAlphabet();buildParentNumbers();fixContrast();mergeTextRuns();fixLabelSpacing()}
   catch(e){/* foundation layer must never break the app underneath */}
 }
 var timer=null;
