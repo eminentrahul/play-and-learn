@@ -1667,6 +1667,141 @@ html.pl-calm .nm-object,html.pl-calm .nm-group{transition:none!important}
   .nm-tenframe{background:#241b45}
 }
 @media print{.nm-parent{display:none!important}}
+/* ===== P1 Brain & Logic world (reuses P1 shell/cards/tiles) ===== */
+.bl-hero{background:linear-gradient(135deg,#fbe4f1,var(--p0-purple-soft))}
+.bl-skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+@media(min-width:640px){.bl-skill-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1024px){.bl-skill-grid{grid-template-columns:repeat(7,1fr)}}
+.bl-skill-btn{position:relative;min-height:64px;border-radius:16px;border:2px solid var(--p0-line);
+  background:var(--p0-bg);color:var(--p0-ink);font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;
+  padding:.5rem .4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;
+  transition:transform var(--p0-dur) var(--p0-spring),border-color var(--p0-dur)}
+.bl-skill-btn:hover{transform:translateY(-2px);border-color:#a03a7a}
+.bl-skill-btn[aria-pressed="true"]{background:#a03a7a;border-color:#a03a7a;color:#fff}
+.bl-skill-btn .bl-skill-glyph{font-size:1.5rem;line-height:1}
+.bl-baskets{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.bl-basket{min-height:150px;border-radius:var(--p0-radius-l);border:3px dashed #d98bbd;background:#fdf2f8;
+  cursor:pointer;padding:.8rem .6rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  font:inherit;color:var(--p0-ink);transition:transform var(--p0-dur) var(--p0-spring),border-color var(--p0-dur),background var(--p0-dur)}
+.bl-basket:hover{transform:translateY(-2px);border-color:#a03a7a}
+.bl-basket.ready{border-color:#a03a7a;background:#fbe4f1}
+.bl-basket-title{font-family:var(--font-display);font-weight:700;font-size:1.25rem}
+.bl-basket-items{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;font-size:2rem;line-height:1.25;min-height:2.6rem}
+.bl-sort-pool{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.bl-sort-item{width:84px;height:92px;border-radius:20px;border:3px solid var(--p0-line);background:#fff;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;
+  font:inherit;color:var(--p0-ink);box-shadow:0 5px 0 var(--p0-line);
+  transition:transform var(--p0-dur) var(--p0-spring),border-color var(--p0-dur)}
+.bl-sort-item:hover{transform:translateY(-2px);border-color:#a03a7a}
+.bl-sort-item[aria-pressed="true"]{border-color:#a03a7a;background:#fbe4f1;transform:translateY(-4px) scale(1.05)}
+.bl-sort-item .bl-pic{font-size:2.5rem;line-height:1.15}
+.bl-sort-item .bl-pic.big{font-size:3.4rem}
+.bl-sort-item .bl-pic.small{font-size:1.5rem}
+.bl-sort-item .bl-name{font-weight:800;font-size:.85rem;color:var(--p0-dim)}
+.bl-sort-item .bl-num{font-family:var(--font-display);font-weight:700;font-size:2.4rem;line-height:1}
+.bl-jigsaw-wrap{display:grid;gap:1rem;justify-items:center}
+.bl-jigsaw-board{display:grid;gap:4px;width:min(100%,420px)}
+.bl-jigsaw-slot{border-radius:10px;border:3px dashed #cdbcf5;background:var(--p0-purple-soft);
+  cursor:pointer;padding:0;overflow:hidden;display:block;width:100%}
+.bl-jigsaw-slot svg{display:block;width:100%;height:100%}
+.bl-jigsaw-slot.filled{border-style:solid;border-color:var(--p0-green);cursor:default}
+.bl-jigsaw-slot[aria-pressed="true"]{border-color:#a03a7a;background:#fbe4f1}
+.bl-jigsaw-tray{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center}
+.bl-jigsaw-piece{border-radius:10px;border:3px solid var(--p0-line);background:#fff;cursor:pointer;
+  padding:0;overflow:hidden;box-shadow:0 4px 0 var(--p0-line);
+  transition:transform var(--p0-dur) var(--p0-spring),border-color var(--p0-dur)}
+.bl-jigsaw-piece:hover{transform:translateY(-2px);border-color:#a03a7a}
+.bl-jigsaw-piece[aria-pressed="true"]{border-color:#a03a7a;transform:translateY(-4px) scale(1.06)}
+.bl-jigsaw-piece svg{display:block;width:100%;height:100%}
+.bl-jigsaw-preview{width:min(100%,300px);border-radius:var(--p0-radius-l);overflow:hidden;
+  border:3px solid #fff;box-shadow:var(--p0-shadow)}
+.bl-jigsaw-preview svg{display:block;width:100%;height:auto}
+.bl-jigsaw-reveal{width:min(100%,460px);border-radius:var(--p0-radius-l);overflow:hidden;
+  border:4px solid var(--p0-green);box-shadow:var(--p0-shadow)}
+.bl-jigsaw-reveal svg{display:block;width:100%;height:auto}
+.bl-seq-row{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;align-items:center}
+.bl-seq-card{min-width:76px;min-height:92px;border-radius:18px;border:3px solid var(--p0-line);background:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.4rem;
+  color:var(--p0-ink)}
+.bl-seq-card .bl-pic{font-size:2.6rem;line-height:1.15}
+.bl-seq-card .bl-name{font-weight:800;font-size:.85rem;color:var(--p0-dim);text-align:center}
+.bl-seq-card.missing{border-style:dashed;border-color:#a03a7a;background:#fbe4f1;
+  font-family:var(--font-display);font-weight:700;font-size:2.2rem;color:#a03a7a}
+.bl-seq-card.filled{border-color:var(--p0-green);background:var(--p0-green-soft)}
+.bl-seq-arrow{font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:var(--p0-dim)}
+button.bl-seq-card{cursor:pointer;font:inherit;box-shadow:0 5px 0 var(--p0-line)}
+button.bl-seq-card:hover{border-color:#a03a7a}
+button.bl-seq-card:disabled{opacity:.35;cursor:default}
+.bl-stones{display:grid;gap:.6rem;justify-content:center;margin:0 auto}
+.bl-stone{width:76px;height:76px;border-radius:50% 46% 52% 48%/48% 52% 46% 54%;
+  border:3px solid #b9a5ec;background:linear-gradient(160deg,#efe9ff,#d9ccf7);
+  cursor:pointer;font-size:2.2rem;line-height:1;display:grid;place-items:center;color:var(--p0-ink);
+  box-shadow:0 5px 0 #b9a5ec;transition:transform var(--p0-dur) var(--p0-spring),background var(--p0-dur),border-color var(--p0-dur)}
+@media(max-width:560px){.bl-stone{width:64px;height:64px;font-size:1.9rem}}
+.bl-stone:hover{transform:translateY(-2px)}
+.bl-stone.lit{background:linear-gradient(160deg,#ffe9a8,var(--p0-sunny));border-color:#e8a90c;transform:scale(1.12)}
+.bl-stone.done{background:linear-gradient(160deg,#c9f0d8,#8fd8ab);border-color:var(--p0-green)}
+.bl-stone:disabled{cursor:default}
+.bl-maze-wrap{display:grid;gap:.9rem;justify-items:center}
+.bl-maze{display:grid;width:min(100%,440px);background:#fff;border:4px solid #a03a7a;
+  border-radius:18px;overflow:hidden;touch-action:none}
+.bl-maze-cell{aspect-ratio:1;border:0;background:#fdf2f8;cursor:pointer;padding:0;
+  display:grid;place-items:center;font-size:clamp(1rem,5.5vw,1.7rem);line-height:1;color:var(--p0-ink)}
+.bl-maze-cell.wt{border-top:4px solid #7c2d5e}
+.bl-maze-cell.wr{border-right:4px solid #7c2d5e}
+.bl-maze-cell.wb{border-bottom:4px solid #7c2d5e}
+.bl-maze-cell.wl{border-left:4px solid #7c2d5e}
+.bl-maze-cell.here{background:#ffe9a8}
+.bl-maze-cell.goal{background:var(--p0-green-soft)}
+.bl-dpad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,56px);gap:.35rem;justify-content:center}
+.bl-dpad button{border-radius:16px;border:3px solid var(--p0-line);background:#fff;cursor:pointer;
+  font-size:1.5rem;color:var(--p0-ink);box-shadow:0 4px 0 var(--p0-line)}
+.bl-dpad button:hover{border-color:#a03a7a}
+.bl-dpad .bl-dpad-up{grid-column:2;grid-row:1}
+.bl-dpad .bl-dpad-left{grid-column:1;grid-row:2}
+.bl-dpad .bl-dpad-mid{grid-column:2;grid-row:2;display:grid;place-items:center;font-size:1.6rem}
+.bl-dpad .bl-dpad-right{grid-column:3;grid-row:2}
+.bl-dpad .bl-dpad-down{grid-column:2;grid-row:3}
+.bl-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bl-options.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:768px){.bl-options{grid-template-columns:repeat(4,minmax(0,1fr))}.bl-options.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bl-options .p1-tile{min-width:0}
+.bl-options .p1-word{overflow-wrap:anywhere;text-align:center;font-size:1.15rem}
+.bl-together-a{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:center;
+  background:var(--p0-bg);border:2px dashed var(--p0-line);border-radius:var(--p0-radius-l);padding:1rem}
+.bl-together-a .bl-pic{font-size:4.4rem;line-height:1}
+.bl-together-a .bl-name{font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--p0-ink)}
+.bl-parent{margin-top:1.1rem}
+.bl-parent .p1-mini-letters span{width:auto;min-width:48px;padding:0 .45rem;font-size:.95rem}
+@media(prefers-reduced-motion:reduce){
+  .bl-skill-btn,.bl-basket,.bl-sort-item,.bl-jigsaw-piece,.bl-stone{transition:none}
+  .bl-skill-btn:hover,.bl-basket:hover,.bl-sort-item:hover,.bl-jigsaw-piece:hover,.bl-stone:hover{transform:none}
+  .bl-stone.lit{transform:none}
+}
+html.pl-calm .bl-skill-btn,html.pl-calm .bl-basket,html.pl-calm .bl-sort-item,
+html.pl-calm .bl-jigsaw-piece,html.pl-calm .bl-stone{transition:none!important}
+@media screen and (prefers-color-scheme:dark){
+  .bl-hero{background:linear-gradient(135deg,#4a1f3d,#382a66)}
+  .bl-skill-btn{background:#241b45;color:#fff}
+  .bl-basket{background:#3a1f33;color:#fff}
+  .bl-basket.ready{background:#4a2742}
+  .bl-sort-item,.bl-seq-card,.bl-dpad button{background:#2c2350;color:#fff}
+  .bl-sort-item .bl-name,.bl-seq-card .bl-name{color:#d9d0f7}
+  .bl-seq-card.missing{background:#4a2742;color:#f2b8d9}
+  .bl-seq-card.filled{background:var(--p0-green-soft)}
+  .bl-jigsaw-slot{background:#382a66}
+  .bl-jigsaw-piece{background:#2c2350}
+  .bl-stone{background:linear-gradient(160deg,#382a66,#2c2350);color:#fff}
+  .bl-stone.lit{background:linear-gradient(160deg,#6b5410,#4a3a08)}
+  .bl-stone.done{background:linear-gradient(160deg,#1e5c38,#173d27)}
+  .bl-maze{background:#241b45}
+  .bl-maze-cell{background:#2c2350;color:#fff}
+  .bl-maze-cell.here{background:#6b5410}
+  .bl-maze-cell.goal{background:#173d27}
+  .bl-together-a{background:#241b45}
+  .bl-together-a .bl-name{color:#fff}
+}
+@media print{.bl-parent{display:none!important}}
 @media print{.p1-screen,.p1-parent{display:none!important}}
 </style>
 <script id="pl-p0-js">
@@ -1716,7 +1851,7 @@ en:{tagline:"Little Minds. Big Discoveries.",greet:"Hello{name}! I'm Fino.",
   replay:"Replay instructions",restart:"Restart",volume:"Volume",soundOn:"Sound on",soundOff:"Sound off",
   finoHint:"Fino says: take your time — thinking is learning.",
   parentSettings:"Settings for grown-ups",parentSettingsSub:"Language, sound and comfort — saved on this device only. No accounts, no ads, nothing uploaded.",
-  worldsMap:"How the worlds map to content: Letter Sounds, tracing, word building and listening activities plus Word Builder and English/Hindi worksheets live in Alphabet & Reading; Count With Fino, number tracing, order, compare, shapes, patterns, add & take away plus Balloon Maths, Number Quest and Clock Master in Numbers & Maths; Science and India GK in Discover & Explore; drawing and colouring in Art & Creativity; Memory Match, Odd One Out, Sequence Safari and Treasure Maze in Brain & Logic. Older class bands stay available inside each world."},
+  worldsMap:"How the worlds map to content: Letter Sounds, tracing, word building and listening activities plus Word Builder and English/Hindi worksheets live in Alphabet & Reading; Count With Fino, number tracing, order, compare, shapes, patterns, add & take away plus Balloon Maths, Number Quest and Clock Master in Numbers & Maths; Science and India GK in Discover & Explore; drawing and colouring in Art & Creativity; Sorting Fun, Jigsaw Puzzles, Sequence Steps, Odd One Out Plus, Memory Path, Maze Explorer and What Goes Together, plus Memory Match, Odd One Out, Sequence Safari and Treasure Maze in Brain & Logic. Older class bands stay available inside each world."},
 hi:{tagline:"छोटे मन, बड़ी खोजें।",greet:"नमस्ते{name}! मैं फ़िनो हूँ।",
   greetSub:"एक दुनिया चुनो, थोड़ा खेलो और कुछ नया खोजो। कोई टाइमर नहीं, कोई दबाव नहीं — बस जिज्ञासा।",
   language:"भाषा",continueT:"सीखना जारी रखो",continueSub:"{title} में वापस जाओ और अपना रोमांच जारी रखो।",
@@ -1743,7 +1878,7 @@ hi:{tagline:"छोटे मन, बड़ी खोजें।",greet:"नम
   replay:"निर्देश फिर सुनो",restart:"फिर शुरू करो",volume:"आवाज़",soundOn:"आवाज़ चालू",soundOff:"आवाज़ बंद",
   finoHint:"फ़िनो कहता है: आराम से सोचो — सोचना ही सीखना है।",
   parentSettings:"बड़ों के लिए सेटिंग्स",parentSettingsSub:"भाषा, आवाज़ और आराम — सिर्फ़ इसी डिवाइस पर सहेजा जाता है। कोई खाता नहीं, कोई विज्ञापन नहीं, कुछ अपलोड नहीं होता।",
-  worldsMap:"दुनियाएँ सामग्री से कैसे जुड़ी हैं: Word Builder और English/Hindi वर्कशीट वर्णमाला और पढ़ना में हैं; Balloon Maths, Number Quest और Clock Master संख्या और गणित में; Science और India GK खोजो और जानो में; ड्रॉइंग और रंगना कला में; Memory Match, Odd One Out, Sequence Safari और Treasure Maze दिमाग़ और तर्क में। बड़ी कक्षाओं की सामग्री भी हर दुनिया में उपलब्ध है।"},
+  worldsMap:"दुनियाएँ सामग्री से कैसे जुड़ी हैं: Word Builder और English/Hindi वर्कशीट वर्णमाला और पढ़ना में हैं; Balloon Maths, Number Quest और Clock Master संख्या और गणित में; Science और India GK खोजो और जानो में; ड्रॉइंग और रंगना कला में; Sorting Fun, Jigsaw Puzzles, Sequence Steps, Odd One Out Plus, Memory Path, Maze Explorer और What Goes Together, साथ में Memory Match, Odd One Out, Sequence Safari और Treasure Maze दिमाग़ और तर्क में। बड़ी कक्षाओं की सामग्री भी हर दुनिया में उपलब्ध है।"},
 bn:{tagline:"ছোট্ট মন, বড় আবিষ্কার।",greet:"হ্যালো{name}! আমি ফিনো।",
   greetSub:"একটি জগৎ বেছে নাও, একটু খেলো আর নতুন কিছু আবিষ্কার করো। কোনো টাইমার নেই, কোনো চাপ নেই — শুধু কৌতূহল।",
   language:"ভাষা",continueT:"শেখা চালিয়ে যাও",continueSub:"{title}-এ ফিরে যাও আর তোমার অভিযান চালিয়ে যাও।",
@@ -1770,7 +1905,7 @@ bn:{tagline:"ছোট্ট মন, বড় আবিষ্কার।",gree
   replay:"নির্দেশ আবার শোনো",restart:"আবার শুরু করো",volume:"শব্দের মাত্রা",soundOn:"শব্দ চালু",soundOff:"শব্দ বন্ধ",
   finoHint:"ফিনো বলছে: সময় নাও — ভাবাই শেখা।",
   parentSettings:"বড়দের জন্য সেটিংস",parentSettingsSub:"ভাষা, শব্দ আর আরাম — শুধু এই ডিভাইসেই সংরক্ষিত। কোনো অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, কিছু আপলোড হয় না।",
-  worldsMap:"জগৎগুলো বিষয়বস্তুর সঙ্গে কীভাবে যুক্ত: Word Builder ও English/Hindi ওয়ার্কশিট বর্ণমালা ও পড়ায়; Balloon Maths, Number Quest ও Clock Master সংখ্যা ও গণিতে; Science ও India GK আবিষ্কারে; আঁকা ও রং করা শিল্পে; Memory Match, Odd One Out, Sequence Safari ও Treasure Maze মস্তিষ্ক ও যুক্তিতে। বড় শ্রেণির বিষয়ও প্রতিটি জগতে আছে।"}
+  worldsMap:"জগৎগুলো বিষয়বস্তুর সঙ্গে কীভাবে যুক্ত: Word Builder ও English/Hindi ওয়ার্কশিট বর্ণমালা ও পড়ায়; Balloon Maths, Number Quest ও Clock Master সংখ্যা ও গণিতে; Science ও India GK আবিষ্কারে; আঁকা ও রং করা শিল্পে; Sorting Fun, Jigsaw Puzzles, Sequence Steps, Odd One Out Plus, Memory Path, Maze Explorer ও What Goes Together, সঙ্গে Memory Match, Odd One Out, Sequence Safari ও Treasure Maze মস্তিষ্ক ও যুক্তিতে। বড় শ্রেণির বিষয়ও প্রতিটি জগতে আছে।"}
 };
 /* ---------- P1 Alphabet & Reading: localised chrome ----------
    Activity titles/instructions in EN/Hindi/Bengali; phonics content
@@ -2119,6 +2254,178 @@ Object.assign(STR.bn,{
   nmWhyNew:"সংখ্যা নিয়ে খেলার নতুন উপায়",nmWhyLeast:"এখন পর্যন্ত সবচেয়ে কম অনুশীলন করা দক্ষতা",
   nmWhyNumbers:"{numbers} সংখ্যাগুলো এখনো নতুন — Count With Fino-তে দেখা করুন",
   nmWhyTrace:"ট্রেসিং ধীরে ধীরে সংখ্যার আকার গড়ে"});
+/* ---------- P1 Brain & Logic: localised chrome ---------- */
+Object.assign(STR.en,{
+  blWorldSub:"Sorting, puzzles, memory paths and mazes — clever thinking for ages 3–8. Older explorers: your Brain Fun worksheets and favourite games are at the bottom of this world.",
+  blSkills:"Thinking skills",blSkillsSub:"Tap a skill to hear what it builds. Dots show skills you have played with.",
+  blExplored:"{n} of 7 thinking skills explored",blActivities:"Brain & Logic activities",
+  blKeepExploring:"Keep exploring",blKeepSub:"Memory Match, Odd One Out, Sequence Safari, Treasure Maze and Brain Fun worksheets live here too.",
+  blBrainWs:"Brain Fun worksheets",blBackWorld:"Brain & Logic",blMoreFun:"More Brain fun",
+  actSort:"Sorting Fun",actSortSub:"Two baskets, one rule — where does each thing belong?",
+  actSortGoal:"Grouping by a rule — colour, shape, size and living things. Early maths and science thinking.",
+  actSortHow:"Fino gives a rule and two baskets. Tap a thing, then tap the basket it belongs in. Sort everything to finish the round.",
+  actJigsaw:"Jigsaw Puzzles",actJigsawSub:"Tap a piece, then tap where it fits in the picture.",
+  actJigsawGoal:"Visual problem-solving — seeing how parts make a whole picture.",
+  actJigsawHow:"Tap a puzzle piece, then tap the space where it belongs. Peek at the whole picture any time with the preview button.",
+  actSeqSteps:"Sequence Steps",actSeqStepsSub:"What happens next? Put the steps in order.",
+  actSeqStepsGoal:"Understanding order and cause — how seeds grow, chicks hatch and mornings unfold.",
+  actSeqStepsHow:"Sometimes Fino shows steps and asks what comes next. Sometimes you tap the cards in the right order, first to last.",
+  actOddPlus:"Odd One Out Plus",actOddPlusSub:"Which one does not belong — and why?",
+  actOddPlusGoal:"Noticing categories and explaining your thinking, not just guessing.",
+  actOddPlusHow:"Most of these belong together. Tap the one that is different, and Fino will tell you the reason.",
+  actMemPath:"Memory Path",actMemPathSub:"Watch Fino hop, then hop the same path yourself.",
+  actMemPathGoal:"Working memory and attention — holding a path in your mind.",
+  actMemPathHow:"Watch Fino hop from stone to stone. Then tap the stones in the same order. Paths grow a little longer each level.",
+  actMaze:"Maze Explorer",actMazeSub:"Guide Fino through the maze and collect the stars.",
+  actMazeGoal:"Planning ahead, spatial thinking and patient problem-solving. No timers, ever.",
+  actMazeHow:"Use the arrow buttons, your keyboard arrows, a swipe, or tap the square next to Fino. Collect the stars and reach home.",
+  actTogether:"What Goes Together?",actTogetherSub:"Bee and honey, shoe and sock — find the partner.",
+  actTogetherGoal:"Making connections between things and understanding how they help each other.",
+  actTogetherHow:"Fino shows one thing. Tap the partner that goes with it, and listen to why they belong together.",
+  blSortPrompt:"Sort by {rule}! Tap a thing, then its basket.",
+  blSortPickFirst:"Pick a thing first, then tap its basket.",
+  blSortFact:"{item} goes in {basket}!",blSortLeft:"{n} things left to sort",
+  blSortDone:"All sorted — every thing in its basket!",
+  blJigsawPrompt:"Tap a piece, then tap where it fits.",
+  blJigsawPreview:"Preview",blJigsawHide:"Hide preview",
+  blJigsawLeft:"{n} pieces to place",blJigsawDone:"The picture is complete — {scene}!",
+  blJigsawPiece:"Puzzle piece {n}",blJigsawSlot:"Empty space, row {r}, column {c}",
+  blJigsawPlaced:"Placed piece, row {r}, column {c}",
+  blSeqNext:"What happens next?",blSeqOrder:"Tap the steps in order, first to last.",
+  blSeqLeft:"{n} steps to place",
+  blOddPrompt:"Which one is the odd one out?",blOddHint:"Look closely — most of these are {category}.",
+  blMemWatch:"Watch Fino hop!",blMemTurn:"Your turn! Tap the stones in the same order.",
+  blMemLevel:"Level {n}",blMemWatchAgain:"Watch again",
+  blMemDone:"You remembered the whole path!",blMemLeft:"{n} hops to go",
+  blStone:"Stone, row {r}, column {c}",
+  blMazePrompt:"Guide Fino home — collect the stars on the way!",
+  blMazeStars:"Stars collected: {n} of {total}",blMazeWall:"A wall! Try another way.",
+  blMazeStar:"You found a star!",blMazeHome:"Fino is home — maze complete!",
+  blMazeCell:"Square, row {r}, column {c}",blMazeHere:"Fino is here, row {r}, column {c}",
+  blMazeGoalCell:"Home, row {r}, column {c}",blMazeStarCell:"Star, row {r}, column {c}",
+  blMazeTapNear:"Tap a square right next to Fino.",
+  blMoveUp:"Move up",blMoveDown:"Move down",blMoveLeft:"Move left",blMoveRight:"Move right",
+  blTogetherPrompt:"What goes with {item}?",
+  blParentTitle:"Brain & Logic progress",
+  blParentSub:"Plays, stars and thinking skills explored in the Brain & Logic world. Stars celebrate participation and first-try success in play — they are not a mastery test.",
+  blParentSkills:"Thinking skills explored: {n} of 7",
+  blWhyNew:"a new way to stretch thinking",blWhyLeast:"the least practised skill so far",
+  blWhyMemory:"short, gentle memory practice with Fino",
+  blWhyMaze:"planning and patience, with no timer"});
+Object.assign(STR.hi,{
+  blWorldSub:"छँटाई, पहेलियाँ, याददाश्त के रास्ते और भूलभुलैया — 3–8 साल के लिए चतुर सोच। बड़े खोजियों के लिए Brain Fun वर्कशीट और पसंदीदा खेल इस दुनिया के नीचे हैं।",
+  blSkills:"सोचने के कौशल",blSkillsSub:"किसी कौशल को छुओ और सुनो कि उससे क्या बनता है। बिंदु दिखाते हैं कि तुम किन कौशलों से खेले हो।",
+  blExplored:"7 में से {n} सोचने के कौशल खोजे",blActivities:"दिमाग़ और तर्क गतिविधियाँ",
+  blKeepExploring:"और खोजो",blKeepSub:"Memory Match, Odd One Out, Sequence Safari, Treasure Maze और Brain Fun वर्कशीट भी यहाँ हैं।",
+  blBrainWs:"Brain Fun वर्कशीट",blBackWorld:"दिमाग़ और तर्क",blMoreFun:"और दिमाग़ी मज़ा",
+  actSort:"Sorting Fun · छँटाई मज़ा",actSortSub:"दो टोकरियाँ, एक नियम — हर चीज़ कहाँ जाएगी?",
+  actSortGoal:"नियम से समूह बनाना — रंग, आकार, नाप और जीवित चीज़ें। शुरुआती गणित और विज्ञान सोच।",
+  actSortHow:"फ़िनो एक नियम और दो टोकरियाँ देता है। एक चीज़ छुओ, फिर वह टोकरी छुओ जहाँ वह जाती है। सब छाँटकर राउंड पूरा करो।",
+  actJigsaw:"Jigsaw Puzzles · पहेली जोड़ो",actJigsawSub:"एक टुकड़ा छुओ, फिर तस्वीर में उसकी जगह छुओ।",
+  actJigsawGoal:"देखकर समस्या सुलझाना — हिस्से मिलकर पूरी तस्वीर कैसे बनाते हैं।",
+  actJigsawHow:"एक पहेली टुकड़ा छुओ, फिर वह जगह छुओ जहाँ वह लगता है। preview बटन से पूरी तस्वीर कभी भी देखो।",
+  actSeqSteps:"Sequence Steps · क्रम के कदम",actSeqStepsSub:"आगे क्या होगा? कदमों को क्रम में लगाओ।",
+  actSeqStepsGoal:"क्रम और कारण समझना — बीज कैसे उगता है, चूज़ा कैसे निकलता है, सुबह कैसे बीतती है।",
+  actSeqStepsHow:"कभी फ़िनो कदम दिखाकर पूछता है कि आगे क्या आएगा। कभी तुम कार्ड सही क्रम में छूते हो, पहले से आखिरी तक।",
+  actOddPlus:"Odd One Out Plus · अलग कौन?",actOddPlusSub:"कौन-सा अलग है — और क्यों?",
+  actOddPlusGoal:"समूह पहचानना और अपनी सोच समझाना, सिर्फ़ अंदाज़ा नहीं।",
+  actOddPlusHow:"इनमें से ज़्यादातर एक साथ के हैं। जो अलग है उसे छुओ, फ़िनो कारण बताएगा।",
+  actMemPath:"Memory Path · याद का रास्ता",actMemPathSub:"फ़िनो को कूदते देखो, फिर वही रास्ता खुद कूदो।",
+  actMemPathGoal:"याददाश्त और ध्यान — रास्ते को मन में रखना।",
+  actMemPathHow:"फ़िनो को पत्थर से पत्थर कूदते देखो। फिर पत्थरों को उसी क्रम में छुओ। हर स्तर पर रास्ता थोड़ा लंबा होता है।",
+  actMaze:"Maze Explorer · भूलभुलैया खोजी",actMazeSub:"फ़िनो को भूलभुलैया से निकालो और सितारे इकट्ठा करो।",
+  actMazeGoal:"आगे की योजना, जगह की समझ और धैर्य से समस्या सुलझाना। कोई टाइमर नहीं।",
+  actMazeHow:"arrow बटन, keyboard के arrow, swipe, या फ़िनो के बगल वाला खाना छुओ। सितारे इकट्ठा करो और घर पहुँचो।",
+  actTogether:"What Goes Together? · साथी कौन?",actTogetherSub:"मधुमक्खी और शहद, जूता और मोज़ा — साथी खोजो।",
+  actTogetherGoal:"चीज़ों के बीच संबंध बनाना और समझना कि वे एक-दूसरे की मदद कैसे करती हैं।",
+  actTogetherHow:"फ़िनो एक चीज़ दिखाता है। उसका साथी छुओ और सुनो कि वे साथ क्यों हैं।",
+  blSortPrompt:"{rule} के हिसाब से छाँटो! एक चीज़ छुओ, फिर उसकी टोकरी।",
+  blSortPickFirst:"पहले एक चीज़ चुनो, फिर उसकी टोकरी छुओ।",
+  blSortFact:"{item} {basket} में जाता है!",blSortLeft:"{n} चीज़ें छाँटनी बाकी",
+  blSortDone:"सब छँट गया — हर चीज़ अपनी टोकरी में!",
+  blJigsawPrompt:"एक टुकड़ा छुओ, फिर उसकी जगह छुओ।",
+  blJigsawPreview:"झलक देखो",blJigsawHide:"झलक छिपाओ",
+  blJigsawLeft:"{n} टुकड़े लगाने बाकी",blJigsawDone:"तस्वीर पूरी हो गई — {scene}!",
+  blJigsawPiece:"पहेली टुकड़ा {n}",blJigsawSlot:"खाली जगह, कतार {r}, खाना {c}",
+  blJigsawPlaced:"लगा टुकड़ा, कतार {r}, खाना {c}",
+  blSeqNext:"आगे क्या होगा?",blSeqOrder:"कदमों को क्रम में छुओ, पहले से आखिरी तक।",
+  blSeqLeft:"{n} कदम बाकी",
+  blOddPrompt:"कौन-सा अलग है?",blOddHint:"ध्यान से देखो — इनमें से ज़्यादातर {category} हैं।",
+  blMemWatch:"फ़िनो को कूदते देखो!",blMemTurn:"तुम्हारी बारी! पत्थरों को उसी क्रम में छुओ।",
+  blMemLevel:"स्तर {n}",blMemWatchAgain:"फिर देखो",
+  blMemDone:"तुम्हें पूरा रास्ता याद रहा!",blMemLeft:"{n} कूद बाकी",
+  blStone:"पत्थर, कतार {r}, खाना {c}",
+  blMazePrompt:"फ़िनो को घर ले जाओ — रास्ते में सितारे इकट्ठा करो!",
+  blMazeStars:"इकट्ठा सितारे: {total} में से {n}",blMazeWall:"दीवार! दूसरा रास्ता आज़माओ।",
+  blMazeStar:"तुम्हें एक सितारा मिला!",blMazeHome:"फ़िनो घर पहुँच गया — भूलभुलैया पूरी!",
+  blMazeCell:"खाना, कतार {r}, खाना {c}",blMazeHere:"फ़िनो यहाँ है, कतार {r}, खाना {c}",
+  blMazeGoalCell:"घर, कतार {r}, खाना {c}",blMazeStarCell:"सितारा, कतार {r}, खाना {c}",
+  blMazeTapNear:"फ़िनो के ठीक बगल वाला खाना छुओ।",
+  blMoveUp:"ऊपर जाओ",blMoveDown:"नीचे जाओ",blMoveLeft:"बाएँ जाओ",blMoveRight:"दाएँ जाओ",
+  blTogetherPrompt:"{item} के साथ क्या जाता है?",
+  blParentTitle:"दिमाग़ और तर्क प्रगति",
+  blParentSub:"दिमाग़ और तर्क दुनिया में खेल, सितारे और खोजे गए सोचने के कौशल। सितारे खेल में भागीदारी और पहली कोशिश की सफलता का जश्न हैं — यह दक्षता की परीक्षा नहीं है।",
+  blParentSkills:"खोजे गए सोचने के कौशल: 7 में से {n}",
+  blWhyNew:"सोच को बढ़ाने का नया तरीका",blWhyLeast:"अब तक सबसे कम अभ्यास किया कौशल",
+  blWhyMemory:"फ़िनो के साथ छोटा, नरम याददाश्त अभ्यास",
+  blWhyMaze:"योजना और धैर्य, बिना टाइमर के"});
+Object.assign(STR.bn,{
+  blWorldSub:"বাছাই, ধাঁধা, স্মৃতির পথ আর গোলকধাঁধা — ৩–৮ বছরের জন্য চতুর ভাবনা। বড় অভিযাত্রীদের জন্য Brain Fun ওয়ার্কশিট আর প্রিয় খেলা এই জগতের নিচে আছে।",
+  blSkills:"ভাবনার দক্ষতা",blSkillsSub:"একটি দক্ষতায় ট্যাপ করে শোনো তা দিয়ে কী গড়ে ওঠে। বিন্দুগুলো দেখায় কোন দক্ষতাগুলো নিয়ে খেলেছ।",
+  blExplored:"৭টির মধ্যে {n}টি ভাবনার দক্ষতা ঘোরা হয়েছে",blActivities:"মস্তিষ্ক ও যুক্তির কার্যকলাপ",
+  blKeepExploring:"আরও ঘুরে দেখো",blKeepSub:"Memory Match, Odd One Out, Sequence Safari, Treasure Maze আর Brain Fun ওয়ার্কশিটও এখানে আছে।",
+  blBrainWs:"Brain Fun ওয়ার্কশিট",blBackWorld:"মস্তিষ্ক ও যুক্তি",blMoreFun:"আরও মস্তিষ্কের মজা",
+  actSort:"Sorting Fun · বাছাইয়ের মজা",actSortSub:"দুটি ঝুড়ি, একটি নিয়ম — প্রতিটি জিনিস কোথায় যাবে?",
+  actSortGoal:"নিয়ম অনুযায়ী দল করা — রং, আকৃতি, মাপ আর জীবন্ত জিনিস। প্রাথমিক গণিত ও বিজ্ঞানের ভাবনা।",
+  actSortHow:"ফিনো একটি নিয়ম আর দুটি ঝুড়ি দেয়। একটি জিনিসে ট্যাপ করো, তারপর যে ঝুড়িতে তা যাবে তাতে ট্যাপ করো। সব বাছাই করে রাউন্ড শেষ করো।",
+  actJigsaw:"Jigsaw Puzzles · ধাঁধা জোড়া",actJigsawSub:"একটি টুকরোতে ট্যাপ করো, তারপর ছবিতে তার জায়গায় ট্যাপ করো।",
+  actJigsawGoal:"দেখে সমস্যা সমাধান — অংশগুলো মিলে পুরো ছবি কীভাবে হয়।",
+  actJigsawHow:"একটি ধাঁধার টুকরোতে ট্যাপ করো, তারপর যেখানে তা বসবে সেখানে ট্যাপ করো। preview বোতামে পুরো ছবি যেকোনো সময় দেখো।",
+  actSeqSteps:"Sequence Steps · ক্রমের ধাপ",actSeqStepsSub:"এরপর কী হবে? ধাপগুলো ক্রমে সাজাও।",
+  actSeqStepsGoal:"ক্রম আর কারণ বোঝা — বীজ কীভাবে বাড়ে, ছানা কীভাবে ফোটে, সকাল কীভাবে কাটে।",
+  actSeqStepsHow:"কখনো ফিনো ধাপ দেখিয়ে জিজ্ঞেস করে এরপর কী আসবে। কখনো তুমি কার্ডগুলো ঠিক ক্রমে ট্যাপ করো, প্রথম থেকে শেষ পর্যন্ত।",
+  actOddPlus:"Odd One Out Plus · আলাদা কোনটি?",actOddPlusSub:"কোনটি আলাদা — আর কেন?",
+  actOddPlusGoal:"দল চেনা আর নিজের ভাবনা বোঝানো, শুধু অনুমান নয়।",
+  actOddPlusHow:"এগুলোর বেশিরভাগ একসঙ্গে যায়। যেটি আলাদা তাতে ট্যাপ করো, ফিনো কারণ বলবে।",
+  actMemPath:"Memory Path · স্মৃতির পথ",actMemPathSub:"ফিনোকে লাফাতে দেখো, তারপর একই পথে নিজে লাফাও।",
+  actMemPathGoal:"স্মৃতি আর মনোযোগ — পথটি মনে ধরে রাখা।",
+  actMemPathHow:"ফিনোকে পাথর থেকে পাথরে লাফাতে দেখো। তারপর পাথরগুলোতে একই ক্রমে ট্যাপ করো। প্রতিটি স্তরে পথ একটু লম্বা হয়।",
+  actMaze:"Maze Explorer · গোলকধাঁধা অভিযাত্রী",actMazeSub:"ফিনোকে গোলকধাঁধা পার করো আর তারা সংগ্রহ করো।",
+  actMazeGoal:"আগে থেকে পরিকল্পনা, জায়গার বোধ আর ধৈর্যে সমস্যা সমাধান। কোনো টাইমার নেই।",
+  actMazeHow:"arrow বোতাম, keyboard-এর arrow, swipe, বা ফিনোর পাশের ঘরে ট্যাপ করো। তারা সংগ্রহ করে বাড়ি পৌঁছাও।",
+  actTogether:"What Goes Together? · সঙ্গী কে?",actTogetherSub:"মৌমাছি আর মধু, জুতো আর মোজা — সঙ্গী খুঁজো।",
+  actTogetherGoal:"জিনিসগুলোর মধ্যে সম্পর্ক তৈরি করা আর বোঝা তারা কীভাবে একে অন্যকে সাহায্য করে।",
+  actTogetherHow:"ফিনো একটি জিনিস দেখায়। তার সঙ্গীতে ট্যাপ করো আর শোনো তারা কেন একসঙ্গে যায়।",
+  blSortPrompt:"{rule} অনুযায়ী বাছাই করো! একটি জিনিসে ট্যাপ করো, তারপর তার ঝুড়িতে।",
+  blSortPickFirst:"আগে একটি জিনিস বেছে নাও, তারপর তার ঝুড়িতে ট্যাপ করো।",
+  blSortFact:"{item} {basket}-এ যায়!",blSortLeft:"{n}টি জিনিস বাছাই বাকি",
+  blSortDone:"সব বাছাই হয়ে গেছে — প্রতিটি জিনিস নিজের ঝুড়িতে!",
+  blJigsawPrompt:"একটি টুকরোতে ট্যাপ করো, তারপর তার জায়গায় ট্যাপ করো।",
+  blJigsawPreview:"ঝলক দেখো",blJigsawHide:"ঝলক লুকাও",
+  blJigsawLeft:"{n}টি টুকরো বসানো বাকি",blJigsawDone:"ছবি সম্পূর্ণ — {scene}!",
+  blJigsawPiece:"ধাঁধার টুকরো {n}",blJigsawSlot:"খালি জায়গা, সারি {r}, ঘর {c}",
+  blJigsawPlaced:"বসানো টুকরো, সারি {r}, ঘর {c}",
+  blSeqNext:"এরপর কী হবে?",blSeqOrder:"ধাপগুলো ক্রমে ট্যাপ করো, প্রথম থেকে শেষ পর্যন্ত।",
+  blSeqLeft:"{n}টি ধাপ বাকি",
+  blOddPrompt:"কোনটি আলাদা?",blOddHint:"মন দিয়ে দেখো — এগুলোর বেশিরভাগ {category}।",
+  blMemWatch:"ফিনোকে লাফাতে দেখো!",blMemTurn:"তোমার পালা! পাথরগুলোতে একই ক্রমে ট্যাপ করো।",
+  blMemLevel:"স্তর {n}",blMemWatchAgain:"আবার দেখো",
+  blMemDone:"তোমার পুরো পথ মনে ছিল!",blMemLeft:"{n}টি লাফ বাকি",
+  blStone:"পাথর, সারি {r}, ঘর {c}",
+  blMazePrompt:"ফিনোকে বাড়ি নিয়ে যাও — পথে তারা সংগ্রহ করো!",
+  blMazeStars:"সংগ্রহ করা তারা: {total}টির মধ্যে {n}টি",blMazeWall:"দেয়াল! অন্য পথ চেষ্টা করো।",
+  blMazeStar:"তুমি একটি তারা পেয়েছ!",blMazeHome:"ফিনো বাড়ি পৌঁছেছে — গোলকধাঁধা শেষ!",
+  blMazeCell:"ঘর, সারি {r}, ঘর {c}",blMazeHere:"ফিনো এখানে আছে, সারি {r}, ঘর {c}",
+  blMazeGoalCell:"বাড়ি, সারি {r}, ঘর {c}",blMazeStarCell:"তারা, সারি {r}, ঘর {c}",
+  blMazeTapNear:"ফিনোর ঠিক পাশের ঘরে ট্যাপ করো।",
+  blMoveUp:"ওপরে যাও",blMoveDown:"নিচে যাও",blMoveLeft:"বাঁয়ে যাও",blMoveRight:"ডানে যাও",
+  blTogetherPrompt:"{item}-এর সঙ্গে কী যায়?",
+  blParentTitle:"মস্তিষ্ক ও যুক্তির অগ্রগতি",
+  blParentSub:"মস্তিষ্ক ও যুক্তির জগতে খেলা, তারা আর ঘোরা ভাবনার দক্ষতা। তারা খেলায় অংশগ্রহণ আর প্রথম চেষ্টার সাফল্য উদ্‌যাপন করে — এটি দক্ষতার পরীক্ষা নয়।",
+  blParentSkills:"ঘোরা ভাবনার দক্ষতা: ৭টির মধ্যে {n}টি",
+  blWhyNew:"ভাবনা বাড়ানোর নতুন উপায়",blWhyLeast:"এখন পর্যন্ত সবচেয়ে কম অনুশীলন করা দক্ষতা",
+  blWhyMemory:"ফিনোর সঙ্গে ছোট, নরম স্মৃতি অনুশীলন",
+  blWhyMaze:"পরিকল্পনা আর ধৈর্য, টাইমার ছাড়া"});
 var lang="en";try{lang=localStorage.getItem("pl-lang")||"en"}catch(e){}
 if(!STR[lang])lang="en";
 function t(k,vars){var s=(STR[lang]&&STR[lang][k])||STR.en[k]||k;
@@ -2126,7 +2433,7 @@ function t(k,vars){var s=(STR[lang]&&STR[lang][k])||STR.en[k]||k;
 function setLang(l){if(!STR[l])return;lang=l;
   try{localStorage.setItem("pl-lang",l)}catch(e){}
   document.documentElement.lang=l==="hi"?"hi":l==="bn"?"bn":"en";
-  homeSig="";navSig="";parentSig="";shellSig="";p1ParentSig="";nmParentSig="";refresh();if(typeof p1State!=="undefined"&&p1State)renderP1(false)}
+  homeSig="";navSig="";parentSig="";shellSig="";p1ParentSig="";nmParentSig="";blParentSig="";refresh();if(typeof p1State!=="undefined"&&p1State)renderP1(false)}
 
 /* ---------- Audio manager: volume + no-overlap speech ----------
    Existing iOS-safe engine stays in charge of unlocking/mute. We add a
@@ -2242,9 +2549,11 @@ var WORLDS=[
          ["Tap-to-Colour",{tab:"Activities",open:"Tap-to-Colour"}],
          ["Make activities",{tab:"Activities",filter:["Make"],scroll:"Do-It"}]]},
  {id:"brain",icon:"brain",accent:"#a03a7a",soft:"#fbe4f1",sub:"brainSub",
-  chips:[["Memory Match",{tab:"Games",open:"Memory Match"}],
-         ["Odd One Out",{tab:"Games",open:"Odd One Out"}],
-         ["Sequence Safari",{tab:"Games",open:"Sequence Safari"}],
+  chips:[["Sorting Fun",{p1:"sorting-fun"}],
+         ["Jigsaw Puzzles",{p1:"jigsaw-puzzles"}],
+         ["Memory Path",{p1:"memory-path"}],
+         ["Maze Explorer",{p1:"maze-explorer"}],
+         ["Memory Match",{tab:"Games",open:"Memory Match"}],
          ["Treasure Maze",{tab:"Games",open:"Treasure Maze"}]]},
  {id:"stories",icon:"stories",accent:"#9a6a00",soft:"#fff3c4",sub:"storiesSub",
   chips:[["Story Time",{tab:"Activities",scroll:"Story Time"}],
@@ -2258,7 +2567,7 @@ function worldAction(id){
     numbers:{p1:"numbers-world"},
     discover:{tab:"Worksheets",filter:["Science","My World","India GK","World GK"]},
     art:{tab:"Activities",scroll:"Drawing Pad"},
-    brain:{tab:"Games",scroll:"Memory Match"},
+    brain:{p1:"brain-world"},
     stories:{tab:"Activities",scroll:"Story Time"},
     progress:{tab:"My Stars"},
     parent:{tab:"Parent Corner"}}[id];
@@ -2307,6 +2616,7 @@ function go(action){
   if(action.p1){
     if(action.p1==="world")openP1World();
     else if(action.p1==="numbers-world")openNMWorld();
+    else if(action.p1==="brain-world")openBLWorld();
     else openP1Activity(action.p1);
     return;
   }
@@ -2396,7 +2706,12 @@ var DISCOVERY=[
  {title:"Sequence Safari",action:{tab:"Games",open:"Sequence Safari"}},
  {title:"Tap-to-Colour",action:{tab:"Activities",open:"Tap-to-Colour"}},
  {title:"Number Quest",action:{tab:"Games",open:"Number Quest"}},
- {title:"Odd One Out",action:{tab:"Games",open:"Odd One Out"}}];
+ {title:"Odd One Out",action:{tab:"Games",open:"Odd One Out"}},
+ {title:"Sorting Fun",action:{p1:"sorting-fun"}},
+ {title:"Jigsaw Puzzles",action:{p1:"jigsaw-puzzles"}},
+ {title:"Memory Path",action:{p1:"memory-path"}},
+ {title:"Maze Explorer",action:{p1:"maze-explorer"}},
+ {title:"What Goes Together?",action:{p1:"goes-together"}}];
 function worldOfTitle(title){
   var s=(title||"").toLowerCase();
   if(/count with fino|number tracing|number order|more or less|shape hunt|pattern parade|add & take away/.test(s))return "numbers";
@@ -2405,7 +2720,7 @@ function worldOfTitle(title){
   if(/starts with|lowercase|tracing|picture–word|picture-word|build-a-word|listening ears/.test(s))return "alphabet";
   if(/science|india|world|earth|plant|animal/.test(s))return "discover";
   if(/drawing|colour|color|paint|art/.test(s))return "art";
-  if(/memory|odd one|sequence|maze|logic|brain|coding/.test(s))return "brain";
+  if(/sorting|jigsaw|goes together|memory|odd one|sequence|maze|logic|brain|coding/.test(s))return "brain";
   if(/story|fox &|grapes|tale/.test(s))return "stories";
   return "";
 }
@@ -2907,9 +3222,9 @@ var P1_ACTS=[
  {id:"picture-word",title:"Picture–Word Match",tk:"actPicWord",sk:"actPicWordSub",gk:"actPicWordGoal",hk:"actPicWordHow",glyph:"🐱cat",accent:"#1e7a46",soft:"#dff5e6"},
  {id:"build-a-word",title:"Build-a-Word",tk:"actBuild",sk:"actBuildSub",gk:"actBuildGoal",hk:"actBuildHow",glyph:"C-A-T",accent:"#9a6a00",soft:"#fff3c4"},
  {id:"listening-ears",title:"Listening Ears",tk:"actListen",sk:"actListenSub",gk:"actListenGoal",hk:"actListenHow",glyph:"👂",accent:"#1d6fb8",soft:"#e1f0fc"}];
-function p1Act(id){return P1_ACTS.concat(typeof NM_ACTS!=="undefined"?NM_ACTS:[]).filter(function(a){return a.id===id})[0]}
+function p1Act(id){return P1_ACTS.concat(typeof NM_ACTS!=="undefined"?NM_ACTS:[],typeof BL_ACTS!=="undefined"?BL_ACTS:[]).filter(function(a){return a.id===id})[0]}
 function p1IdForTitle(title){
-  var a=P1_ACTS.concat(typeof NM_ACTS!=="undefined"?NM_ACTS:[]).filter(function(x){return x.title===title})[0];return a?a.id:null}
+  var a=P1_ACTS.concat(typeof NM_ACTS!=="undefined"?NM_ACTS:[],typeof BL_ACTS!=="undefined"?BL_ACTS:[]).filter(function(x){return x.title===title})[0];return a?a.id:null}
 function p1Letter(ch){return P1_LETTERS.filter(function(l){return l.letter===ch})[0]}
 function p1Level(){var b=(progress().profile||{}).ageBand;
   return b==="tiny"?0:b==="kg"?1:2} /* 3-4 / 5-6 / 7-8 and older */
@@ -2944,7 +3259,7 @@ function awardP1(id,title,score,total,stars){
   }catch(e){}
   try{if(window.__plQueryClient)
     window.__plQueryClient.invalidateQueries({queryKey:["state"]})}catch(e){}
-  homeSig="";parentSig="";p1ParentSig="";nmParentSig="";schedule();
+  homeSig="";parentSig="";p1ParentSig="";nmParentSig="";blParentSig="";schedule();
 }
 /* Speech queue: instruction in the UI language, phonics in English,
    never overlapping (each part waits for the previous to finish). */
@@ -2977,7 +3292,8 @@ function openP1World(){
 function openP1Activity(id,opts){
   var act=p1Act(id);if(!act)return;
   var stats=p1Stats();
-  p1State={screen:"intro",world:nmIsAct(id)?"numbers":"alphabet",actId:id,opts:opts||{},group:stats.group||"all",
+  blClearTimers();
+  p1State={screen:"intro",world:blIsAct(id)?"brain":nmIsAct(id)?"numbers":"alphabet",actId:id,opts:opts||{},group:stats.group||"all",
     explorerNum:(p1State&&p1State.explorerNum)||5,
     round:0,total:0,score:0,locked:false,feedback:null,sayParts:null,
     awarded:false,tracedLetters:[],
@@ -2986,6 +3302,7 @@ function openP1Activity(id,opts){
   renderP1(true);
 }
 function closeP1(){
+  blClearTimers();
   p1State=null;
   var sec=$(".p1-screen");if(sec)sec.remove();
   var main=$("main");if(main)main.classList.remove("p1-open");
@@ -3017,7 +3334,7 @@ document.addEventListener("click",function(e){
 },true);
 document.addEventListener("keydown",function(e){
   if(!p1State||e.key!=="Escape")return;
-  if(p1State.screen==="world")closeP1();else if(p1State.world==="numbers")openNMWorld();else openP1World();
+  if(p1State.screen==="world")closeP1();else if(p1State.world==="numbers")openNMWorld();else if(p1State.world==="brain")openBLWorld();else openP1World();
 });
 
 function p1FinoState(){
@@ -3031,8 +3348,8 @@ function renderP1(focusTop){
   var main=$("main");if(!main||!p1State)return;
   var sec=document.createElement("section");
   sec.className="p1-screen";
-  sec.setAttribute("aria-label",t(p1State.world==="numbers"?"numbers":"alphabet"));
-  if(p1State.screen==="world")sec.innerHTML=p1State.world==="numbers"?nmWorldHtml():p1WorldHtml();
+  sec.setAttribute("aria-label",t(p1State.world==="numbers"?"numbers":p1State.world==="brain"?"brain":"alphabet"));
+  if(p1State.screen==="world")sec.innerHTML=p1State.world==="numbers"?nmWorldHtml():p1State.world==="brain"?blWorldHtml():p1WorldHtml();
   else if(p1State.screen==="intro")sec.innerHTML=p1IntroHtml();
   else if(p1State.screen==="complete")sec.innerHTML=p1CompleteHtml();
   else sec.innerHTML=p1PlayHtml();
@@ -3093,6 +3410,7 @@ function p1WorldHtml(){
     +esc(t("p1WordBuilder"))+"</button></div></div>";
 }
 function p1DemoHtml(id){
+  if(blIsAct(id))return blDemoHtml(id);
   if(nmIsAct(id))return nmDemoHtml(id);
   if(id==="letter-sounds")return '<div class="p1-letter-detail"><span class="p1-big-letter">Aa</span> '
     +'<span class="p1-big-pic">🍎</span> <p class="p1-say">A says “ah” — Apple</p></div>';
@@ -3121,7 +3439,7 @@ function p1IntroHtml(){
         return '<button type="button" class="p0-chip" data-p1-group="'+o[0]+'" aria-pressed="'
           +(p1State.group===o[0])+'">'+esc(o[1])+"</button>"}).join(" ")+"</div>";
   }
-  return '<button type="button" class="p0-tool p1-back" data-p1-world>← '+esc(t(p1State.world==="numbers"?"nmBackWorld":"p1BackWorld"))+"</button>"
+  return '<button type="button" class="p0-tool p1-back" data-p1-world>← '+esc(t(p1State.world==="numbers"?"nmBackWorld":p1State.world==="brain"?"blBackWorld":"p1BackWorld"))+"</button>"
     +'<div class="p1-card p1-stage"><div class="p1-prompt">'+finoEl("happy")
     +"<div><h2>"+esc(t(act.tk))+"</h2>"
     +'<p class="p1-prompt-sub"><strong>'+esc(t("p1Goal"))+":</strong> "+esc(t(act.gk))+"</p></div></div>"
@@ -3144,7 +3462,7 @@ function p1CompleteHtml(){
     +"<p>"+esc(t("p1ScoreLine",{score:p1State.score,total:p1State.total}))+"</p>"
     +'<div class="p1-row"><button type="button" class="p0-action sunny" data-p1-again>▶ '
     +esc(t("p1PlayAgain"))+'</button> <button type="button" class="p0-action" data-p1-world>'
-    +esc(t(p1State.world==="numbers"?"nmMoreFun":"p1MoreFun"))+"</button></div></div>";
+    +esc(t(p1State.world==="numbers"?"nmMoreFun":p1State.world==="brain"?"blMoreFun":"p1MoreFun"))+"</button></div></div>";
 }
 function p1StarsText(n){
   return n===1&&STR[lang].p1StarEarned1?t("p1StarEarned1"):t("p1StarsEarned",{n:n});
@@ -3182,6 +3500,7 @@ function p1DistractorLetters(target,n){
   return picked;
 }
 function beginP1Play(){
+  if(blIsAct(p1State.actId)){beginBLPlay();return}
   if(nmIsAct(p1State.actId)){beginNMPlay();return}
   var id=p1State.actId,level=p1Level();
   p1State.screen="play";p1State.round=0;p1State.score=0;
@@ -3224,6 +3543,7 @@ function beginP1Play(){
   sayP1Prompt();
 }
 function setupP1Round(){
+  if(blIsAct(p1State.actId)){setupBLRound();return}
   if(nmIsAct(p1State.actId)){setupNMRound();return}
   var id=p1State.actId;
   p1State.feedback=null;p1State.locked=false;p1State.roundTries=0;
@@ -3272,6 +3592,7 @@ function setupP1Round(){
   }
 }
 function p1Prompt(){
+  if(blIsAct(p1State.actId))return blPrompt();
   if(nmIsAct(p1State.actId))return nmPrompt();
   var id=p1State.actId,c=p1State.current||{};
   if(id==="letter-sounds"){
@@ -3287,6 +3608,7 @@ function p1Prompt(){
   return "";
 }
 function p1PromptSub(){
+  if(blIsAct(p1State.actId))return blPromptSub();
   if(nmIsAct(p1State.actId))return nmPromptSub();
   var id=p1State.actId,c=p1State.current||{};
   if(id==="letter-sounds"&&!soundOn())
@@ -3302,6 +3624,7 @@ function p1PromptSub(){
   return "";
 }
 function sayP1Prompt(){
+  if(blIsAct(p1State.actId)){sayBLPrompt();return}
   if(nmIsAct(p1State.actId)){sayNMPrompt();return}
   var id=p1State.actId,c=p1State.current||{},parts=[];
   if(id==="letter-sounds"){
@@ -3327,10 +3650,12 @@ function sayP1Prompt(){
 }
 function p1PlayHtml(){
   var act=p1Act(p1State.actId),id=act.id;
-  var roundLabel=(id==="case-match"||id==="letter-tracing"||id==="number-tracing")
+  var roundLabel=blIsAct(id)?blRoundLabel()
+    :(id==="case-match"||id==="letter-tracing"||id==="number-tracing")
     ?t("p1Round",{n:Math.min(p1State.round+1,p1State.total),total:p1State.total})
     :t("p1Round",{n:p1State.round+1,total:p1State.total});
-  var pct=p1State.total?Math.round(100*(p1State.round)/p1State.total):0;
+  var pct=blIsAct(id)?blPct()
+    :p1State.total?Math.round(100*(p1State.round)/p1State.total):0;
   if(id==="case-match")pct=Math.round(100*Object.keys(p1State.matched).length/p1State.total);
   if(id==="letter-tracing"||id==="number-tracing")pct=Math.round(100*p1State.tracedLetters.length/p1State.total);
   var body="";
@@ -3339,9 +3664,10 @@ function p1PlayHtml(){
   else if(id==="case-match")body=p1MatchHtml();
   else if(id==="build-a-word")body=p1BuildHtml();
   else if(id==="letter-tracing")body=p1TraceHtml();
+  else if(blIsAct(id))body=blPlayBodyHtml();
   else if(nmIsAct(id))body=nmPlayBodyHtml();
   var fb=p1State.feedback;
-  return '<button type="button" class="p0-tool p1-back" data-p1-world>← '+esc(t(p1State.world==="numbers"?"nmBackWorld":"p1BackWorld"))+"</button>"
+  return '<button type="button" class="p0-tool p1-back" data-p1-world>← '+esc(t(p1State.world==="numbers"?"nmBackWorld":p1State.world==="brain"?"blBackWorld":"p1BackWorld"))+"</button>"
     +'<div class="p1-card p1-stage"><h2>'+esc(t(act.tk))+"</h2>"
     +"<p>"+esc(t(act.gk))+"</p>"
     +'<div class="p1-roundbar"><span class="p1-round-label">'+esc(roundLabel)+"</span> "
@@ -3467,7 +3793,12 @@ function p1TraceHtml(){
 
 /* ---------- Play interactions ---------- */
 function p1NextRound(){
-  if(p1State.round+1>=p1State.total){finishP1(p1State.score,p1State.total);return}
+  if(p1State.round+1>=p1State.total){
+    if(blIsAct(p1State.actId))
+      finishP1(Math.min(p1State.score,p1State.blGrandTotal),p1State.blGrandTotal);
+    else finishP1(p1State.score,p1State.total);
+    return;
+  }
   p1State.round++;setupP1Round();renderP1(false);sayP1Prompt();
 }
 function p1OptionTap(i,btn){
@@ -3749,7 +4080,7 @@ function traceDone(){
 function wireP1(sec){
   $$("[data-p1-world]",sec).forEach(function(b){
     b.addEventListener("click",function(){
-      if(p1State&&p1State.world==="numbers")openNMWorld();else openP1World()})});
+      if(p1State&&p1State.world==="numbers")openNMWorld();else if(p1State&&p1State.world==="brain")openBLWorld();else openP1World()})});
   $$("[data-p1-letter]",sec).forEach(function(b){
     b.addEventListener("click",function(){
       p1State.explorer=b.dataset.p1Letter;
@@ -3791,6 +4122,11 @@ function wireP1(sec){
   });
   var replay=$("[data-p1-replay]",sec);
   if(replay)replay.addEventListener("click",function(){
+    if(p1State.actId==="memory-path"&&p1State.screen==="play"
+        &&p1State.current.phase==="input"&&!p1State.locked){
+      p1State.current.phase="watch";p1State.feedback=null;
+      renderP1(false);blWatchPath();return;
+    }
     if(p1State.sayParts)speakSeq(p1State.sayParts);else sayP1Prompt()});
   var restart=$("[data-p1-restart]",sec);
   if(restart)restart.addEventListener("click",p1Restart);
@@ -3839,6 +4175,7 @@ function wireP1(sec){
   if(finish)finish.addEventListener("click",function(){
     finishP1(Math.min(p1State.tracedLetters.length,p1State.total),p1State.total)});
   wireNM(sec);
+  wireBL(sec);
 }
 
 /* ===== P1 Numbers & Maths world =====
@@ -4639,6 +4976,1196 @@ function buildParentAlphabet(){
   }
 }
 
+/* ===== P1 Brain & Logic world =====
+   Seven playable activities + thinking-skills explorer, inside the same
+   P0/P1 shell, audio and language system as Alphabet & Numbers.
+   Completions record into the existing progress store (kind "game",
+   refId "p1-*") so Continue/Recent/Recommended/Today's Discovery/
+   My Progress/Parent Corner all pick them up. Existing Memory Match,
+   Odd One Out, Sequence Safari and Treasure Maze stay linked from the
+   world home. */
+var BL_ACTS=[
+ {id:"sorting-fun",title:"Sorting Fun",tk:"actSort",sk:"actSortSub",gk:"actSortGoal",hk:"actSortHow",glyph:"🧺",accent:"#a03a7a",soft:"#fbe4f1"},
+ {id:"jigsaw-puzzles",title:"Jigsaw Puzzles",tk:"actJigsaw",sk:"actJigsawSub",gk:"actJigsawGoal",hk:"actJigsawHow",glyph:"🧩",accent:"#5438a6",soft:"#efe9ff"},
+ {id:"sequence-steps",title:"Sequence Steps",tk:"actSeqSteps",sk:"actSeqStepsSub",gk:"actSeqStepsGoal",hk:"actSeqStepsHow",glyph:"🌱→🌸",accent:"#1e7a46",soft:"#dff5e6"},
+ {id:"odd-one-plus",title:"Odd One Out Plus",tk:"actOddPlus",sk:"actOddPlusSub",gk:"actOddPlusGoal",hk:"actOddPlusHow",glyph:"🍎🍌🚗",accent:"#c2432e",soft:"#ffe6df"},
+ {id:"memory-path",title:"Memory Path",tk:"actMemPath",sk:"actMemPathSub",gk:"actMemPathGoal",hk:"actMemPathHow",glyph:"🦊🪨",accent:"#1d6fb8",soft:"#e1f0fc"},
+ {id:"maze-explorer",title:"Maze Explorer",tk:"actMaze",sk:"actMazeSub",gk:"actMazeGoal",hk:"actMazeHow",glyph:"🏠⭐",accent:"#9a6a00",soft:"#fff3c4"},
+ {id:"goes-together",title:"What Goes Together?",tk:"actTogether",sk:"actTogetherSub",gk:"actTogetherGoal",hk:"actTogetherHow",glyph:"🐝🍯",accent:"#0e7c86",soft:"#dff5e6"}];
+function blIsAct(id){return BL_ACTS.some(function(a){return a.id===id})}
+function blItem(s){var p=s.split("|");return{g:p[0],en:p[1],hi:p[2],bn:p[3]}}
+function blItems(s){return s.split(",").map(blItem)}
+function blName(it){return it[lang]||it.en}
+function blText(o){return o[lang]||o.en}
+var blTimers=[];
+function blClearTimers(){blTimers.forEach(clearTimeout);blTimers=[]}
+function blLater(fn,ms){blTimers.push(setTimeout(fn,ms))}
+
+/* ---------- Sorting Fun data ---------- */
+var BL_SORT_RULES=[
+ {id:"colour",level:0,rule:{en:"colour",hi:"रंग",bn:"রং"},baskets:[
+  {label:{en:"Red",hi:"लाल",bn:"লাল"},items:blItems("🍎|apple|सेब|আপেল,🍓|strawberry|स्ट्रॉबेरी|স্ট্রবেরি,🌹|rose|गुलाब|গোলাপ,❤️|red heart|लाल दिल|লাল হৃদয়,🎈|red balloon|लाल गुब्बारा|লাল বেলুন,🍒|cherries|चेरी|চেরি")},
+  {label:{en:"Blue",hi:"नीला",bn:"নীল"},items:blItems("🫐|blueberries|ब्लूबेरी|ব্লুবেরি,🐳|whale|व्हेल|তিমি,👖|jeans|जींस|জিন্স,💙|blue heart|नीला दिल|নীল হৃদয়,🔵|blue circle|नीला गोला|নীল বৃত্ত,🧢|blue cap|नीली टोपी|নীল টুপি")}]},
+ {id:"shape",level:0,rule:{en:"shape",hi:"आकार",bn:"আকৃতি"},baskets:[
+  {label:{en:"Circles",hi:"गोले",bn:"বৃত্ত"},items:blItems("🔴|red circle|लाल गोला|লাল বৃত্ত,🟠|orange circle|नारंगी गोला|কমলা বৃত্ত,🟢|green circle|हरा गोला|সবুজ বৃত্ত,🔵|blue circle|नीला गोला|নীল বৃত্ত,🟣|purple circle|बैंगनी गोला|বেগুনি বৃত্ত,🟡|yellow circle|पीला गोला|হলুদ বৃত্ত")},
+  {label:{en:"Squares",hi:"वर्ग",bn:"বর্গ"},items:blItems("🟥|red square|लाल वर्ग|লাল বর্গ,🟧|orange square|नारंगी वर्ग|কমলা বর্গ,🟩|green square|हरा वर्ग|সবুজ বর্গ,🟦|blue square|नीला वर्ग|নীল বর্গ,🟪|purple square|बैंगनी वर्ग|বেগুনি বর্গ,🟨|yellow square|पीला वर्ग|হলুদ বর্গ")}]},
+ {id:"animal-food",level:0,rule:{en:"animal or food",hi:"जानवर या खाना",bn:"প্রাণী না খাবার"},baskets:[
+  {label:{en:"Animals",hi:"जानवर",bn:"প্রাণী"},items:blItems("🐶|dog|कुत्ता|কুকুর,🐱|cat|बिल्ली|বিড়াল,🐰|rabbit|खरगोश|খরগোশ,🐮|cow|गाय|গরু,🐷|pig|सुअर|শূকর,🐸|frog|मेंढक|ব্যাঙ")},
+  {label:{en:"Food",hi:"खाना",bn:"খাবার"},items:blItems("🍎|apple|सेब|আপেল,🍌|banana|केला|কলা,🍇|grapes|अंगूर|আঙুর,🍊|orange|संतरा|কমলা,🍓|strawberry|स्ट्रॉबेरी|স্ট্রবেরি,🧀|cheese|पनीर|পনির")}]},
+ {id:"size",level:0,rule:{en:"big or small",hi:"बड़ा या छोटा",bn:"বড় না ছোট"},baskets:[
+  {label:{en:"Big",hi:"बड़ा",bn:"বড়"},items:[
+   {g:"🐘",en:"big elephant",hi:"बड़ा हाथी",bn:"বড় হাতি",size:"big"},
+   {g:"🦁",en:"big lion",hi:"बड़ा शेर",bn:"বড় সিংহ",size:"big"},
+   {g:"🍎",en:"big apple",hi:"बड़ा सेब",bn:"বড় আপেল",size:"big"},
+   {g:"⚽",en:"big ball",hi:"बड़ी गेंद",bn:"বড় বল",size:"big"},
+   {g:"🌳",en:"big tree",hi:"बड़ा पेड़",bn:"বড় গাছ",size:"big"},
+   {g:"🚗",en:"big car",hi:"बड़ी गाड़ी",bn:"বড় গাড়ি",size:"big"}]},
+  {label:{en:"Small",hi:"छोटा",bn:"ছোট"},items:[
+   {g:"🐘",en:"small elephant",hi:"छोटा हाथी",bn:"ছোট হাতি",size:"small"},
+   {g:"🦁",en:"small lion",hi:"छोटा शेर",bn:"ছোট সিংহ",size:"small"},
+   {g:"🍎",en:"small apple",hi:"छोटा सेब",bn:"ছোট আপেল",size:"small"},
+   {g:"⚽",en:"small ball",hi:"छोटी गेंद",bn:"ছোট বল",size:"small"},
+   {g:"🌳",en:"small tree",hi:"छोटा पेड़",bn:"ছোট গাছ",size:"small"},
+   {g:"🚗",en:"small car",hi:"छोटी गाड़ी",bn:"ছোট গাড়ি",size:"small"}]}]},
+ {id:"living",level:1,rule:{en:"living or not living",hi:"जीवित या निर्जीव",bn:"জীবন্ত না জড়"},baskets:[
+  {label:{en:"Living",hi:"जीवित",bn:"জীবন্ত"},items:blItems("🐶|dog|कुत्ता|কুকুর,🌳|tree|पेड़|গাছ,🌸|flower|फूल|ফুল,🐟|fish|मछली|মাছ,🦋|butterfly|तितली|প্রজাপতি,🐝|bee|मधुमक्खी|মৌমাছি")},
+  {label:{en:"Not living",hi:"निर्जीव",bn:"জড়"},items:blItems("🚗|car|गाड़ी|গাড়ি,⚽|ball|गेंद|বল,📚|books|किताबें|বই,✈️|aeroplane|हवाई जहाज़|বিমান,🎈|balloon|गुब्बारा|বেলুন,🪑|chair|कुर्सी|চেয়ার")}]},
+ {id:"fruit-veg",level:1,rule:{en:"fruit or vegetable",hi:"फल या सब्ज़ी",bn:"ফল না সবজি"},baskets:[
+  {label:{en:"Fruits",hi:"फल",bn:"ফল"},items:blItems("🍎|apple|सेब|আপেল,🍌|banana|केला|কলা,🍇|grapes|अंगूर|আঙুর,🍓|strawberry|स्ट्रॉबेरी|স্ট্রবেরি,🍐|pear|नाशपाती|নাশপাতি,🍊|orange|संतरा|কমলা")},
+  {label:{en:"Vegetables",hi:"सब्ज़ियाँ",bn:"সবজি"},items:blItems("🥕|carrot|गाजर|গাজর,🥦|broccoli|ब्रोकली|ব্রকলি,🌽|corn|मक्का|ভুট্টা,🥔|potato|आलू|আলু,🧅|onion|प्याज़|পেঁয়াজ,🍆|brinjal|बैंगन|বেগুন")}]},
+ {id:"land-sea",level:1,rule:{en:"land or sea",hi:"ज़मीन या समुद्र",bn:"স্থল না সমুদ্র"},baskets:[
+  {label:{en:"Land animals",hi:"ज़मीन के जानवर",bn:"স্থলের প্রাণী"},items:blItems("🐶|dog|कुत्ता|কুকুর,🐮|cow|गाय|গরু,🦁|lion|शेर|সিংহ,🐰|rabbit|खरगोश|খরগোশ,🐷|pig|सुअर|শূকর,🐘|elephant|हाथी|হাতি")},
+  {label:{en:"Sea animals",hi:"समुद्र के जानवर",bn:"সমুদ্রের প্রাণী"},items:blItems("🐟|fish|मछली|মাছ,🐙|octopus|ऑक्टोपस|অক্টোপাস,🦀|crab|केकड़ा|কাঁকড়া,🐬|dolphin|डॉल्फ़िन|ডলফিন,🦑|squid|स्क्विड|স্কুইড,🐢|sea turtle|समुद्री कछुआ|সামুদ্রিক কচ্ছপ")}]},
+ {id:"odd-even",level:2,rule:{en:"odd or even",hi:"विषम या सम",bn:"বিজোড় না জোড়"},baskets:[
+  {label:{en:"Odd numbers",hi:"विषम संख्याएँ",bn:"বিজোড় সংখ্যা"},
+   items:[1,3,5,7,9,11,13,15].map(function(n){return{g:String(n),num:n}})},
+  {label:{en:"Even numbers",hi:"सम संख्याएँ",bn:"জোড় সংখ্যা"},
+   items:[2,4,6,8,10,12,14,16].map(function(n){return{g:String(n),num:n}})}]},
+ {id:"fly-swim",level:2,rule:{en:"flies or swims",hi:"उड़ता है या तैरता है",bn:"ওড়ে না সাঁতার কাটে"},baskets:[
+  {label:{en:"Flies",hi:"उड़ने वाले",bn:"ওড়ে"},items:blItems("🦋|butterfly|तितली|প্রজাপতি,🐝|bee|मधुमक्खी|মৌমাছি,🦉|owl|उल्लू|পেঁচা,🦅|eagle|बाज़|ঈগল,🦜|parrot|तोता|টিয়া,🪁|kite|पतंग|ঘুড়ি")},
+  {label:{en:"Swims",hi:"तैरने वाले",bn:"সাঁতার কাটে"},items:blItems("🐟|fish|मछली|মাছ,🐬|dolphin|डॉल्फ़िन|ডলফিন,🦀|crab|केकड़ा|কাঁকড়া,🐙|octopus|ऑक्टोपस|অক্টোপাস,🦈|shark|शार्क|হাঙর,🐳|whale|व्हेल|তিমি")}]}];
+function blSortItemName(it){return it.num!=null?nmNumWord(it.num):blName(it)}
+
+/* ---------- Jigsaw scenes (original SVG) ---------- */
+var BL_SCENES=[
+ {id:"fino",name:{en:"Fino in the meadow",hi:"मैदान में फ़िनो",bn:"মাঠে ফিনো"},svg:
+  '<rect width="300" height="300" fill="#bfe3ff"/><circle cx="252" cy="48" r="28" fill="#ffd94d"/>'
+  +'<ellipse cx="70" cy="52" rx="42" ry="18" fill="#ffffff"/><ellipse cx="105" cy="44" rx="30" ry="15" fill="#ffffff"/>'
+  +'<ellipse cx="40" cy="315" rx="190" ry="95" fill="#8fd8ab"/><ellipse cx="275" cy="325" rx="180" ry="100" fill="#57c98a"/>'
+  +'<rect x="34" y="150" width="16" height="80" rx="7" fill="#8a4b2a"/><circle cx="42" cy="128" r="42" fill="#1e7a46"/>'
+  +'<circle cx="16" cy="148" r="26" fill="#2e9e5b"/><circle cx="70" cy="148" r="26" fill="#2e9e5b"/>'
+  +'<circle cx="30" cy="118" r="6" fill="#e0527a"/><circle cx="56" cy="140" r="6" fill="#ffd94d"/><circle cx="44" cy="102" r="6" fill="#f28ba8"/>'
+  +'<path d="M205 238q52 6 58-38q22 44-14 66q-30 16-52-6z" fill="#f28c4b"/><path d="M248 268q20-4 24-24q14 22-6 34q-14 8-24-2z" fill="#fff6ea"/>'
+  +'<ellipse cx="168" cy="238" rx="52" ry="40" fill="#f6a05c"/><ellipse cx="168" cy="252" rx="32" ry="26" fill="#fff6ea"/>'
+  +'<path d="M128 150l-8-42 36 20z" fill="#f28c4b"/><path d="M196 150l8-42-36 20z" fill="#f28c4b"/>'
+  +'<path d="M130 142l-4-24 20 12z" fill="#ffd9c2"/><path d="M194 142l4-24-20 12z" fill="#ffd9c2"/>'
+  +'<ellipse cx="162" cy="176" rx="46" ry="42" fill="#f6a05c"/>'
+  +'<path d="M124 190q8 30 38 30t38-30q-16 10-38 10t-38-10z" fill="#fff6ea"/>'
+  +'<circle cx="146" cy="172" r="5" fill="#33265e"/><circle cx="180" cy="172" r="5" fill="#33265e"/>'
+  +'<ellipse cx="163" cy="190" rx="7" ry="5" fill="#33265e"/>'
+  +'<path d="M154 204q9 8 18 0" stroke="#8a4b2a" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  +'<circle cx="128" cy="192" r="8" fill="#f9b8a3"/><circle cx="198" cy="192" r="8" fill="#f9b8a3"/>'
+  +'<circle cx="70" cy="262" r="6" fill="#e0527a"/><circle cx="96" cy="282" r="6" fill="#ffd94d"/>'
+  +'<circle cx="240" cy="286" r="6" fill="#ffffff"/><circle cx="266" cy="262" r="6" fill="#f28ba8"/>'},
+ {id:"farm",name:{en:"The farm",hi:"खेत",bn:"খামার"},svg:
+  '<rect width="300" height="300" fill="#bfe3ff"/><circle cx="46" cy="44" r="26" fill="#ffd94d"/>'
+  +'<ellipse cx="215" cy="48" rx="44" ry="17" fill="#ffffff"/><ellipse cx="248" cy="40" rx="28" ry="14" fill="#ffffff"/>'
+  +'<rect y="205" width="300" height="95" fill="#8fd8ab"/><rect y="205" width="300" height="18" fill="#57c98a"/>'
+  +'<rect x="96" y="108" width="118" height="104" fill="#c2432e"/><polygon points="86,112 155,58 224,112" fill="#8a3324"/>'
+  +'<rect x="136" y="152" width="40" height="60" fill="#8a4b2a"/><path d="M136 152l40 60M176 152l-40 60" stroke="#fff6ea" stroke-width="5"/>'
+  +'<rect x="140" y="92" width="30" height="30" fill="#fff6ea"/><path d="M155 92v30M140 107h30" stroke="#8a4b2a" stroke-width="4"/>'
+  +'<g stroke="#b97d06" stroke-width="6" stroke-linecap="round"><path d="M8 196h84M218 196h74"/><path d="M8 216h84M218 216h74"/></g>'
+  +'<g fill="#b97d06"><rect x="18" y="184" width="8" height="44" rx="3"/><rect x="48" y="184" width="8" height="44" rx="3"/>'
+  +'<rect x="78" y="184" width="8" height="44" rx="3"/><rect x="232" y="184" width="8" height="44" rx="3"/><rect x="264" y="184" width="8" height="44" rx="3"/></g>'
+  +'<ellipse cx="58" cy="256" rx="38" ry="26" fill="#ffffff"/><circle cx="44" cy="248" r="11" fill="#33265e"/><circle cx="72" cy="262" r="9" fill="#33265e"/>'
+  +'<circle cx="98" cy="244" r="17" fill="#ffffff"/><ellipse cx="104" cy="254" rx="11" ry="8" fill="#f9b8a3"/>'
+  +'<circle cx="94" cy="240" r="3" fill="#33265e"/><path d="M86 228q-6-10-14-8M108 228q6-10 14-8" stroke="#e8c39a" stroke-width="5" fill="none" stroke-linecap="round"/>'
+  +'<circle cx="238" cy="258" r="27" fill="#f9b8a3"/><circle cx="218" cy="240" r="10" fill="#f28ba8"/><circle cx="258" cy="240" r="10" fill="#f28ba8"/>'
+  +'<ellipse cx="238" cy="264" rx="13" ry="10" fill="#f28ba8"/><circle cx="233" cy="264" r="3" fill="#a03a7a"/><circle cx="243" cy="264" r="3" fill="#a03a7a"/>'
+  +'<circle cx="228" cy="250" r="3.5" fill="#33265e"/><circle cx="248" cy="250" r="3.5" fill="#33265e"/>'
+  +'<ellipse cx="160" cy="282" rx="34" ry="14" fill="#ffd94d"/><path d="M132 282h56M140 274h40" stroke="#e8a90c" stroke-width="4" stroke-linecap="round"/>'},
+ {id:"space",name:{en:"Space adventure",hi:"अंतरिक्ष रोमांच",bn:"মহাকাশ অভিযান"},svg:
+  '<rect width="300" height="300" fill="#241b45"/>'
+  +'<g fill="#ffffff"><circle cx="30" cy="40" r="3"/><circle cx="90" cy="24" r="2.4"/><circle cx="150" cy="52" r="3"/>'
+  +'<circle cx="262" cy="30" r="2.6"/><circle cx="282" cy="110" r="3"/><circle cx="24" cy="140" r="2.6"/>'
+  +'<circle cx="60" cy="210" r="2.4"/><circle cx="270" cy="230" r="3"/><circle cx="200" cy="16" r="2.2"/><circle cx="120" cy="120" r="2.2"/></g>'
+  +'<path d="M52 66l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#ffd94d"/><path d="M238 150l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4z" fill="#ffd94d"/>'
+  +'<circle cx="246" cy="70" r="26" fill="#f3eafd"/><circle cx="260" cy="60" r="22" fill="#241b45"/>'
+  +'<circle cx="78" cy="248" r="42" fill="#6a4bc4"/><ellipse cx="78" cy="248" rx="66" ry="16" fill="none" stroke="#f28ba8" stroke-width="9"/>'
+  +'<path d="M44 232q34-16 68 0M40 258q38 14 76 0" stroke="#5438a6" stroke-width="7" fill="none" stroke-linecap="round"/>'
+  +'<path d="M196 60q34 40 26 108l-44 6q-16-66 18-114z" fill="#ffffff"/>'
+  +'<path d="M196 60q20 24 26 54l-48 6q4-36 22-60z" fill="#e0527a"/>'
+  +'<circle cx="196" cy="128" r="17" fill="#7cc4f5" stroke="#1d6fb8" stroke-width="5"/>'
+  +'<path d="M180 168l-30 40 34-8z" fill="#e0527a"/><path d="M222 166l24 44-32-14z" fill="#e0527a"/>'
+  +'<path d="M188 182q12 34 4 58q-16-20-16-50z" fill="#ffd94d"/><path d="M196 190q8 24 2 42q-10-14-10-36z" fill="#f28c4b"/>'
+  +'<circle cx="150" cy="262" r="24" fill="#1d6fb8"/><path d="M132 250q14-12 28-2q-4 14-18 14q-12 0-10-12z" fill="#57c98a"/>'
+  +'<path d="M146 278q16 8 30-4q-6 12-20 12q-10 0-10-8z" fill="#57c98a"/>'},
+ {id:"ocean",name:{en:"Under the sea",hi:"समुद्र के नीचे",bn:"সমুদ্রের নিচে"},svg:
+  '<rect width="300" height="300" fill="#a8d4f5"/><rect y="70" width="300" height="230" fill="#1d6fb8"/>'
+  +'<path d="M0 70q25-18 50 0t50 0 50 0 50 0 50 0 50 0v16H0z" fill="#7cc4f5"/>'
+  +'<circle cx="262" cy="34" r="24" fill="#ffd94d"/>'
+  +'<path d="M0 300v-34q60-18 130-6t170 2v38z" fill="#ffe9a8"/>'
+  +'<g fill="none" stroke="#bfe3ff" stroke-width="3"><circle cx="60" cy="120" r="8"/><circle cx="82" cy="96" r="6"/>'
+  +'<circle cx="238" cy="140" r="7"/><circle cx="256" cy="114" r="5"/><circle cx="150" cy="104" r="6"/></g>'
+  +'<ellipse cx="104" cy="168" rx="46" ry="30" fill="#f28c4b"/><polygon points="146,168 182,140 182,196" fill="#e0527a"/>'
+  +'<path d="M84 142q14 26 0 52M108 140q14 28 0 56" stroke="#c2432e" stroke-width="7" fill="none"/>'
+  +'<circle cx="76" cy="160" r="6" fill="#ffffff"/><circle cx="76" cy="160" r="3" fill="#33265e"/>'
+  +'<path d="M58 178q8 6 16 0" stroke="#8a3324" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  +'<ellipse cx="228" cy="216" rx="34" ry="30" fill="#a06cd5"/>'
+  +'<path d="M202 240q-8 22 8 30M222 246q-4 22 10 28M244 246q4 22-8 30M258 238q10 20-4 30" stroke="#a06cd5" stroke-width="11" fill="none" stroke-linecap="round"/>'
+  +'<circle cx="216" cy="210" r="6" fill="#ffffff"/><circle cx="242" cy="210" r="6" fill="#ffffff"/>'
+  +'<circle cx="216" cy="210" r="3" fill="#33265e"/><circle cx="242" cy="210" r="3" fill="#33265e"/>'
+  +'<path d="M220 228q9 7 18 0" stroke="#5438a6" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  +'<path d="M28 300q-10-44 4-78M48 300q10-38-2-66" stroke="#1e7a46" stroke-width="10" fill="none" stroke-linecap="round"/>'
+  +'<path d="M282 300q-8-36 4-62" stroke="#2e9e5b" stroke-width="10" fill="none" stroke-linecap="round"/>'
+  +'<polygon points="150,252 158,270 177,270 162,281 168,299 150,288 132,299 138,281 123,270 142,270" fill="#ffd94d"/>'
+  +'<ellipse cx="86" cy="272" rx="24" ry="16" fill="#e0527a"/><circle cx="70" cy="254" r="8" fill="#e0527a"/><circle cx="102" cy="254" r="8" fill="#e0527a"/>'
+  +'<circle cx="78" cy="266" r="3.4" fill="#33265e"/><circle cx="94" cy="266" r="3.4" fill="#33265e"/>'}];
+function blSceneSVG(scene,viewBox,cls){
+  return '<svg '+(cls?'class="'+cls+'" ':"")+'viewBox="'+(viewBox||"0 0 300 300")
+    +'" role="img" aria-label="'+esc(blText(scene.name))+'">'+scene.svg+"</svg>";
+}
+
+/* ---------- Sequence Steps data ---------- */
+var BL_SEQUENCES=[
+ {id:"plant",steps:blItems("🫘|seed|बीज|বীজ,🌱|sprout|अंकुर|অঙ্কুর,🌿|young plant|छोटा पौधा|ছোট গাছ,🌸|flower|फूल|ফুল"),
+  fact:{en:"A seed sprouts, grows into a plant, and then a flower blooms!",
+        hi:"बीज अंकुरित होता है, पौधा बनता है, फिर फूल खिलता है!",
+        bn:"বীজ থেকে অঙ্কুর হয়, গাছ হয়, তারপর ফুল ফোটে!"}},
+ {id:"chick",steps:blItems("🥚|egg|अंडा|ডিম,🐣|hatching chick|निकलता चूज़ा|ফুটন্ত ছানা,🐥|chick|चूज़ा|ছানা,🐔|hen|मुर्गी|মুরগি"),
+  fact:{en:"The egg hatches, the chick grows, and one day it is a hen!",
+        hi:"अंडा फूटता है, चूज़ा बढ़ता है, और एक दिन मुर्गी बन जाता है!",
+        bn:"ডিম ফোটে, ছানা বড় হয়, আর একদিন মুরগি হয়!"}},
+ {id:"morning",steps:blItems("🌅|wake up|जागो|ঘুম থেকে ওঠো,🪥|brush teeth|दाँत साफ़ करो|দাঁত মাজো,🍳|breakfast|नाश्ता|সকালের খাবার,🎒|school bag|स्कूल बैग|স্কুল ব্যাগ"),
+  fact:{en:"Wake up, brush, eat breakfast, then off to school!",
+        hi:"जागो, दाँत साफ़ करो, नाश्ता करो, फिर स्कूल चलो!",
+        bn:"ঘুম থেকে ওঠো, দাঁত মাজো, খাবার খাও, তারপর স্কুলে চলো!"}},
+ {id:"bedtime",steps:blItems("🛁|bath|नहाना|স্নান,🧸|cuddle toy|खिलौना गले लगाओ|খেলনা জড়িয়ে ধরো,📖|story|कहानी|গল্প,🌙|sleep|सोना|ঘুম"),
+  fact:{en:"Bath, cuddle, story, then sleep — sweet dreams!",
+        hi:"नहाना, गले लगाना, कहानी, फिर सोना — मीठे सपने!",
+        bn:"স্নান, জড়িয়ে ধরা, গল্প, তারপর ঘুম — মিষ্টি স্বপ্ন!"}},
+ {id:"rain",steps:blItems("☁️|cloud|बादल|মেঘ,🌧️|rain|बारिश|বৃষ্টি,💧|puddle|गड्ढे का पानी|জলাশয়,🌈|rainbow|इंद्रधनुष|রংধনু"),
+  fact:{en:"Clouds bring rain, rain makes puddles, then a rainbow can appear!",
+        hi:"बादल बारिश लाते हैं, बारिश से पानी भरता है, फिर इंद्रधनुष दिख सकता है!",
+        bn:"মেঘ বৃষ্টি আনে, বৃষ্টিতে জল জমে, তারপর রংধনু দেখা দিতে পারে!"}},
+ {id:"apple",steps:blItems("🌸|blossom|फूल|ফুল,🍏|green apple|हरा सेब|সবুজ আপেল,🍎|red apple|लाल सेब|লাল আপেল,🧺|apple basket|सेब की टोकरी|আপেলের ঝুড়ি"),
+  fact:{en:"Blossom becomes a green apple, ripens red, and fills the basket!",
+        hi:"फूल हरा सेब बनता है, पककर लाल होता है और टोकरी भर जाती है!",
+        bn:"ফুল সবুজ আপেল হয়, পেকে লাল হয় আর ঝুড়ি ভরে যায়!"}},
+ {id:"day",steps:blItems("🌅|morning|सुबह|সকাল,☀️|noon|दोपहर|দুপুর,🌇|evening|शाम|সন্ধ্যা,🌙|night|रात|রাত"),
+  fact:{en:"Morning, noon, evening, night — the day goes round!",
+        hi:"सुबह, दोपहर, शाम, रात — दिन घूमता रहता है!",
+        bn:"সকাল, দুপুর, সন্ধ্যা, রাত — দিন ঘুরতে থাকে!"}},
+ {id:"cake",steps:blItems("🌾|wheat|गेहूँ|গম,🥣|batter|घोल|মিশ্রণ,🎂|cake|केक|কেক,🕯️|candle|मोमबत्ती|মোমবাতি"),
+  fact:{en:"Wheat becomes batter, batter bakes into cake — then the candle!",
+        hi:"गेहूँ घोल बनता है, घोल से केक बनता है — फिर मोमबत्ती!",
+        bn:"গম মিশ্রণ হয়, মিশ্রণ থেকে কেক হয় — তারপর মোমবাতি!"}}];
+
+/* ---------- Odd One Out Plus data ---------- */
+var BL_ODD_SETS=[
+ {level:0,cat:{en:"fruits",hi:"फल",bn:"ফল"},
+  items:blItems("🍎|apple|सेब|আপেল,🍌|banana|केला|কলা,🍇|grapes|अंगूर|আঙুর,🍊|orange|संतरा|কমলা,🍓|strawberry|स्ट्रॉबेरी|স্ট্রবেরি"),
+  odd:blItem("🚗|car|गाड़ी|গাড়ি"),
+  reason:{en:"Car is the odd one — the others are fruits you can eat!",
+          hi:"गाड़ी अलग है — बाकी खाने वाले फल हैं!",
+          bn:"গাড়ি আলাদা — বাকিগুলো খাওয়ার ফল!"}},
+ {level:0,cat:{en:"animals",hi:"जानवर",bn:"প্রাণী"},
+  items:blItems("🐶|dog|कुत्ता|কুকুর,🐱|cat|बिल्ली|বিড়াল,🐰|rabbit|खरगोश|খরগোশ,🦊|fox|लोमड़ी|শিয়াল,🐸|frog|मेंढक|ব্যাঙ"),
+  odd:blItem("🍎|apple|सेब|আপেল"),
+  reason:{en:"Apple is the odd one — the others are animals!",
+          hi:"सेब अलग है — बाकी जानवर हैं!",
+          bn:"আপেল আলাদা — বাকিগুলো প্রাণী!"}},
+ {level:0,cat:{en:"vehicles",hi:"वाहन",bn:"যানবাহন"},
+  items:blItems("🚗|car|गाड़ी|গাড়ি,🚌|bus|बस|বাস,🚲|bicycle|साइकिल|সাইকেল,✈️|aeroplane|हवाई जहाज़|বিমান,🚂|train|रेलगाड़ी|ট্রেন"),
+  odd:blItem("🐶|dog|कुत्ता|কুকুর"),
+  reason:{en:"Dog is the odd one — the others are vehicles that carry us!",
+          hi:"कुत्ता अलग है — बाकी हमें ले जाने वाले वाहन हैं!",
+          bn:"কুকুর আলাদা — বাকিগুলো আমাদের বহন করা যানবাহন!"}},
+ {level:0,cat:{en:"red things",hi:"लाल चीज़ें",bn:"লাল জিনিস"},
+  items:blItems("🍎|apple|सेब|আপেল,🍓|strawberry|स्ट्रॉबेरी|স্ট্রবেরি,🌹|rose|गुलाब|গোলাপ,❤️|red heart|लाल दिल|লাল হৃদয়,🍒|cherries|चेरी|চেরি"),
+  odd:blItem("🫐|blueberries|ब्लूबेरी|ব্লুবেরি"),
+  reason:{en:"Blueberries are the odd ones — the others are all red!",
+          hi:"ब्लूबेरी अलग है — बाकी सब लाल हैं!",
+          bn:"ব্লুবেরি আলাদা — বাকি সব লাল!"}},
+ {level:0,cat:{en:"circles",hi:"गोले",bn:"বৃত্ত"},
+  items:blItems("🔴|red circle|लाल गोला|লাল বৃত্ত,🟢|green circle|हरा गोला|সবুজ বৃত্ত,🔵|blue circle|नीला गोला|নীল বৃত্ত,🟡|yellow circle|पीला गोला|হলুদ বৃত্ত,🟣|purple circle|बैंगनी गोला|বেগুনি বৃত্ত"),
+  odd:blItem("🟥|red square|लाल वर्ग|লাল বর্গ"),
+  reason:{en:"The square is the odd one — the others are round circles!",
+          hi:"वर्ग अलग है — बाकी गोल गोले हैं!",
+          bn:"বর্গ আলাদা — বাকিগুলো গোল বৃত্ত!"}},
+ {level:1,cat:{en:"birds",hi:"पक्षी",bn:"পাখি"},
+  items:blItems("🦉|owl|उल्लू|পেঁচা,🦜|parrot|तोता|টিয়া,🦅|eagle|बाज़|ঈগল,🐧|penguin|पेंगुइन|পেঙ্গুইন,🦆|duck|बतख|হাঁস"),
+  odd:blItem("🐟|fish|मछली|মাছ"),
+  reason:{en:"Fish is the odd one — the others are birds with feathers!",
+          hi:"मछली अलग है — बाकी पंख वाले पक्षी हैं!",
+          bn:"মাছ আলাদা — বাকিগুলো পালকওয়ালা পাখি!"}},
+ {level:1,cat:{en:"sea animals",hi:"समुद्र के जानवर",bn:"সমুদ্রের প্রাণী"},
+  items:blItems("🐟|fish|मछली|মাছ,🐙|octopus|ऑक्टोपस|অক্টোপাস,🦀|crab|केकड़ा|কাঁকড়া,🐬|dolphin|डॉल्फ़िन|ডলফিন,🦈|shark|शार्क|হাঙর"),
+  odd:blItem("🦁|lion|शेर|সিংহ"),
+  reason:{en:"Lion is the odd one — the others live in the sea!",
+          hi:"शेर अलग है — बाकी समुद्र में रहते हैं!",
+          bn:"সিংহ আলাদা — বাকিগুলো সমুদ্রে থাকে!"}},
+ {level:1,cat:{en:"clothes",hi:"कपड़े",bn:"পোশাক"},
+  items:blItems("👕|shirt|कमीज़|জামা,👖|jeans|जींस|জিন্স,🧦|socks|मोज़े|মোজা,🧢|cap|टोपी|টুপি,🧤|gloves|दस्ताने|দস্তানা"),
+  odd:blItem("🍌|banana|केला|কলা"),
+  reason:{en:"Banana is the odd one — the others are clothes we wear!",
+          hi:"केला अलग है — बाकी पहनने के कपड़े हैं!",
+          bn:"কলা আলাদা — বাকিগুলো পরার পোশাক!"}},
+ {level:1,cat:{en:"musical instruments",hi:"वाद्य यंत्र",bn:"বাদ্যযন্ত্র"},
+  items:blItems("🎸|guitar|गिटार|গিটার,🥁|drum|ढोल|ঢোল,🎹|piano|पियानो|পিয়ানো,🎺|trumpet|तुरही|তূর্য,🎻|violin|वायलिन|বেহালা"),
+  odd:blItem("⚽|ball|गेंद|বল"),
+  reason:{en:"Ball is the odd one — the others make music!",
+          hi:"गेंद अलग है — बाकी संगीत बनाते हैं!",
+          bn:"বল আলাদা — বাকিগুলো সুর তৈরি করে!"}},
+ {level:2,cat:{en:"vegetables",hi:"सब्ज़ियाँ",bn:"সবজি"},
+  items:blItems("🥕|carrot|गाजर|গাজর,🥦|broccoli|ब्रोकली|ব্রকলি,🌽|corn|मक्का|ভুট্টা,🥔|potato|आलू|আলু,🍆|brinjal|बैंगन|বেগুন"),
+  odd:blItem("🎂|cake|केक|কেক"),
+  reason:{en:"Cake is the odd one — the others are vegetables that grow!",
+          hi:"केक अलग है — बाकी उगने वाली सब्ज़ियाँ हैं!",
+          bn:"কেক আলাদা — বাকিগুলো জন্মানো সবজি!"}},
+ {level:2,cat:{en:"things that fly",hi:"उड़ने वाली चीज़ें",bn:"ওড়ার জিনিস"},
+  items:blItems("🦋|butterfly|तितली|প্রজাপতি,🐝|bee|मधुमक्खी|মৌমাছি,🦉|owl|उल्लू|পেঁচা,✈️|aeroplane|हवाई जहाज़|বিমান,🪁|kite|पतंग|ঘুড়ি"),
+  odd:blItem("🐟|fish|मछली|মাছ"),
+  reason:{en:"Fish is the odd one — the others fly in the sky, fish swim!",
+          hi:"मछली अलग है — बाकी आसमान में उड़ते हैं, मछली तैरती है!",
+          bn:"মাছ আলাদা — বাকিগুলো আকাশে ওড়ে, মাছ সাঁতার কাটে!"}},
+ {level:2,cat:{en:"cold things",hi:"ठंडी चीज़ें",bn:"ঠান্ডা জিনিস"},
+  items:blItems("🧊|ice|बर्फ़|বরফ,🍦|ice cream|आइसक्रीम|আইসক্রিম,⛄|snowman|बर्फ़ का आदमी|তুষারমানব,❄️|snowflake|बर्फ़ का फूल|তুষারকণা,🧃|cold juice|ठंडा जूस|ঠান্ডা রস"),
+  odd:blItem("☀️|sun|सूरज|সূর্য"),
+  reason:{en:"Sun is the odd one — the others are cold, the sun is hot!",
+          hi:"सूरज अलग है — बाकी ठंडे हैं, सूरज गर्म है!",
+          bn:"সূর্য আলাদা — বাকিগুলো ঠান্ডা, সূর্য গরম!"}}];
+
+/* ---------- What Goes Together data ---------- */
+var BL_PAIRS=[
+ {a:blItem("🐝|bee|मधुमक्खी|মৌমাছি"),b:blItem("🍯|honey|शहद|মধু"),
+  why:{en:"Bee and honey — bees make sweet honey!",hi:"मधुमक्खी और शहद — मधुमक्खियाँ मीठा शहद बनाती हैं!",bn:"মৌমাছি আর মধু — মৌমাছি মিষ্টি মধু বানায়!"}},
+ {a:blItem("🐄|cow|गाय|গরু"),b:blItem("🥛|milk|दूध|দুধ"),
+  why:{en:"Cow and milk — cows give us milk!",hi:"गाय और दूध — गाय हमें दूध देती है!",bn:"গরু আর দুধ — গরু আমাদের দুধ দেয়!"}},
+ {a:blItem("🦷|tooth|दाँत|দাঁত"),b:blItem("🪥|toothbrush|टूथब्रश|টুথব্রাশ"),
+  why:{en:"Tooth and toothbrush — the brush keeps teeth clean!",hi:"दाँत और टूथब्रश — ब्रश दाँत साफ़ रखता है!",bn:"দাঁত আর টুথব্রাশ — ব্রাশ দাঁত পরিষ্কার রাখে!"}},
+ {a:blItem("👟|shoe|जूता|জুতো"),b:blItem("🧦|sock|मोज़ा|মোজা"),
+  why:{en:"Shoe and sock — socks go inside shoes!",hi:"जूता और मोज़ा — मोज़े जूतों के अंदर जाते हैं!",bn:"জুতো আর মোজা — মোজা জুতোর ভেতরে যায়!"}},
+ {a:blItem("🔑|key|चाबी|চাবি"),b:blItem("🔒|lock|ताला|তালা"),
+  why:{en:"Key and lock — the key opens the lock!",hi:"चाबी और ताला — चाबी ताला खोलती है!",bn:"চাবি আর তালা — চাবি তালা খোলে!"}},
+ {a:blItem("✏️|pencil|पेंसिल|পেনসিল"),b:blItem("📄|paper|कागज़|কাগজ"),
+  why:{en:"Pencil and paper — we draw and write on paper!",hi:"पेंसिल और कागज़ — हम कागज़ पर लिखते-बनाते हैं!",bn:"পেনসিল আর কাগজ — আমরা কাগজে লিখি-আঁকি!"}},
+ {a:blItem("🐶|dog|कुत्ता|কুকুর"),b:blItem("🦴|bone|हड्डी|হাড়"),
+  why:{en:"Dog and bone — dogs love to chew bones!",hi:"कुत्ता और हड्डी — कुत्तों को हड्डी चबाना पसंद है!",bn:"কুকুর আর হাড় — কুকুর হাড় চিবোতে ভালোবাসে!"}},
+ {a:blItem("🐱|cat|बिल्ली|বিড়াল"),b:blItem("🧶|yarn|ऊन|সুতো"),
+  why:{en:"Cat and yarn — cats love to play with yarn balls!",hi:"बिल्ली और ऊन — बिल्लियों को ऊन के गोले से खेलना पसंद है!",bn:"বিড়াল আর সুতো — বিড়াল সুতোর বল নিয়ে খেলতে ভালোবাসে!"}},
+ {a:blItem("☔|umbrella|छाता|ছাতা"),b:blItem("🌧️|rain|बारिश|বৃষ্টি"),
+  why:{en:"Umbrella and rain — the umbrella keeps us dry!",hi:"छाता और बारिश — छाता हमें सूखा रखता है!",bn:"ছাতা আর বৃষ্টি — ছাতা আমাদের শুকনো রাখে!"}},
+ {a:blItem("🍞|bread|रोटी|রুটি"),b:blItem("🧈|butter|मक्खन|মাখন"),
+  why:{en:"Bread and butter — butter spreads on bread!",hi:"रोटी और मक्खन — मक्खन रोटी पर लगता है!",bn:"রুটি আর মাখন — মাখন রুটিতে মাখানো হয়!"}},
+ {a:blItem("🌙|moon|चाँद|চাঁদ"),b:blItem("⭐|star|तारा|তারা"),
+  why:{en:"Moon and star — they shine together at night!",hi:"चाँद और तारा — वे रात में साथ चमकते हैं!",bn:"চাঁদ আর তারা — তারা রাতে একসঙ্গে জ্বলে!"}},
+ {a:blItem("☀️|sun|सूरज|সূর্য"),b:blItem("🕶️|sunglasses|धूप का चश्मा|রোদচশমা"),
+  why:{en:"Sun and sunglasses — sunglasses shade our eyes!",hi:"सूरज और धूप का चश्मा — चश्मा आँखों को छाया देता है!",bn:"সূর্য আর রোদচশমা — চশমা চোখে ছায়া দেয়!"}},
+ {a:blItem("🎸|guitar|गिटार|গিটার"),b:blItem("🎵|music|संगीत|সুর"),
+  why:{en:"Guitar and music — strumming makes music!",hi:"गिटार और संगीत — बजाने से संगीत बनता है!",bn:"গিটার আর সুর — বাজালে সুর তৈরি হয়!"}},
+ {a:blItem("🐟|fish|मछली|মাছ"),b:blItem("🌊|water|पानी|জল"),
+  why:{en:"Fish and water — fish swim and breathe in water!",hi:"मछली और पानी — मछली पानी में तैरती और साँस लेती है!",bn:"মাছ আর জল — মাছ জলে সাঁতার কাটে আর শ্বাস নেয়!"}},
+ {a:blItem("🦋|butterfly|तितली|প্রজাপতি"),b:blItem("🌸|flower|फूल|ফুল"),
+  why:{en:"Butterfly and flower — butterflies sip flower nectar!",hi:"तितली और फूल — तितलियाँ फूलों का रस पीती हैं!",bn:"প্রজাপতি আর ফুল — প্রজাপতি ফুলের মধু খায়!"}},
+ {a:blItem("🖌️|paintbrush|ब्रश|তুলি"),b:blItem("🎨|paint|रंग|রং"),
+  why:{en:"Paintbrush and paint — together they make pictures!",hi:"ब्रश और रंग — साथ मिलकर तस्वीर बनाते हैं!",bn:"তুলি আর রং — একসঙ্গে ছবি বানায়!"}}];
+
+/* ---------- World home ---------- */
+function blSkillState(id){
+  var mine=completions().filter(function(c){return c.refId==="p1-"+id});
+  if(!mine.length)return "";
+  var best=mine.reduce(function(m,c){return Math.max(m,+c.stars||0)},0);
+  return (best>=3||mine.length>=2)?"full":"half";
+}
+function blExploredCount(){
+  return BL_ACTS.filter(function(a){return blSkillState(a.id)!==""}).length;
+}
+function openBLWorld(){
+  blClearTimers();
+  p1State={screen:"world",world:"brain",actId:null,
+    explorerSkill:(p1State&&p1State.explorerSkill)||BL_ACTS[0].id,
+    sayParts:null,feedback:null};
+  renderP1(true);
+}
+function blWorldHtml(){
+  var sel=BL_ACTS.filter(function(a){return a.id===p1State.explorerSkill})[0]||BL_ACTS[0];
+  var bestSel=p1BestStars(sel.id);
+  var skillsHtml=BL_ACTS.map(function(a){
+    var st=blSkillState(a.id);
+    return '<button type="button" class="bl-skill-btn" data-bl-skill="'+a.id+'"'
+      +' aria-pressed="'+(sel.id===a.id)+'" aria-label="'+esc(t(a.tk))+'">'
+      +'<span class="bl-skill-glyph" aria-hidden="true">'+esc(a.glyph)+"</span> "
+      +"<span>"+esc(t(a.tk))+"</span> "
+      +'<span class="p1-dot '+st+'" aria-hidden="true"></span></button>'}).join(" ");
+  var actsHtml=BL_ACTS.map(function(a){
+    var best=p1BestStars(a.id);
+    var stars=[1,2,3].map(function(n){return n<=best?"★":"☆"}).join("");
+    return '<button type="button" class="p1-act-card" data-bl-act="'+a.id+'"'
+      +' style="--p1-soft:'+a.soft+';--p1-accent:'+a.accent+'"'
+      +' aria-label="'+esc(t("p1OpenActivity",{title:t(a.tk)}))+'">'
+      +'<span class="p1-act-glyph nm-glyph" aria-hidden="true">'+esc(a.glyph)+"</span> "
+      +"<h3>"+esc(t(a.tk))+"</h3> <p>"+esc(t(a.sk))+"</p>"
+      +'<span class="p1-act-meta"><span class="p1-tag">'+esc(t("p1AgeTag"))+"</span> "
+      +(best?'<span class="p1-best" aria-label="'+esc(t("p1Best")+" "+best+" / 3")+'">'+stars+"</span> ":"")
+      +'<span class="p1-play">'+esc(t("p1Play"))+" ▶</span></span></button>"}).join(" ");
+  return '<div class="p1-card p1-hero bl-hero">'+finoEl("happy")
+    +"<div><h2>"+esc(t("brain"))+"</h2><p>"+esc(t("blWorldSub"))+"</p>"
+    +'<p class="p1-say">'+esc(t("blExplored",{n:blExploredCount()}))+"</p></div></div>"
+    +'<div class="p1-card"><h3>'+esc(t("blSkills"))+"</h3><p>"+esc(t("blSkillsSub"))+"</p>"
+    +'<div class="bl-skill-grid" role="group" aria-label="'+esc(t("blSkills"))+'">'+skillsHtml+"</div>"
+    +'<div class="p1-letter-detail"><span class="p1-big-pic" aria-hidden="true">'+esc(sel.glyph)+"</span> "
+    +"<div><p class=\"p1-say\">"+esc(t(sel.tk))+"</p>"
+    +"<p>"+esc(t(sel.gk))+"</p>"
+    +'<div class="p1-row"><button type="button" class="p0-action" data-bl-skill-play="'+sel.id+'">▶ '
+    +esc(t("p1Play"))+" "+esc(t(sel.tk))+"</button>"
+    +(bestSel?' <span class="p1-best" aria-label="'+esc(t("p1Best")+" "+bestSel+" / 3")+'">'
+      +[1,2,3].map(function(n){return n<=bestSel?"★":"☆"}).join("")+"</span>":"")
+    +"</div></div></div></div>"
+    +'<div class="p1-card"><h3>'+esc(t("blActivities"))+"</h3>"
+    +'<div class="p1-act-grid">'+actsHtml+"</div></div>"
+    +'<div class="p1-card"><h3>'+esc(t("blKeepExploring"))+"</h3><p>"+esc(t("blKeepSub"))+"</p>"
+    +'<div class="p1-row">'
+    +["Memory Match","Odd One Out","Sequence Safari","Treasure Maze"].map(function(g){
+      return '<button type="button" class="p0-chip" data-bl-keep="'+g+'">'+g+"</button>"}).join(" ")
+    +' <button type="button" class="p0-chip" data-bl-keep="ws">'+esc(t("blBrainWs"))+"</button>"
+    +"</div></div>";
+}
+function blDemoHtml(id){
+  if(id==="sorting-fun")return '<div class="p1-letter-detail"><span class="p1-big-pic">🍎 🍓</span> '
+    +'<p class="p1-say">→ 🧺 '+esc(blText(BL_SORT_RULES[0].baskets[0].label))+'</p> <span class="p1-big-pic">🫐 🐳</span> '
+    +'<p class="p1-say">→ 🧺 '+esc(blText(BL_SORT_RULES[0].baskets[1].label))+"</p></div>";
+  if(id==="jigsaw-puzzles")return '<div class="bl-jigsaw-preview">'+blSceneSVG(BL_SCENES[0])+"</div>";
+  if(id==="sequence-steps")return '<div class="p1-letter-detail"><span class="p1-big-pic">🫘 → 🌱 → 🌸</span></div>';
+  if(id==="odd-one-plus")return '<div class="p1-letter-detail"><span class="p1-big-pic">🍎 🍌 🍇 🚗</span> '
+    +'<p class="p1-say">🚗 ?</p></div>';
+  if(id==="memory-path")return '<div class="p1-letter-detail"><span class="p1-big-pic">🦊 🪨 🪨 🪨</span></div>';
+  if(id==="maze-explorer")return '<div class="p1-letter-detail"><span class="p1-big-pic">🦊 ⭐ 🏠</span></div>';
+  return '<div class="p1-letter-detail"><span class="p1-big-pic">🐝</span> '
+    +'<p class="p1-say">→</p> <span class="p1-big-pic">🍯</span></div>';
+}
+
+/* ---------- Round generation ---------- */
+function beginBLPlay(){
+  blClearTimers();
+  var id=p1State.actId,level=p1Level();
+  p1State.screen="play";p1State.round=0;p1State.score=0;
+  p1State.feedback=null;p1State.locked=false;p1State.awarded=false;
+  p1State.tracedLetters=[];
+  if(id==="sorting-fun"){
+    var rules=BL_SORT_RULES.filter(function(r){return r.level<=level});
+    p1State.total=3;
+    p1State.targets=p1Shuffle(rules).slice(0,3);
+    p1State.blGrandTotal=3*[4,6,8][level];
+  }else if(id==="jigsaw-puzzles"){
+    p1State.total=2;
+    p1State.targets=p1Shuffle(BL_SCENES).slice(0,2);
+    var dims=[[2,2],[3,2],[3,3]][level];
+    p1State.blGrandTotal=2*dims[0]*dims[1];
+  }else if(id==="sequence-steps"){
+    p1State.total=p1RoundCount();
+    p1State.targets=p1Shuffle(BL_SEQUENCES).slice(0,p1State.total);
+    p1State.blGrandTotal=p1State.total;
+  }else if(id==="odd-one-plus"){
+    var sets=BL_ODD_SETS.filter(function(s){return s.level<=level});
+    p1State.total=Math.min(p1RoundCount(),sets.length);
+    p1State.targets=p1Shuffle(sets).slice(0,p1State.total);
+    p1State.blGrandTotal=p1State.total;
+  }else if(id==="memory-path"){
+    p1State.total=4;p1State.blGrandTotal=4;
+  }else if(id==="maze-explorer"){
+    p1State.total=2;
+    p1State.blGrandTotal=2*([2,3,3][level]+1);
+  }else if(id==="goes-together"){
+    p1State.total=p1RoundCount();
+    p1State.targets=p1Sample(BL_PAIRS,p1State.total);
+    p1State.blGrandTotal=p1State.total;
+  }
+  setupBLRound();
+  renderP1(true);
+  sayBLPrompt();
+}
+function setupBLRound(){
+  var id=p1State.actId,level=p1Level(),r=p1State.round;
+  p1State.feedback=null;p1State.locked=false;p1State.roundTries=0;
+  if(id==="sorting-fun"){
+    var rule=p1State.targets[r],perBasket=[2,3,4][level],items=[];
+    rule.baskets.forEach(function(b,bi){
+      p1Sample(b.items,perBasket).forEach(function(it){
+        items.push({item:it,basket:bi,sorted:false,tried:false});
+      });
+    });
+    var order=Math.random()<0.5?[0,1]:[1,0];
+    p1State.current={rule:rule,order:order,items:p1Shuffle(items),
+      selected:-1,sortedIn:[[],[]],mistakes:0};
+  }else if(id==="jigsaw-puzzles"){
+    var dims=[[2,2],[3,2],[3,3]][level],cols=dims[0],rows=dims[1],pieces=[];
+    for(var i=0;i<cols*rows;i++)pieces.push(i);
+    var tray=p1Shuffle(pieces);
+    if(tray.join()===pieces.join())tray=p1Shuffle(pieces);
+    p1State.current={scene:p1State.targets[r],cols:cols,rows:rows,
+      tray:tray,placed:{},selectedPiece:-1,selectedSlot:-1,
+      triedPieces:{},mistakes:0,preview:level===0};
+  }else if(id==="sequence-steps"){
+    var set=p1State.targets[r];
+    var steps=level===0?[set.steps[0],set.steps[1],set.steps[3]]:set.steps;
+    if(r%2===0){ /* what next */
+      var shown=steps.slice(0,steps.length-1),answer=steps[steps.length-1];
+      var others=BL_SEQUENCES.filter(function(s){return s!==set})
+        .map(function(s){return s.steps[s.steps.length-1]});
+      var opts=p1Shuffle([answer].concat(p1Sample(others,p1OptCount()-1)));
+      p1State.current={mode:"next",set:set,shown:shown,answer:answer,
+        options:opts.map(function(it){return{item:it,correct:it===answer}})};
+    }else{ /* ordering */
+      var cards=p1Shuffle(steps);
+      if(cards.join()===steps.join())cards=p1Shuffle(steps);
+      p1State.current={mode:"order",set:set,steps:steps,cards:cards,
+        placed:[],mistakes:0};
+    }
+  }else if(id==="odd-one-plus"){
+    var os=p1State.targets[r];
+    var same=p1Sample(os.items,p1OptCount()-1);
+    var oopts=p1Shuffle(same.map(function(it){return{item:it,correct:false}})
+      .concat([{item:os.odd,correct:true}]));
+    p1State.current={set:os,options:oopts};
+  }else if(id==="memory-path"){
+    var grid=[[3,3],[4,3],[4,4]][level];
+    var lengths=[[2,3,3,4],[3,4,5,6],[4,5,6,7]][level];
+    p1State.current={cols:grid[0],rows:grid[1],path:blMakePath(grid[0],grid[1],lengths[r]),
+      phase:"watch",inputIdx:0,mistakes:0,levelMistakes:0};
+  }else if(id==="maze-explorer"){
+    var size=[5,7,9][level];
+    p1State.current=blMakeMaze(size,[2,3,3][level]);
+  }else if(id==="goes-together"){
+    var pair=p1State.targets[r];
+    var distract=p1Sample(BL_PAIRS.filter(function(p){return p!==pair}),
+      p1OptCount()-1).map(function(p){return p.b});
+    var topts=p1Shuffle([{item:pair.b,correct:true}].concat(
+      distract.map(function(it){return{item:it,correct:false}})));
+    p1State.current={pair:pair,options:topts};
+  }
+}
+function blMakePath(cols,rows,len){
+  for(var attempt=0;attempt<200;attempt++){
+    var path=[nmRand(0,cols*rows-1)],ok=true;
+    while(path.length<len){
+      var last=path[path.length-1],lr=Math.floor(last/cols),lc=last%cols,next=[];
+      [[lr-1,lc],[lr+1,lc],[lr,lc-1],[lr,lc+1]].forEach(function(p){
+        if(p[0]>=0&&p[0]<rows&&p[1]>=0&&p[1]<cols){
+          var idx=p[0]*cols+p[1];
+          if(path.indexOf(idx)<0)next.push(idx);
+        }
+      });
+      if(!next.length){ok=false;break}
+      path.push(next[nmRand(0,next.length-1)]);
+    }
+    if(ok)return path;
+  }
+  return [0,1,2,3,4,5,6].slice(0,len);
+}
+function blMakeMaze(size,starCount){
+  var cells=[],r,c;
+  for(r=0;r<size;r++)for(c=0;c<size;c++)
+    cells.push({r:r,c:c,walls:{t:true,r:true,b:true,l:true},visited:false});
+  function at(rr,cc){return cells[rr*size+cc]}
+  var stack=[at(0,0)];stack[0].visited=true;
+  while(stack.length){
+    var cur=stack[stack.length-1],opts=[];
+    [[-1,0,"t","b"],[1,0,"b","t"],[0,-1,"l","r"],[0,1,"r","l"]].forEach(function(d){
+      var nr=cur.r+d[0],nc=cur.c+d[1];
+      if(nr>=0&&nr<size&&nc>=0&&nc<size&&!at(nr,nc).visited)
+        opts.push({cell:at(nr,nc),wall:d[2],opp:d[3]});
+    });
+    if(!opts.length){stack.pop();continue}
+    var pick=opts[nmRand(0,opts.length-1)];
+    cur.walls[pick.wall]=false;pick.cell.walls[pick.opp]=false;
+    pick.cell.visited=true;stack.push(pick.cell);
+  }
+  var goal=(size-1)*size+(size-1),stars=[],guard=0;
+  /* Stars must be reachable without passing through home, so a child
+     can always collect every star before finishing. */
+  var reach={0:true},queue=[0];
+  while(queue.length){
+    var curIdx=queue.shift(),curCell=cells[curIdx];
+    [[-1,0,"t"],[1,0,"b"],[0,-1,"l"],[0,1,"r"]].forEach(function(d){
+      var nr=curCell.r+d[0],nc=curCell.c+d[1],nIdx=nr*size+nc;
+      if(nr>=0&&nr<size&&nc>=0&&nc<size&&!curCell.walls[d[2]]
+        &&nIdx!==goal&&!reach[nIdx]){reach[nIdx]=true;queue.push(nIdx)}
+    });
+  }
+  while(stars.length<starCount&&guard++<300){
+    var idx=nmRand(0,size*size-1),cell=cells[idx];
+    if(idx!==0&&idx!==goal&&reach[idx]&&stars.indexOf(idx)<0
+      &&cell.r+cell.c>=Math.floor(size/2))stars.push(idx);
+  }
+  return{size:size,cells:cells,pos:0,goal:goal,stars:stars,
+    collected:[],moves:0,bumps:0};
+}
+function blPrompt(){
+  var id=p1State.actId,c=p1State.current||{};
+  if(id==="sorting-fun")return t("blSortPrompt",{rule:blText(c.rule.rule)});
+  if(id==="jigsaw-puzzles")return t("blJigsawPrompt");
+  if(id==="sequence-steps")return c.mode==="next"?t("blSeqNext"):t("blSeqOrder");
+  if(id==="odd-one-plus")return t("blOddPrompt");
+  if(id==="memory-path")return c.phase==="watch"?t("blMemWatch"):t("blMemTurn");
+  if(id==="maze-explorer")return t("blMazePrompt");
+  if(id==="goes-together")return t("blTogetherPrompt",{item:blName(c.pair.a)});
+  return "";
+}
+function blPromptSub(){
+  var id=p1State.actId,c=p1State.current||{};
+  if(id==="sorting-fun"){
+    var left=c.items.filter(function(x){return !x.sorted}).length;
+    return t("blSortLeft",{n:left});
+  }
+  if(id==="jigsaw-puzzles"){
+    var left2=c.cols*c.rows-Object.keys(c.placed).length;
+    return blText(c.scene.name)+" · "+t("blJigsawLeft",{n:left2});
+  }
+  if(id==="sequence-steps"&&c.mode==="order")
+    return t("blSeqLeft",{n:c.steps.length-c.placed.length});
+  if(id==="memory-path")
+    return t("blMemLevel",{n:p1State.round+1})
+      +(c.phase==="input"?" · "+t("blMemLeft",{n:c.path.length-c.inputIdx}):"");
+  if(id==="maze-explorer")
+    return t("blMazeStars",{n:c.collected.length,total:c.stars.length});
+  return "";
+}
+function sayBLPrompt(){
+  var id=p1State.actId,c=p1State.current||{};
+  if(id==="memory-path"){blWatchPath();return}
+  if(id==="sorting-fun"){
+    p1Say([{text:blPrompt()},
+      {text:blText(c.rule.baskets[c.order[0]].label)+", "
+        +blText(c.rule.baskets[c.order[1]].label)+"."}]);
+    return;
+  }
+  p1Say([{text:blPrompt()}]);
+}
+function blRoundLabel(){
+  return t("p1Round",{n:p1State.round+1,total:p1State.total});
+}
+function blPct(){
+  var id=p1State.actId,c=p1State.current||{};
+  if(!p1State.total)return 0;
+  var frac=0;
+  if(id==="sorting-fun"&&c.items)
+    frac=c.items.filter(function(x){return x.sorted}).length/c.items.length;
+  else if(id==="jigsaw-puzzles"&&c.cols)
+    frac=Object.keys(c.placed).length/(c.cols*c.rows);
+  else if(id==="memory-path"&&c.path)
+    frac=c.phase==="input"?c.inputIdx/c.path.length:0;
+  else if(id==="maze-explorer"&&c.stars)
+    frac=(c.collected.length+(p1State.locked?1:0))/(c.stars.length+1);
+  else if(p1State.locked)frac=1;
+  return Math.round(100*(p1State.round+frac)/p1State.total);
+}
+function blFinishRoundCheck(){
+  if(p1State.round+1>=p1State.total){
+    finishP1(Math.min(p1State.score,p1State.blGrandTotal),p1State.blGrandTotal);
+    return true;
+  }
+  return false;
+}
+
+/* ---------- Play rendering ---------- */
+function blOptionsHtml(){
+  var c=p1State.current;
+  var tiles=c.options.map(function(o,i){
+    var cls="p1-tile"+(o.state==="right"?" right p1-pop":o.state==="tried"?" tried":"");
+    return '<button type="button" class="'+cls+'" data-bl-option="'+i+'"'
+      +(o.state==="tried"||p1State.locked?" disabled":"")
+      +' aria-label="'+esc(blName(o.item))+'">'
+      +'<span class="p1-pic" aria-hidden="true">'+o.item.g+"</span> "
+      +'<span class="p1-word">'+esc(blName(o.item))+"</span></button>"}).join(" ");
+  return '<div class="p1-options bl-options'+(c.options.length===3?" n3":"")+'">'+tiles+"</div>";
+}
+function blSeqCardHtml(it,cls){
+  return '<span class="bl-seq-card '+(cls||"")+'"><span class="bl-pic" aria-hidden="true">'
+    +it.g+'</span> <span class="bl-name">'+esc(blName(it))+"</span></span>";
+}
+function blPlayBodyHtml(){
+  var id=p1State.actId,c=p1State.current;
+  if(id==="sorting-fun"){
+    var baskets=c.order.map(function(bi){
+      var b=c.rule.baskets[bi];
+      var inside=c.sortedIn[bi].map(function(it){
+        return '<span aria-hidden="true">'+it.g+"</span>"}).join(" ");
+      return '<button type="button" class="bl-basket'+(c.selected>-1?" ready":"")+'" data-bl-basket="'+bi+'"'
+        +(p1State.locked?" disabled":"")
+        +' aria-label="'+esc(blText(b.label))+'">'
+        +'<span class="bl-basket-title">🧺 '+esc(blText(b.label))+"</span> "
+        +'<span class="bl-basket-items">'+inside+"</span></button>"}).join(" ");
+    var pool=c.items.map(function(x,i){
+      if(x.sorted)return "";
+      var it=x.item;
+      var inner=it.num!=null
+        ?'<span class="bl-num" aria-hidden="true">'+it.g+"</span>"
+        :'<span class="bl-pic '+(it.size||"")+'" aria-hidden="true">'+it.g+"</span>";
+      return '<button type="button" class="bl-sort-item" data-bl-sort-item="'+i+'"'
+        +' aria-pressed="'+(c.selected===i)+'"'
+        +(p1State.locked?" disabled":"")
+        +' aria-label="'+esc(blSortItemName(it))+'">'+inner+" "
+        +'<span class="bl-name">'+esc(blSortItemName(it))+"</span></button>"}).join(" ");
+    return '<div class="bl-baskets">'+baskets+"</div>"
+      +(pool.trim()?'<div class="bl-sort-pool">'+pool+"</div>":"");
+  }
+  if(id==="jigsaw-puzzles"){
+    var complete=Object.keys(c.placed).length>=c.cols*c.rows;
+    if(complete){
+      return '<div class="bl-jigsaw-wrap"><div class="bl-jigsaw-reveal">'
+        +blSceneSVG(c.scene)+"</div>"
+        +'<p class="p1-say">'+esc(blText(c.scene.name))+"</p></div>";
+    }
+    var pw=300/c.cols,ph=300/c.rows;
+    var slots="";
+    for(var s=0;s<c.cols*c.rows;s++){
+      var sr=Math.floor(s/c.cols),sc=s%c.cols;
+      var placedPiece=c.placed[s];
+      var label=placedPiece!=null
+        ?t("blJigsawPlaced",{r:sr+1,c:sc+1})
+        :t("blJigsawSlot",{r:sr+1,c:sc+1});
+      slots+='<button type="button" class="bl-jigsaw-slot'+(placedPiece!=null?" filled":"")+'"'
+        +' data-bl-slot="'+s+'" style="aspect-ratio:'+pw+"/"+ph+'"'
+        +' aria-pressed="'+(c.selectedSlot===s)+'"'
+        +(placedPiece!=null||p1State.locked?" disabled":"")
+        +' aria-label="'+esc(label)+'">'
+        +(placedPiece!=null
+          ?blSceneSVG(c.scene,(placedPiece%c.cols)*pw+" "+Math.floor(placedPiece/c.cols)*ph+" "+pw+" "+ph)
+          :"")
+        +"</button> ";
+    }
+    var trayW=[150,118,104][p1Level()];
+    var tray=c.tray.filter(function(p){
+      return !Object.keys(c.placed).some(function(k){return c.placed[k]===p});
+    }).map(function(p){
+      return '<button type="button" class="bl-jigsaw-piece" data-bl-piece="'+p+'"'
+        +' style="width:'+trayW+'px;aspect-ratio:'+pw+"/"+ph+'"'
+        +' aria-pressed="'+(c.selectedPiece===p)+'"'
+        +(p1State.locked?" disabled":"")
+        +' aria-label="'+esc(t("blJigsawPiece",{n:p+1}))+'">'
+        +blSceneSVG(c.scene,(p%c.cols)*pw+" "+Math.floor(p/c.cols)*ph+" "+pw+" "+ph)
+        +"</button>"}).join(" ");
+    return '<div class="bl-jigsaw-wrap">'
+      +'<div class="p1-row"><button type="button" class="p0-tool" data-bl-preview aria-pressed="'+c.preview+'">👀 '
+      +esc(c.preview?t("blJigsawHide"):t("blJigsawPreview"))+"</button></div>"
+      +(c.preview?'<div class="bl-jigsaw-preview">'+blSceneSVG(c.scene)+"</div>":"")
+      +'<div class="bl-jigsaw-board" style="grid-template-columns:repeat('+c.cols+',1fr)">'+slots+"</div>"
+      +'<div class="bl-jigsaw-tray">'+tray+"</div></div>";
+  }
+  if(id==="sequence-steps"){
+    if(c.mode==="next"){
+      var row=c.shown.map(function(it){return blSeqCardHtml(it)}).join(
+        ' <span class="bl-seq-arrow" aria-hidden="true">→</span> ')
+        +' <span class="bl-seq-arrow" aria-hidden="true">→</span> '
+        +'<span class="bl-seq-card missing" aria-label="?">?</span>';
+      return '<div class="bl-seq-row">'+row+"</div>"+blOptionsHtml();
+    }
+    var slots2=c.steps.map(function(it,i){
+      return i<c.placed.length?blSeqCardHtml(it,"filled")
+        :'<span class="bl-seq-card missing" aria-label="?">?</span>';
+    }).join(' <span class="bl-seq-arrow" aria-hidden="true">→</span> ');
+    var cards=c.cards.map(function(it){
+      var used=c.placed.indexOf(it)>-1;
+      return '<button type="button" class="bl-seq-card" data-bl-seq-card="'
+        +c.steps.indexOf(it)+'"'
+        +(used||p1State.locked?" disabled":"")
+        +' aria-label="'+esc(blName(it))+'">'
+        +'<span class="bl-pic" aria-hidden="true">'+it.g+"</span> "
+        +'<span class="bl-name">'+esc(blName(it))+"</span></button>"}).join(" ");
+    return '<div class="bl-seq-row">'+slots2+'</div><div class="bl-seq-row">'+cards+"</div>";
+  }
+  if(id==="odd-one-plus")return blOptionsHtml();
+  if(id==="memory-path"){
+    var stones="";
+    for(var i2=0;i2<c.cols*c.rows;i2++){
+      var done=c.phase==="input"&&c.path.slice(0,c.inputIdx).indexOf(i2)>-1
+        &&c.path[c.inputIdx-1]!==undefined
+        &&c.path.slice(0,c.inputIdx).filter(function(x){return x===i2}).length>0;
+      var isLast=c.inputIdx>0&&c.path[c.inputIdx-1]===i2;
+      stones+='<button type="button" class="bl-stone'+(done?" done":"")+'" data-bl-stone="'+i2+'"'
+        +(c.phase!=="input"||p1State.locked?" disabled":"")
+        +' aria-label="'+esc(t("blStone",{r:Math.floor(i2/c.cols)+1,c:i2%c.cols+1}))+'">'
+        +'<span aria-hidden="true">'+(isLast&&c.phase==="input"?"🦊":"🌿")+"</span></button> ";
+    }
+    return '<div class="bl-stones" style="grid-template-columns:repeat('+c.cols+',auto)">'
+      +stones+"</div>"
+      +'<div class="p1-row" style="justify-content:center">'
+      +'<button type="button" class="p0-tool" data-bl-watch-again'
+      +(c.phase==="watch"||p1State.locked?" disabled":"")+'>👀 '
+      +esc(t("blMemWatchAgain"))+"</button></div>";
+  }
+  if(id==="maze-explorer"){
+    var cellsHtml=c.cells.map(function(cell,idx){
+      var cls="bl-maze-cell"
+        +(cell.walls.t?" wt":"")+(cell.walls.r?" wr":"")
+        +(cell.walls.b?" wb":"")+(cell.walls.l?" wl":"")
+        +(idx===c.pos?" here":idx===c.goal?" goal":"");
+      var content=idx===c.pos?"🦊":idx===c.goal?"🏠"
+        :(c.stars.indexOf(idx)>-1&&c.collected.indexOf(idx)<0)?"⭐":"";
+      var label=idx===c.pos?t("blMazeHere",{r:cell.r+1,c:cell.c+1})
+        :idx===c.goal?t("blMazeGoalCell",{r:cell.r+1,c:cell.c+1})
+        :(c.stars.indexOf(idx)>-1&&c.collected.indexOf(idx)<0)
+          ?t("blMazeStarCell",{r:cell.r+1,c:cell.c+1})
+          :t("blMazeCell",{r:cell.r+1,c:cell.c+1});
+      return '<button type="button" class="'+cls+'" data-bl-maze-cell="'+idx+'"'
+        +(p1State.locked?" disabled":"")
+        +' aria-label="'+esc(label)+'"><span aria-hidden="true">'+content+"</span></button>";
+    }).join("");
+    return '<div class="bl-maze-wrap">'
+      +'<div class="bl-maze" data-bl-maze style="grid-template-columns:repeat('+c.size+',1fr)">'
+      +cellsHtml+"</div>"
+      +'<div class="bl-dpad" role="group" aria-label="'+esc(t("actMaze"))+'">'
+      +'<button type="button" class="bl-dpad-up" data-bl-move="up" aria-label="'+esc(t("blMoveUp"))+'"'
+      +(p1State.locked?" disabled":"")+'>⬆️</button>'
+      +'<button type="button" class="bl-dpad-left" data-bl-move="left" aria-label="'+esc(t("blMoveLeft"))+'"'
+      +(p1State.locked?" disabled":"")+'>⬅️</button>'
+      +'<span class="bl-dpad-mid" aria-hidden="true">🦊</span>'
+      +'<button type="button" class="bl-dpad-right" data-bl-move="right" aria-label="'+esc(t("blMoveRight"))+'"'
+      +(p1State.locked?" disabled":"")+'>➡️</button>'
+      +'<button type="button" class="bl-dpad-down" data-bl-move="down" aria-label="'+esc(t("blMoveDown"))+'"'
+      +(p1State.locked?" disabled":"")+'>⬇️</button>'
+      +"</div></div>";
+  }
+  if(id==="goes-together"){
+    return '<div class="bl-together-a"><span class="bl-pic" aria-hidden="true">'
+      +c.pair.a.g+'</span> <span class="bl-name">'+esc(blName(c.pair.a))+"</span> "
+      +'<span class="bl-seq-arrow" aria-hidden="true">→ ?</span></div>'
+      +blOptionsHtml();
+  }
+  return "";
+}
+
+/* ---------- Play interactions ---------- */
+function blFocusNext(){
+  var next=$("[data-p1-next]");if(next)next.focus({preventScroll:true});
+}
+function blShake(sel){
+  if(calm()||reduced())return;
+  var el=$(sel);if(el)el.classList.add("p1-shake");
+}
+function blSortItemTap(i){
+  if(p1State.locked)return;
+  var c=p1State.current,x=c.items[i];
+  if(!x||x.sorted)return;
+  c.selected=c.selected===i?-1:i;
+  p1State.feedback=null;renderP1(false);
+  var btn=$('[data-bl-sort-item="'+i+'"]');
+  if(btn)btn.focus({preventScroll:true});
+  if(c.selected>-1)p1Say([{text:blSortItemName(x.item)}]);
+  p1State.sayParts=[{text:blPrompt()}];
+}
+function blBasketTap(bi){
+  if(p1State.locked)return;
+  var c=p1State.current;
+  if(c.selected<0){
+    p1State.feedback={kind:"gentle",text:t("blSortPickFirst")};
+    renderP1(false);p1Say([{text:t("blSortPickFirst")}]);
+    p1State.sayParts=[{text:blPrompt()}];return;
+  }
+  var x=c.items[c.selected],fact=t("blSortFact",
+    {item:blSortItemName(x.item),basket:blText(c.rule.baskets[x.basket].label)});
+  if(bi===x.basket){
+    x.sorted=true;c.sortedIn[bi].push(x.item);c.selected=-1;
+    if(!x.tried)p1State.score++;
+    var left=c.items.filter(function(y){return !y.sorted}).length;
+    if(left===0){
+      p1State.locked=true;
+      p1State.feedback={kind:"good",text:p1Praise()+" "+t("blSortDone")};
+      renderP1(false);blFocusNext();
+      p1Say([{text:p1Praise()},{text:t("blSortDone")}]);
+    }else{
+      p1State.feedback={kind:"good",text:p1Praise()+" "+fact};
+      renderP1(false);
+      var basket=$('[data-bl-basket="'+bi+'"]');
+      if(basket)basket.focus({preventScroll:true});
+      p1Say([{text:p1Praise()},{text:fact}]);
+      p1State.sayParts=[{text:blPrompt()}];
+    }
+  }else{
+    x.tried=true;c.mistakes++;p1State.roundTries++;
+    var sel=c.selected;
+    p1State.feedback={kind:"gentle",text:p1Gentle()+" "+fact};
+    renderP1(false);
+    blShake('[data-bl-sort-item="'+sel+'"]');
+    var btn2=$('[data-bl-sort-item="'+sel+'"]');
+    if(btn2)btn2.focus({preventScroll:true});
+    p1Say([{text:p1Gentle()},{text:fact}]);
+    p1State.sayParts=[{text:blPrompt()}];
+  }
+}
+function blJigsawAttempt(piece,slot){
+  var c=p1State.current;
+  if(piece===slot){
+    c.placed[slot]=piece;c.selectedPiece=-1;c.selectedSlot=-1;
+    if(!c.triedPieces[piece])p1State.score++;
+    var left=c.cols*c.rows-Object.keys(c.placed).length;
+    if(left===0){
+      p1State.locked=true;
+      var done=t("blJigsawDone",{scene:blText(c.scene.name)});
+      p1State.feedback={kind:"good",text:p1Praise()+" "+done};
+      renderP1(false);blFocusNext();
+      p1Say([{text:p1Praise()},{text:done}]);
+    }else{
+      p1State.feedback={kind:"good",text:p1Praise()+" "+t("blJigsawLeft",{n:left})};
+      renderP1(false);
+      p1Say([{text:p1Praise()}]);
+      p1State.sayParts=[{text:blPrompt()}];
+    }
+  }else{
+    c.triedPieces[piece]=true;c.mistakes++;p1State.roundTries++;
+    p1State.feedback={kind:"gentle",text:p1Gentle()};
+    renderP1(false);
+    blShake('[data-bl-slot="'+slot+'"]');
+    var btn=$('[data-bl-piece="'+piece+'"]');
+    if(btn)btn.focus({preventScroll:true});
+    p1Say([{text:p1Gentle()}]);
+    p1State.sayParts=[{text:blPrompt()}];
+  }
+}
+function blPieceTap(p){
+  if(p1State.locked)return;
+  var c=p1State.current;
+  if(c.selectedSlot>-1){blJigsawAttempt(p,c.selectedSlot);return}
+  c.selectedPiece=c.selectedPiece===p?-1:p;
+  p1State.feedback=null;renderP1(false);
+  var btn=$('[data-bl-piece="'+p+'"]');
+  if(btn)btn.focus({preventScroll:true});
+}
+function blSlotTap(s){
+  if(p1State.locked)return;
+  var c=p1State.current;
+  if(c.placed[s]!=null)return;
+  if(c.selectedPiece>-1){blJigsawAttempt(c.selectedPiece,s);return}
+  c.selectedSlot=c.selectedSlot===s?-1:s;
+  p1State.feedback=null;renderP1(false);
+  var btn=$('[data-bl-slot="'+s+'"]');
+  if(btn)btn.focus({preventScroll:true});
+}
+function blOptionTap(i){
+  if(p1State.locked)return;
+  var c=p1State.current,o=c.options[i],id=p1State.actId;
+  if(!o||o.state==="tried")return;
+  if(o.correct){
+    o.state="right";p1State.locked=true;
+    if(id==="sequence-steps"&&c.mode==="order")return;
+    if(p1State.roundTries===0)p1State.score++;
+    var fact="";
+    if(id==="sequence-steps")fact=blText(c.set.fact);
+    else if(id==="odd-one-plus")fact=blText(c.set.reason);
+    else if(id==="goes-together")fact=blText(c.pair.why);
+    p1State.feedback={kind:"good",text:p1Praise()+" "+fact};
+    renderP1(false);blFocusNext();
+    p1Say([{text:p1Praise()},{text:fact}]);
+  }else{
+    o.state="tried";p1State.roundTries++;
+    var hint=id==="odd-one-plus"
+      ?" "+t("blOddHint",{category:blText(c.set.cat)}):"";
+    p1State.feedback={kind:"gentle",text:p1Gentle()+hint};
+    renderP1(false);
+    blShake('[data-bl-option="'+i+'"]');
+    p1Say([{text:p1Gentle()+(hint?" "+hint.trim():"")}]);
+    p1State.sayParts=[{text:blPrompt()}];
+  }
+}
+function blSeqCardTap(stepIdx){
+  if(p1State.locked)return;
+  var c=p1State.current,it=c.steps[stepIdx];
+  if(c.placed.indexOf(it)>-1)return;
+  var expected=c.steps[c.placed.length];
+  if(it===expected){
+    c.placed.push(it);
+    if(c.placed.length>=c.steps.length){
+      p1State.locked=true;
+      if(c.mistakes===0)p1State.score++;
+      var fact=blText(c.set.fact);
+      p1State.feedback={kind:"good",text:p1Praise()+" "+fact};
+      renderP1(false);blFocusNext();
+      p1Say([{text:p1Praise()},{text:fact}]);
+    }else{
+      p1State.feedback=null;renderP1(false);
+      p1Say([{text:blName(it)}]);
+      p1State.sayParts=[{text:blPrompt()}];
+    }
+  }else{
+    c.mistakes++;p1State.roundTries++;
+    p1State.feedback={kind:"gentle",text:p1Gentle()+" "+t("blSeqOrder")};
+    renderP1(false);
+    blShake('[data-bl-seq-card="'+stepIdx+'"]');
+    var btn=$('[data-bl-seq-card="'+stepIdx+'"]');
+    if(btn)btn.focus({preventScroll:true});
+    p1Say([{text:p1Gentle()}]);
+    p1State.sayParts=[{text:blPrompt()}];
+  }
+}
+function blWatchPath(){
+  var c=p1State.current;
+  if(!c||p1State.actId!=="memory-path")return;
+  blClearTimers();
+  c.phase="watch";c.inputIdx=0;
+  p1Say([{text:t("blMemWatch")}]);
+  p1State.sayParts=[{text:t("blMemTurn")}];
+  var stepMs=calm()||reduced()?900:[700,620,560][p1Level()];
+  c.path.forEach(function(stoneIdx,k){
+    blLater(function(){
+      if(!p1State||p1State.actId!=="memory-path"||p1State.current!==c)return;
+      $$("[data-bl-stone]").forEach(function(b){
+        b.classList.remove("lit");
+        var span=b.querySelector("span");
+        if(span)span.textContent="🌿";
+      });
+      var btn=$('[data-bl-stone="'+stoneIdx+'"]');
+      if(btn){
+        btn.classList.add("lit");
+        var span=btn.querySelector("span");
+        if(span)span.textContent="🦊";
+      }
+    },600+k*stepMs);
+  });
+  blLater(function(){
+    if(!p1State||p1State.actId!=="memory-path"||p1State.current!==c)return;
+    c.phase="input";c.inputIdx=0;
+    p1State.feedback=null;
+    renderP1(false);
+    p1Say([{text:t("blMemTurn")}]);
+    p1State.sayParts=[{text:t("blMemTurn")}];
+  },600+c.path.length*stepMs+350);
+}
+function blStoneTap(idx){
+  if(p1State.locked)return;
+  var c=p1State.current;
+  if(c.phase!=="input")return;
+  if(idx===c.path[c.inputIdx]){
+    c.inputIdx++;
+    if(c.inputIdx>=c.path.length){
+      p1State.locked=true;
+      if(c.levelMistakes===0)p1State.score++;
+      p1State.feedback={kind:"good",text:p1Praise()+" "+t("blMemDone")};
+      renderP1(false);blFocusNext();
+      p1Say([{text:p1Praise()},{text:t("blMemDone")}]);
+    }else{
+      p1State.feedback=null;renderP1(false);
+      var btn=$('[data-bl-stone="'+idx+'"]');
+      if(btn)btn.focus({preventScroll:true});
+      p1State.sayParts=[{text:t("blMemTurn")}];
+    }
+  }else{
+    c.mistakes++;c.levelMistakes++;p1State.roundTries++;
+    c.inputIdx=0;
+    p1State.feedback={kind:"gentle",text:p1Gentle()+" "+t("blMemTurn")};
+    renderP1(false);
+    blShake('[data-bl-stone="'+idx+'"]');
+    if(c.levelMistakes>=2){
+      var hintStone=c.path[0];
+      blLater(function(){
+        var hb=$('[data-bl-stone="'+hintStone+'"]');
+        if(hb){hb.classList.add("lit");
+          blLater(function(){hb.classList.remove("lit")},900)}
+      },450);
+    }
+    p1Say([{text:p1Gentle()},{text:t("blMemTurn")}]);
+    p1State.sayParts=[{text:t("blMemTurn")}];
+  }
+}
+function blMazeMove(dir){
+  if(p1State.locked||!p1State||p1State.actId!=="maze-explorer")return;
+  var c=p1State.current,cell=c.cells[c.pos];
+  var d={up:[-1,0,"t"],down:[1,0,"b"],left:[0,-1,"l"],right:[0,1,"r"]}[dir];
+  if(!d)return;
+  if(cell.walls[d[2]]){
+    c.bumps++;
+    p1State.feedback={kind:"gentle",text:t("blMazeWall")};
+    renderP1(false);
+    blShake("[data-bl-maze]");
+    var here=$('[data-bl-maze-cell="'+c.pos+'"]');
+    if(here)here.focus({preventScroll:true});
+    if(c.bumps%3===1)p1Say([{text:t("blMazeWall")}]);
+    p1State.sayParts=[{text:blPrompt()}];
+    return;
+  }
+  c.pos=(cell.r+d[0])*c.size+(cell.c+d[1]);
+  c.moves++;
+  var gotStar=c.stars.indexOf(c.pos)>-1&&c.collected.indexOf(c.pos)<0;
+  if(gotStar)c.collected.push(c.pos);
+  if(c.pos===c.goal){
+    p1State.locked=true;
+    p1State.score+=c.collected.length+1;
+    p1State.feedback={kind:"good",text:p1Praise()+" "+t("blMazeHome")+" "
+      +t("blMazeStars",{n:c.collected.length,total:c.stars.length})};
+    renderP1(false);blFocusNext();
+    p1Say([{text:p1Praise()},{text:t("blMazeHome")}]);
+    return;
+  }
+  p1State.feedback=gotStar
+    ?{kind:"good",text:p1Praise()+" "+t("blMazeStar")+" "
+      +t("blMazeStars",{n:c.collected.length,total:c.stars.length})}
+    :null;
+  renderP1(false);
+  var here2=$('[data-bl-maze-cell="'+c.pos+'"]');
+  if(here2)here2.focus({preventScroll:true});
+  if(gotStar)p1Say([{text:t("blMazeStar")}]);
+  p1State.sayParts=[{text:blPrompt()}];
+}
+function blMazeCellTap(idx){
+  if(p1State.locked)return;
+  if(p1State.blSwipeAt&&Date.now()-p1State.blSwipeAt<400)return;
+  var c=p1State.current;
+  if(idx===c.pos){p1Say([{text:blPrompt()}]);return}
+  var from=c.cells[c.pos],to=c.cells[idx];
+  var dr=to.r-from.r,dc=to.c-from.c;
+  if(Math.abs(dr)+Math.abs(dc)!==1){
+    p1State.feedback={kind:"gentle",text:t("blMazeTapNear")};
+    renderP1(false);
+    var here=$('[data-bl-maze-cell="'+c.pos+'"]');
+    if(here)here.focus({preventScroll:true});
+    p1Say([{text:t("blMazeTapNear")}]);
+    p1State.sayParts=[{text:blPrompt()}];
+    return;
+  }
+  blMazeMove(dr===-1?"up":dr===1?"down":dc===-1?"left":"right");
+}
+document.addEventListener("keydown",function(e){
+  if(!p1State||p1State.actId!=="maze-explorer"||p1State.screen!=="play")return;
+  var dir={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"}[e.key];
+  if(!dir)return;
+  e.preventDefault();
+  blMazeMove(dir);
+});
+function wireBL(sec){
+  $$("[data-bl-skill]",sec).forEach(function(b){
+    b.addEventListener("click",function(){
+      p1State.explorerSkill=b.dataset.blSkill;
+      renderP1(false);
+      var btn=$('[data-bl-skill="'+b.dataset.blSkill+'"]');
+      if(btn)btn.focus({preventScroll:true});
+      var act=BL_ACTS.filter(function(a){return a.id===b.dataset.blSkill})[0];
+      if(act)p1Say([{text:t(act.tk)+". "+t(act.gk)}]);
+    })});
+  $$("[data-bl-skill-play]",sec).forEach(function(b){
+    b.addEventListener("click",function(){openP1Activity(b.dataset.blSkillPlay)})});
+  $$("[data-bl-act]",sec).forEach(function(b){
+    b.addEventListener("click",function(){openP1Activity(b.dataset.blAct)})});
+  $$("[data-bl-keep]",sec).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(b.dataset.blKeep==="ws")go({tab:"Worksheets",filter:["Brain Fun"]});
+      else go({tab:"Games",open:b.dataset.blKeep});
+    })});
+  $$("[data-bl-sort-item]",sec).forEach(function(b){
+    b.addEventListener("click",function(){blSortItemTap(+b.dataset.blSortItem)})});
+  $$("[data-bl-basket]",sec).forEach(function(b){
+    b.addEventListener("click",function(){blBasketTap(+b.dataset.blBasket)})});
+  $$("[data-bl-piece]",sec).forEach(function(b){
+    b.addEventListener("click",function(){blPieceTap(+b.dataset.blPiece)})});
+  $$("[data-bl-slot]",sec).forEach(function(b){
+    b.addEventListener("click",function(){blSlotTap(+b.dataset.blSlot)})});
+  var preview=$("[data-bl-preview]",sec);
+  if(preview)preview.addEventListener("click",function(){
+    p1State.current.preview=!p1State.current.preview;
+    renderP1(false);
+    var btn=$("[data-bl-preview]");
+    if(btn)btn.focus({preventScroll:true});
+  });
+  $$("[data-bl-option]",sec).forEach(function(b){
+    b.addEventListener("click",function(){blOptionTap(+b.dataset.blOption)})});
+  $$("[data-bl-seq-card]",sec).forEach(function(b){
+    b.addEventListener("click",function(){blSeqCardTap(+b.dataset.blSeqCard)})});
+  $$("[data-bl-stone]",sec).forEach(function(b){
+    b.addEventListener("click",function(){blStoneTap(+b.dataset.blStone)})});
+  var watchAgain=$("[data-bl-watch-again]",sec);
+  if(watchAgain)watchAgain.addEventListener("click",function(){
+    if(p1State.current.phase!=="input")return;
+    p1State.current.phase="watch";
+    p1State.feedback=null;renderP1(false);
+    blWatchPath();
+  });
+  $$("[data-bl-move]",sec).forEach(function(b){
+    b.addEventListener("click",function(){blMazeMove(b.dataset.blMove)})});
+  $$("[data-bl-maze-cell]",sec).forEach(function(b){
+    b.addEventListener("click",function(){blMazeCellTap(+b.dataset.blMazeCell)})});
+  var maze=$("[data-bl-maze]",sec);
+  if(maze){
+    var startX=null,startY=null;
+    maze.addEventListener("pointerdown",function(e){
+      startX=e.clientX;startY=e.clientY;
+    });
+    maze.addEventListener("pointerup",function(e){
+      if(startX==null)return;
+      var dx=e.clientX-startX,dy=e.clientY-startY;
+      startX=startY=null;
+      if(Math.max(Math.abs(dx),Math.abs(dy))<28)return;
+      p1State.blSwipeAt=Date.now();
+      blMazeMove(Math.abs(dx)>Math.abs(dy)
+        ?(dx>0?"right":"left"):(dy>0?"down":"up"));
+    });
+  }
+}
+/* ---------- Parent Corner: Brain & Logic breakdown ---------- */
+var blParentSig="";
+function buildParentBrain(){
+  var main=$("main");if(!main)return;
+  var existing=$(".bl-parent");
+  var unlocked=$$("main h1,main h2").some(function(h){
+    return /Progress report|Subject mastery/i.test(h.textContent||"")})
+    &&!$('[aria-label="Answer the grown-ups check"]')&&!isHome()&&!p1State;
+  if(!unlocked){if(existing)existing.remove();blParentSig="";return}
+  var comps=completions();
+  var sig=lang+"|"+comps.length+"|"+blExploredCount();
+  if(existing&&blParentSig===sig)return;
+  blParentSig=sig;
+  var rows=BL_ACTS.map(function(a){
+    var mine=comps.filter(function(c){return c.refId==="p1-"+a.id});
+    var stars=mine.reduce(function(n,c){return n+(+c.stars||0)},0);
+    var last=mine[0]?new Date(mine[0].createdAt).toLocaleDateString():"";
+    return {act:a,plays:mine.length,stars:stars,last:last};
+  });
+  var rowsHtml=rows.map(function(r){
+    return "<li><span>"+esc(t(r.act.tk))+"</span> "
+      +'<span class="p1-meta">'+esc(r.plays
+        ?(r.plays===1&&STR[lang].p1ParentPlay1?t("p1ParentPlay1"):t("p1ParentPlays",{n:r.plays}))+" · "+(r.stars===1&&STR[lang].p1ParentStar1?t("p1ParentStar1"):t("p1ParentStars",{n:r.stars}))
+          +" · "+t("p1ParentLast",{date:r.last})
+        :t("p1ParentNotYet"))+"</span> "
+      +'<button type="button" class="p0-chip" data-bl-parent-open="'+r.act.id+'">'
+      +esc(t("p1Play"))+"</button></li>"}).join(" ");
+  var mini=BL_ACTS.map(function(a){
+    return '<span class="'+blSkillState(a.id)+'" title="'
+      +esc(t(a.tk))+'">'+esc(a.glyph)+"</span>"}).join(" ");
+  var suggestions=[],used={};
+  function suggest(id,why){
+    if(used[id]||suggestions.length>=3)return;used[id]=1;
+    suggestions.push({id:id,why:why});
+  }
+  rows.filter(function(r){return r.plays===0})
+    .forEach(function(r){suggest(r.act.id,t("blWhyNew"))});
+  var least=rows.slice().sort(function(a,b){return a.plays-b.plays})[0];
+  if(least)suggest(least.act.id,t("blWhyLeast"));
+  suggest("memory-path",t("blWhyMemory"));
+  suggest("maze-explorer",t("blWhyMaze"));
+  var box=document.createElement("section");
+  box.className="p0-card bl-parent";
+  box.setAttribute("aria-label",t("blParentTitle"));
+  box.innerHTML="<h2>"+esc(t("blParentTitle"))+"</h2><p>"+esc(t("blParentSub"))+"</p>"
+    +'<ul class="p1-skill-list">'+rowsHtml+"</ul>"
+    +"<p><strong>"+esc(t("blParentSkills",{n:blExploredCount()}))+"</strong></p>"
+    +'<div class="p1-mini-letters" aria-hidden="true">'+mini+"</div>"
+    +"<h3>"+esc(t("p1ParentNext"))+"</h3>"
+    +'<ul class="p1-skill-list">'+suggestions.map(function(s){
+      return "<li><span>"+esc(t("p1ParentTry",
+        {title:t(p1Act(s.id).tk),why:s.why}))+"</span> "
+        +'<button type="button" class="p0-chip" data-bl-parent-open="'+s.id+'">'
+        +esc(t("p1Play"))+"</button></li>"}).join(" ")+"</ul>";
+  $$("[data-bl-parent-open]",box).forEach(function(b){
+    b.addEventListener("click",function(){openP1Activity(b.dataset.blParentOpen)})});
+  if(existing)existing.replaceWith(box);
+  else{
+    var numbers=$(".nm-parent"),alpha=$(".p1-parent"),
+      settings=$(".p0-parent-settings");
+    if(numbers)numbers.insertAdjacentElement("afterend",box);
+    else if(alpha)alpha.insertAdjacentElement("afterend",box);
+    else if(settings)settings.insertAdjacentElement("beforebegin",box);
+    else main.appendChild(box);
+  }
+}
+
 /* ---------- Boot + observe ---------- */
 function fixContrast(){
   $$("main button.dot-pattern").forEach(function(b){
@@ -4654,7 +6181,7 @@ function fixContrast(){
     }});
 }
 function refresh(){
-  try{renameFoxy();translateChrome();tagHero();buildWorldsNav();buildHome();buildShell();buildParentSettings();buildP1();buildParentAlphabet();buildParentNumbers();fixContrast();mergeTextRuns();fixLabelSpacing()}
+  try{renameFoxy();translateChrome();tagHero();buildWorldsNav();buildHome();buildShell();buildParentSettings();buildP1();buildParentAlphabet();buildParentNumbers();buildParentBrain();fixContrast();mergeTextRuns();fixLabelSpacing()}
   catch(e){/* foundation layer must never break the app underneath */}
 }
 var timer=null;
